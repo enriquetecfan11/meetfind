@@ -12,5 +12,43 @@
       "title": "Suelta un archivo de audio",
       "description": "Formatos admitidos: {{formats}}"
     }
+  },
+  "common": {
+    "loading": "Cargando...",
+    "back": "Volver"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "tabs": {
+      "general": "General",
+      "recording": "Grabaciones",
+      "transcription": "Transcripción",
+      "summary": "Resumen",
+      "beta": "Beta"
+    },
+    "uiLanguage": {
+      "title": "Idioma de la interfaz",
+      "description": "Idioma de los menús, mensajes y notificaciones de Meet Find.",
+      "saveError": "No se pudo guardar el idioma",
+      "options": {
+        "es": "Español",
+        "en": "English"
+      }
+    },
+    "preferences": {
+      "loading": "Cargando preferencias...",
+      "notifications": {
+        "title": "Notificaciones",
+        "description": "Activa o desactiva las notificaciones de inicio y fin de reunión"
+      },
+      "storage": {
+        "title": "Ubicación de los datos",
+        "description": "Consulta y accede a dónde guarda Meet Find tus datos",
+        "recordings": "Grabaciones de reuniones",
+        "openFolder": "Abrir carpeta",
+        "noteLabel": "Nota:",
+        "note": "La base de datos y los modelos se guardan juntos en el directorio de datos de la aplicación para gestionarlos de forma unificada."
+      }
+    }
   }
 }

@@ -12,5 +12,43 @@
       "title": "Please drop an audio file",
       "description": "Supported formats: {{formats}}"
     }
+  },
+  "common": {
+    "loading": "Loading...",
+    "back": "Back"
+  },
+  "settings": {
+    "title": "Settings",
+    "tabs": {
+      "general": "General",
+      "recording": "Recordings",
+      "transcription": "Transcription",
+      "summary": "Summary",
+      "beta": "Beta"
+    },
+    "uiLanguage": {
+      "title": "Interface language",
+      "description": "Language of Meet Find's menus, messages and notifications.",
+      "saveError": "Could not save the language",
+      "options": {
+        "es": "Español",
+        "en": "English"
+      }
+    },
+    "preferences": {
+      "loading": "Loading preferences...",
+      "notifications": {
+        "title": "Notifications",
+        "description": "Enable or disable notifications of start and end of meeting"
+      },
+      "storage": {
+        "title": "Data Storage Locations",
+        "description": "View and access where Meet Find stores your data",
+        "recordings": "Meeting Recordings",
+        "openFolder": "Open Folder",
+        "noteLabel": "Note:",
+        "note": "Database and models are stored together in your application data directory for unified management."
+      }
+    }
   }
 }
