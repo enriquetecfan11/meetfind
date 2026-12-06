@@ -41,6 +41,7 @@ pub mod audio;
 pub mod config;
 pub mod console_utils;
 pub mod database;
+pub mod i18n;
 pub mod notifications;
 pub mod migration;
 pub mod ollama;
@@ -543,6 +544,34 @@ async fn set_language_preference(language: String) -> Result<(), String> {
     Ok(())
 }
 
+/// Sets the interface language used for the tray menu and notifications.
+/// The frontend persists the choice in plugin-store; this keeps Rust in sync.
+#[tauri::command]
+async fn set_ui_language<R: tauri::Runtime>(
+    app: tauri::AppHandle<R>,
+    language: String,
+) -> Result<(), String> {
+    let lang = i18n::Lang::from_code(&language)
+        .ok_or_else(|| format!("UNSUPPORTED_UI_LANGUAGE: {}", language))?;
+    log_info!("Setting UI language to: {}", lang.code());
+    i18n::set_current(lang);
+    tray::update_tray_menu(&app);
+    Ok(())
+}
+
+/// Reads the language the frontend saved in preferences.json (key `ui_language`).
+fn load_saved_ui_language<R: tauri::Runtime>(app: &tauri::AppHandle<R>) {
+    use tauri_plugin_store::StoreExt;
+    if let Ok(store) = app.store("preferences.json") {
+        if let Some(lang) = store
+            .get("ui_language")
+            .and_then(|v| v.as_str().and_then(i18n::Lang::from_code))
+        {
+            i18n::set_current(lang);
+        }
+    }
+}
+
 // Internal helper function to get language preference (for use within Rust code)
 pub fn get_language_preference_internal() -> Option<String> {
     LANGUAGE_PREFERENCE.lock().ok().map(|lang| lang.clone())
@@ -627,6 +656,9 @@ pub fn run() {
                 )),
             };
             log::info!("Application setup complete");
+
+            // Load the saved UI language before the tray and notifications use it
+            load_saved_ui_language(_app.handle());
 
             // Initialize system tray
             if let Err(e) = tray::create_tray(_app.handle()) {
@@ -866,6 +898,7 @@ pub fn run() {
             audio::recording_preferences::get_audio_backend_info,
             // Language preference commands
             set_language_preference,
+            set_ui_language,
             // Notification system commands
             notifications::commands::get_notification_settings,
             notifications::commands::set_notification_settings,

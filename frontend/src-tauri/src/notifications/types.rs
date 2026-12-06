@@ -1,3 +1,4 @@
+use crate::i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -131,19 +132,19 @@ impl Default for NotificationTimeout {
 impl Notification {
     pub fn recording_started(meeting_name: Option<String>) -> Self {
         let body = match meeting_name {
-            Some(name) => format!("Recording started for meeting: {}", name),
-            None => "Recording has started. Please inform others in the meeting that you are recording.".to_string(),
+            Some(name) => tr_fmt("notif.recording_started_named", &[("name", &name)]),
+            None => tr("notif.recording_started").to_string(),
         };
 
-        Notification::new("Meet Find", body, NotificationType::RecordingStarted)
+        Notification::new(tr("notif.title"), body, NotificationType::RecordingStarted)
             .with_priority(NotificationPriority::High)
             .with_timeout(NotificationTimeout::Seconds(5))
     }
 
     pub fn recording_stopped() -> Self {
         Notification::new(
-            "Meet Find",
-            "Recording has been stopped and saved",
+            tr("notif.title"),
+            tr("notif.recording_stopped"),
             NotificationType::RecordingStopped
         )
         .with_priority(NotificationPriority::Normal)
@@ -152,8 +153,8 @@ impl Notification {
 
     pub fn recording_paused() -> Self {
         Notification::new(
-            "Meet Find",
-            "Recording has been paused",
+            tr("notif.title"),
+            tr("notif.recording_paused"),
             NotificationType::RecordingPaused
         )
         .with_priority(NotificationPriority::Normal)
@@ -162,8 +163,8 @@ impl Notification {
 
     pub fn recording_resumed() -> Self {
         Notification::new(
-            "Meet Find",
-            "Recording has been resumed",
+            tr("notif.title"),
+            tr("notif.recording_resumed"),
             NotificationType::RecordingResumed
         )
         .with_priority(NotificationPriority::Normal)
@@ -172,22 +173,22 @@ impl Notification {
 
     pub fn transcription_complete(file_path: Option<String>) -> Self {
         let body = match file_path {
-            Some(path) => format!("Transcription completed and saved to: {}", path),
-            None => "Transcription has been completed".to_string(),
+            Some(path) => tr_fmt("notif.transcription_saved", &[("path", &path)]),
+            None => tr("notif.transcription_done").to_string(),
         };
 
-        Notification::new("Meet Find", body, NotificationType::TranscriptionComplete)
+        Notification::new(tr("notif.title"), body, NotificationType::TranscriptionComplete)
             .with_priority(NotificationPriority::Normal)
             .with_timeout(NotificationTimeout::Seconds(5))
     }
 
     pub fn meeting_reminder(minutes_until: u64, meeting_title: Option<String>) -> Self {
         let body = match meeting_title {
-            Some(title) => format!("Meeting '{}' starts in {} minutes", title, minutes_until),
-            None => format!("Meeting starts in {} minutes", minutes_until),
+            Some(title) => tr_fmt("notif.reminder_named", &[("title", &title), ("minutes", &minutes_until.to_string())]),
+            None => tr_fmt("notif.reminder", &[("minutes", &minutes_until.to_string())]),
         };
 
-        Notification::new("Meet Find", body, NotificationType::MeetingReminder(minutes_until))
+        Notification::new(tr("notif.title"), body, NotificationType::MeetingReminder(minutes_until))
             .with_priority(NotificationPriority::High)
             .with_timeout(NotificationTimeout::Seconds(10))
     }
@@ -195,7 +196,7 @@ impl Notification {
     pub fn system_error(error: impl Into<String>) -> Self {
         let error_string = error.into();
         Notification::new(
-            "Meet Find Error",
+            tr("notif.title_error"),
             error_string.clone(),
             NotificationType::SystemError(error_string)
         )
@@ -205,8 +206,8 @@ impl Notification {
 
     pub fn test_notification() -> Self {
         Notification::new(
-            "Meet Find",
-            "This is a test notification to verify the system is working correctly",
+            tr("notif.title"),
+            tr("notif.test"),
             NotificationType::Test
         )
         .with_priority(NotificationPriority::Normal)
