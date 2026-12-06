@@ -61,6 +61,8 @@ Use npm (bundled with Node.js 18+; the lockfile is `frontend/package-lock.json`)
 | Parakeet model loading and inference | [parakeet_engine/](frontend/src-tauri/src/parakeet_engine/) |
 | Summary providers and orchestration | [summary/](frontend/src-tauri/src/summary/) |
 | Recording UI and shared frontend state | [page.tsx](frontend/src/app/page.tsx), [SidebarProvider.tsx](frontend/src/components/Sidebar/SidebarProvider.tsx), [RecordingStateContext.tsx](frontend/src/contexts/RecordingStateContext.tsx) |
+| Project documentation (index, architecture, screens, diagrams, technical debt) | [docs/README.md](docs/README.md), [docs/architecture.md](docs/architecture.md); the Tauri command and event map is in [docs/diagramas/comandos-y-eventos.html](docs/diagramas/comandos-y-eventos.html) |
+| Pending work | [TODO.md](TODO.md) |
 
 ## Verification and Privacy
 
@@ -72,6 +74,10 @@ Use npm (bundled with Node.js 18+; the lockfile is `frontend/package-lock.json`)
 ## Documentation
 
 - Whenever you finish touching anything, document what is important in its corresponding screen document under [docs/screens/](docs/screens/) (index in [docs/README.md](docs/README.md)). Update the screen's diagram source in `docs/diagramas/fuentes/` when its flow changes.
+- For a new screen, create `docs/screens/<name>.md` and its diagram source in `docs/diagramas/fuentes/`, then register it in `docs/README.md` and in the `nav` of `mkdocs.yml`; without the `nav` entry it does not appear on the site.
+- When a change affects the structure, commands, events, rules, or workflow described in this file, update `AGENTS.md` in the same change. This file must always reflect the current state of the project.
+- `TODO.md` is the list of pending work: mark tasks as done when you close them and add new ones you discover.
+- Pushing changes to `docs/`, `mkdocs.yml`, or `.github/workflows/docs.yml` triggers a workflow that publishes the documentation site on GitHub Pages; treat it as publication under the rules below.
 
 ## Git and Publication
 

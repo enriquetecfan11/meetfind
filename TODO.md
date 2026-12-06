@@ -1,0 +1,49 @@
+# TODO
+
+Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad entre corchetes: **alta**, **media** o **baja**.
+
+## Esencial
+
+- [ ] **[alta]** Corregir `api_get_auto_generate_setting` (registro comentado en `lib.rs`) y `builtin_ai_get_models_directory` (no registrado): el frontend los invoca y fallan.
+- [ ] **[media]** Revisar los eventos escuchados sin emisor en Rust: `transcription-complete`, `transcript-error`, `chunk-drop-warning`, `request-recording-toggle`.
+- [ ] **[media]** Comprobar si iniciar la grabación desde la bandeja funciona: el frontend espera `request-recording-toggle` y Rust no lo emite.
+- [ ] **[baja]** Borrar o integrar el código que no se compila: `audio_v2/`, `audio/recording_saver_old.rs`, `audio/stt.rs`.
+- [ ] **[media]** Decidir qué hacer con `/notes/[id]` (datos de ejemplo) y con las tablas `licensing` y `meeting_notes`.
+
+## Seguridad y privacidad
+
+- [ ] **[alta]** Verificar si las claves API de `settings` y `transcript_settings` se guardan cifradas o en claro; si es en claro, valorar cifrarlas.
+- [ ] **[media]** Revisar que ningún log exponga claves ni contenido de reuniones al revisar los comandos de resumen y de ajustes.
+
+## Funcionalidad a medias
+
+- [ ] **[media]** Reproductor de audio: `AudioPlayer.tsx` y `useAudioPlayer.ts` existen pero no se usan; decidir si se integra en el detalle de reunión.
+- [ ] **[media]** Eventos emitidos sin oyente (`recording-error`, `transcription-warning`, `transcript-chunk-loss-detected`, `import-warning`…): decidir si la UI debe avisar al usuario.
+- [ ] **[baja]** Mostrar o eliminar `ConsoleToggle`, `BluetoothPlaybackWarning` y `LegacyDatabaseImport` (no los importa ninguna pantalla).
+- [ ] **[baja]** Decidir qué hacer con los 41 comandos registrados sin uso en el frontend (procesamiento paralelo, notificaciones, audio del sistema).
+- [ ] **[baja]** Unificar `level_monitor.rs` y `simple_level_monitor.rs` (ambos emiten `audio-levels`).
+
+## Limpieza
+
+- [ ] **[baja]** Revisar los archivos del frontend sin importadores (lista en la deuda técnica).
+- [ ] **[baja]** Eliminar columnas heredadas de SQLite sin uso (`geminiApiKey`, `whisperModel`, claves de `transcript_settings`, `summary`/`action_items`/`key_points` en `transcripts`) tras confirmar que no se usan.
+- [ ] **[baja]** Quitar de `package.json` el `main: electron/main.js` y el script `export`.
+- [ ] **[baja]** Unificar la URL del repositorio (`meet-find` vs `meetfind`) en `Cargo.toml`, `tauri.conf.json` y la pantalla de feedback.
+- [ ] **[baja]** Quitar comentarios y referencias del proyecto de origen en `audio/mod.rs` y `recording_manager.rs`.
+
+## Releases
+
+- [ ] **[alta]** Crear una release con instaladores para **Windows**, **macOS** y **Linux** (objetivos ya definidos en `tauri.conf.json`: `msi`, `nsis`, `app`, `dmg`, `deb`, `appimage`).
+- [ ] **[alta]** Requisitos por plataforma: binarios `llama-helper-<triple>` y `ffmpeg-<triple>` en `frontend/src-tauri/binaries/` (no versionados), compilados para cada sistema.
+- [ ] **[media]** Automatizarlo con un workflow de GitHub Actions que construya en los tres sistemas y adjunte los instaladores a la release.
+
+## CI
+
+- [ ] **[media]** Workflow que pase `frontend/tests/` y compile el código Rust (hoy solo existe el de documentación).
+
+## Documentación
+
+- [ ] **[media]** Resolver los puntos "no verificado": backend de captura en Windows, subcarpeta de modelos Parakeet, dónde persiste `onboarding.rs` su estado, rutas que busca la importación de bases de datos heredadas.
+- [ ] **[media]** Mantener los diagramas de `docs/diagramas/fuentes/` al día cuando cambie el flujo de una pantalla.
+- [ ] **[baja]** Documentar el selector de idioma y las plantillas de resumen con más detalle (hoy solo en `README.md`).
+- [ ] **[baja]** Actualizar Archify a la 3.3.5 (hay una versión más reciente que la 3.1.0 instalada).
