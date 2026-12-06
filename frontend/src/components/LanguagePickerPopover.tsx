@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LANGUAGE_OPTIONS } from "@/lib/summary-languages";
+import { LANGUAGE_OPTIONS, labelForCode } from "@/lib/summary-languages";
 import { useRecentLanguages } from "@/hooks/useRecentLanguages";
+import { useTranslation } from 'react-i18next'
 
 interface LanguagePickerPopoverProps {
   value: string | null;
@@ -19,6 +20,7 @@ export function LanguagePickerPopover({
   mode = "meeting",
   autoSubtitle,
 }: LanguagePickerPopoverProps) {
+  const { t } = useTranslation();
   const { recents } = useRecentLanguages();
   const [query, setQuery] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -55,7 +57,7 @@ export function LanguagePickerPopover({
     return options.filter(
       (l) =>
         l.code.toLowerCase().includes(filter) ||
-        l.label.toLowerCase().includes(filter),
+        labelForCode(l.code).toLowerCase().includes(filter),
     );
   }, [filter, mode, recentCodes]);
 
@@ -68,7 +70,7 @@ export function LanguagePickerPopover({
           (l) =>
             !filter ||
             l.code.toLowerCase().includes(filter) ||
-            l.label.toLowerCase().includes(filter),
+            labelForCode(l.code).toLowerCase().includes(filter),
         ),
     [recents, filter],
   );
@@ -83,7 +85,7 @@ export function LanguagePickerPopover({
       ref={containerRef}
       className="w-72 rounded-lg bg-white border border-gray-200 shadow-lg overflow-hidden"
       role="dialog"
-      aria-label="Pick summary language"
+      aria-label={t('languagePicker.pickSummaryLanguage')}
     >
       <div className="flex items-center gap-2 px-3 py-2.5 border-b border-gray-100">
         <span className="text-gray-400 text-sm">🔍</span>
@@ -92,7 +94,7 @@ export function LanguagePickerPopover({
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search language..."
+          placeholder={t('languagePicker.searchLanguage')}
           className="flex-1 text-sm text-gray-900 bg-transparent border-none outline-none placeholder-gray-400"
         />
       </div>
@@ -101,7 +103,7 @@ export function LanguagePickerPopover({
         {showRecents && (
           <>
             <div className="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
-              Recently Used
+              {t('languagePicker.recentlyUsed')}
             </div>
             {recentsResolved.map((opt) => (
               <button
@@ -114,7 +116,7 @@ export function LanguagePickerPopover({
                 }`}
               >
                 <span>
-                  {opt.label}{" "}
+                  {labelForCode(opt.code)}{" "}
                   <span className="text-xs text-gray-400">({opt.code})</span>
                 </span>
                 {value === opt.code && <span className="text-blue-600" aria-hidden="true">✓</span>}
@@ -134,7 +136,7 @@ export function LanguagePickerPopover({
             }`}
           >
             <span className="flex flex-col">
-              <span>Auto</span>
+              <span>{t('languagePicker.auto')}</span>
               {autoSubtitle && (
                 <span className="text-xs font-normal text-gray-400">{autoSubtitle}</span>
               )}
@@ -160,7 +162,7 @@ export function LanguagePickerPopover({
             }`}
           >
             <span>
-              {opt.label}{" "}
+              {labelForCode(opt.code)}{" "}
               <span className="text-xs text-gray-400">({opt.code})</span>
             </span>
             {value === opt.code && <span className="text-blue-600" aria-hidden="true">✓</span>}
@@ -168,7 +170,7 @@ export function LanguagePickerPopover({
         ))}
 
         {hasNoResults && (
-          <div className="px-3 py-2 text-sm text-gray-400">No matches</div>
+          <div className="px-3 py-2 text-sm text-gray-400">{t('languagePicker.noMatches')}</div>
         )}
       </div>
     </div>

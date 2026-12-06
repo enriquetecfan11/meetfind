@@ -1,3 +1,5 @@
+import i18n from '@/i18n';
+
 export interface LanguageOption {
   code: string;
   label: string;
@@ -60,6 +62,15 @@ export function normaliseLanguageCode(raw: string | null | undefined): string | 
   return null;
 }
 
+/** Language name in the active UI language (falls back to the English label). */
 export function labelForCode(code: string): string {
-  return LANGUAGE_OPTIONS.find((l) => l.code === code)?.label ?? code;
+  const english = LANGUAGE_OPTIONS.find((l) => l.code === code)?.label ?? code;
+  try {
+    const tag = code === 'zh-tw' ? 'zh-TW' : code;
+    const label = new Intl.DisplayNames([i18n.language], { type: 'language' }).of(tag);
+    if (label && label !== tag) return label.charAt(0).toLocaleUpperCase(i18n.language) + label.slice(1);
+  } catch {
+    // Intl can't localize this code
+  }
+  return english;
 }
