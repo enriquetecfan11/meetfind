@@ -6,7 +6,6 @@
 **/models/*.bin
 /.pnp
 .pnp.*
-package-lock.json
 .yarn/*
 !.yarn/patches
 !.yarn/plugins
