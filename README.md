@@ -22,4 +22,4 @@ pnpm tauri dev
 
 ## License
 
-MIT. Based on [Meetily](https://github.com/Zackriya-Solutions/meetily) Community Edition by Zackriya Solutions. See [LICENSE.md](LICENSE.md).
+MIT.
