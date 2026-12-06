@@ -4,6 +4,7 @@ import { BlockNoteSummaryViewRef } from '@/components/AISummary/BlockNoteSummary
 import { toast } from 'sonner';
 import { invoke as invokeTauri } from '@tauri-apps/api/core';
 import { hasVisibleSummaryContent } from '@/lib/summary-content';
+import i18n from '@/i18n'
 
 interface UseCopyOperationsProps {
   meeting: any;
@@ -51,7 +52,7 @@ export function useCopyOperations({
       return allData.transcripts;
     } catch (error) {
       console.error('❌ Error fetching all transcripts:', error);
-      toast.error('Failed to fetch transcripts for copying');
+      toast.error(i18n.t('copyOps.failedToFetchTranscriptsFor'));
       return [];
     }
   }, []);
@@ -90,14 +91,14 @@ export function useCopyOperations({
       .join('\n');
 
     await navigator.clipboard.writeText(header + date + fullTranscript);
-    toast.success("Transcript copied to clipboard");
+    toast.success(i18n.t('copyOps.transcriptCopiedToClipboard'));
 
   }, [meeting, meetingTitle, fetchAllTranscripts]);
 
   // Copy summary to clipboard
   const handleCopySummary = useCallback(async () => {
     if (!hasVisibleSummaryContent(aiSummary)) {
-      toast.error('No summary content available to copy');
+      toast.error(i18n.t('copyOps.noSummaryContentAvailableTo'));
       return;
     }
     try {
@@ -146,7 +147,7 @@ export function useCopyOperations({
       // If still no summary content, show message
       if (!summaryMarkdown.trim()) {
         console.error('❌ No summary content available to copy');
-        toast.error('No summary content available to copy');
+        toast.error(i18n.t('copyOps.noSummaryContentAvailableTo'));
         return;
       }
 
@@ -170,10 +171,10 @@ export function useCopyOperations({
       await navigator.clipboard.writeText(fullMarkdown);
 
       console.log('✅ Successfully copied to clipboard!');
-      toast.success("Summary copied to clipboard");
+      toast.success(i18n.t('copyOps.summaryCopiedToClipboard'));
     } catch (error) {
       console.error('❌ Failed to copy summary:', error);
-      toast.error("Failed to copy summary");
+      toast.error(i18n.t('copyOps.failedToCopySummary'));
     }
   }, [aiSummary, meetingTitle, meeting, blockNoteSummaryRef]);
 

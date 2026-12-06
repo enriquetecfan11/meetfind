@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { ModelConfig } from '@/components/ModelSettingsModal';
 import { invoke as invokeTauri } from '@tauri-apps/api/core';
 import { toast } from 'sonner';
+import i18n from '@/i18n'
 
 interface UseModelConfigurationProps {
   serverAddress: string | null;
@@ -132,15 +133,15 @@ export function useModelConfiguration({ serverAddress }: UseModelConfigurationPr
       const { emit } = await import('@tauri-apps/api/event');
       await emit('model-config-updated', payload);
 
-      toast.success("Summary settings Saved successfully");
+      toast.success(i18n.t('modelConfig.summarySettingsSavedSuccessfully'));
 
     } catch (error) {
       console.error('Failed to save model config:', error);
-      toast.error("Failed to save summary settings", { description: String(error) });
+      toast.error(i18n.t('modelConfig.failedToSaveSummarySettings'), { description: String(error) });
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError('Failed to save model config: Unknown error');
+        setError(i18n.t('modelConfig.failedToSaveModelConfig'));
       }
     }
   }, [modelConfig]);

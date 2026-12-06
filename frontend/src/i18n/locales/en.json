@@ -654,5 +654,252 @@
         "description": "Import audio files to transcribe or retranscribe existing meetings with different language settings."
       }
     }
+  },
+  "permissionWarning": {
+    "microphonePermissionRequired": "Microphone Permission Required",
+    "systemAudioPermissionRequired": "System Audio Permission Required",
+    "openMicrophoneSettings": "Open Microphone Settings",
+    "openScreenRecordingSettings": "Open Screen Recording Settings",
+    "recheck": "Recheck",
+    "meetFindNeedsAccessTo": "Meet Find needs access to your microphone to record meetings. No microphone devices were detected.",
+    "pleaseCheck": "Please check:",
+    "yourMicrophoneIsConnectedAnd": "Your microphone is connected and powered on",
+    "microphonePermissionIsGrantedIn": "Microphone permission is granted in System Settings",
+    "noOtherAppIsExclusively": "No other app is exclusively using the microphone",
+    "toEnableSystemAudioOn": "To enable system audio on macOS:",
+    "installAVirtualAudioDevice": "Install a virtual audio device (e.g., BlackHole 2ch)",
+    "grantScreenRecordingPermissionTo": "Grant Screen Recording permission to Meet Find",
+    "configureYourAudioRoutingIn": "Configure your audio routing in Audio MIDI Setup"
+  },
+  "chunkProgress": {
+    "calculating": "Calculating...",
+    "processingProgress": "Processing Progress",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume",
+    "completed": "Completed",
+    "processing": "Processing",
+    "pending": "Pending",
+    "failed": "Failed"
+  },
+  "aiSummary": {
+    "agenda": "Agenda",
+    "decisions": "Decisions",
+    "actionItems": "Action Items",
+    "closingRemarks": "Closing Remarks",
+    "newSection": "New Section",
+    "errorGeneratingSummary": "Error Generating Summary",
+    "pleaseCheckYourModelConfiguration": "Please check your model configuration and API keys, or try again.",
+    "processingTranscript": "Processing Transcript",
+    "generatingSummary": "Generating Summary",
+    "noSummaryContentAvailable": "No summary content available.",
+    "tryGeneratingANewSummary": "Try generating a new summary.",
+    "aiEnhancedSummary": "AI Enhanced Summary",
+    "undo": "Undo",
+    "redo": "Redo",
+    "addNewSection": "Add new section",
+    "copy": "Copy",
+    "regenerateSummary": "Regenerate Summary",
+    "regenerate": "Regenerate"
+  },
+  "transcriptView": {
+    "recordingPaused": "Recording paused",
+    "listeningForSpeech": "Listening for speech...",
+    "clickResumeToContinueRecording": "Click resume to continue recording",
+    "speakToSeeLiveTranscription": "Speak to see live transcription",
+    "welcomeToMeetFind": "Welcome to Meet Find!",
+    "startRecordingToSeeLive": "Start recording to see live transcription",
+    "loadingMore": "Loading more...",
+    "listening": "Listening..."
+  },
+  "audioBackend": {
+    "failedToLoadBackendOptions": "Failed to load backend options",
+    "failedToChangeBackendPlease": "Failed to change backend. Please try again.",
+    "systemAudioBackend": "System Audio Backend",
+    "audioCaptureMethods": "Audio Capture Methods:",
+    "tryDifferentBackendsToFind": "Try different backends to find which works best for your system.",
+    "active": "Active",
+    "disabled": "Disabled",
+    "backendSelectionOnlyAffectsSystem": "• Backend selection only affects system audio capture",
+    "microphoneAlwaysUsesTheDefault": "• Microphone always uses the default method",
+    "changesApplyToNewRecording": "• Changes apply to new recording sessions"
+  },
+  "settingTabs": {
+    "transcript": "Transcript",
+    "aiSummary": "Ai Summary",
+    "preferences": "Preferences",
+    "about": "About"
+  },
+  "logo": {
+    "aboutMeetFind": "About Meet Find",
+    "meetFind": "Meet Find"
+  },
+  "emptyState": {
+    "noSummaryGeneratedYet": "No Summary Generated Yet",
+    "generateAnAiPoweredSummary": "Generate an AI-powered summary of your meeting transcript to get key points, action items, and decisions.",
+    "retrySummary": "Retry summary",
+    "generateSummary": "Generate Summary",
+    "pleaseSelectAModelIn": "Please select a model in Settings first"
+  },
+  "compliance": {
+    "recordingNotice": "Recording Notice",
+    "informParticipantsAboutRecording": "Inform participants about recording.",
+    "usComplianceRequired": "US compliance required",
+    "later": "Later"
+  },
+  "transcriptViewSimple": {
+    "listening": "Listening...",
+    "recordingPaused": "Recording paused",
+    "listeningForSpeech": "Listening for speech...",
+    "welcomeToMeetFind": "Welcome to Meet Find!",
+    "startRecordingToSeeLive": "Start recording to see live transcription"
+  },
+  "feedbackLink": {
+    "sendFeedback": "Send Feedback"
+  },
+  "consoleToggle": {
+    "developerConsole": "Developer Console",
+    "toggleConsole": "Toggle Console",
+    "showOrHideTheDeveloper": "Show or hide the developer console window. On Windows, this controls the console window. On macOS, this opens Terminal with app logs."
+  },
+  "bluetoothWarning": {
+    "bluetoothPlaybackDetected": "Bluetooth Playback Detected",
+    "dismissWarning": "Dismiss warning",
+    "message": "You're using <strong>{{device}}</strong> for playback. Recordings may sound distorted or sped up through Bluetooth devices. For accurate review, please use <strong>computer speakers</strong> or <strong>wired headphones</strong>."
+  },
+  "editableTitle": {
+    "editSectionTitle": "Edit section title",
+    "deleteSection": "Delete section"
+  },
+  "aiBlock": {
+    "text": "Text",
+    "justStartWritingWithPlain": "Just start writing with plain text",
+    "bulletList": "Bullet List",
+    "createABulletedList": "Create a bulleted list",
+    "heading1": "Heading 1",
+    "bigSectionHeading": "Big section heading",
+    "heading2": "Heading 2",
+    "mediumSectionHeading": "Medium section heading",
+    "typeForCommands": "Type '/' for commands..."
+  },
+  "modelDownloadProgress": {
+    "downloading": "Downloading..."
+  },
+  "meetingDetailsPage": {
+    "modelSettingsSavedSuccessfully": "Model settings saved successfully",
+    "failedToSaveModelSettings": "Failed to save model settings"
+  },
+  "meetingDetailsRoute": {
+    "noMeetingSelected": "No meeting selected",
+    "goBack": "Go Back"
+  },
+  "notesPage": {
+    "teamSyncDec26": "Team Sync - Dec 26",
+    "productReview": "Product Review",
+    "projectIdeas": "Project Ideas",
+    "actionItems": "Action Items",
+    "noteNotFound": "Note not found"
+  },
+  "sidebarProvider": {
+    "meetingNotes": "Meeting Notes",
+    "unknownError": "Unknown error"
+  },
+  "summaryGen": {
+    "processingTranscript": "Processing transcript...",
+    "generatingSummary": "Generating summary...",
+    "regeneratingSummary": "Regenerating summary...",
+    "summaryCompleted": "Summary completed",
+    "errorGeneratingSummary": "Error generating summary",
+    "failedToRegenerateSummary": "Failed to regenerate summary",
+    "yourPreviousSummaryHasBeen": "{{errorMessage}}. Your previous summary has been restored.",
+    "summaryGeneratedWithFallback": "Summary generated with fallback",
+    "englishNormalizationFailedSoThe": "English normalization failed, so the original sanitized summary was kept.",
+    "summaryGeneratedSuccessfully": "Summary generated successfully!",
+    "using": "Using {{p1}}/{{p2}}",
+    "summaryGenerationFailed": "Summary generation failed.",
+    "failedToFetchTranscriptsFor": "Failed to fetch transcripts for summary generation",
+    "loadingModelConfigurationPleaseWait": "Loading model configuration, please wait...",
+    "noTranscriptsAvailableForSummary": "No transcripts available for summary regeneration",
+    "summaryGenerationStopped": "Summary generation stopped",
+    "youCanGenerateANew": "You can generate a new summary anytime",
+    "summaryIsAlreadyFinishing": "Summary is already finishing",
+    "waitingForTheLatestResult": "Waiting for the latest result.",
+    "failedToStopSummaryGeneration": "Failed to stop summary generation",
+    "generationIsStillRunningWaiting": "Generation is still running; waiting for its latest status.",
+    "failedToGenerateSummary": "Failed to generate summary"
+  },
+  "recordingStart": {
+    "modelDownloadInProgress": "Model download in progress",
+    "pleaseWaitForTheTranscription": "Please wait for the transcription model to finish downloading before recording.",
+    "transcriptionModelNotReady": "Transcription model not ready",
+    "pleaseDownloadATranscriptionModel": "Please download a transcription model before recording.",
+    "recordingStartTimedOutPlease": "Recording start timed out — please try again"
+  },
+  "copyOps": {
+    "failedToFetchTranscriptsFor": "Failed to fetch transcripts for copying",
+    "transcriptCopiedToClipboard": "Transcript copied to clipboard",
+    "noSummaryContentAvailableTo": "No summary content available to copy",
+    "summaryCopiedToClipboard": "Summary copied to clipboard",
+    "failedToCopySummary": "Failed to copy summary"
+  },
+  "recoveryHook": {
+    "unknownError": "Unknown error",
+    "noFolderPathAvailable": "No folder path available",
+    "couldNotApplyDefaultSummary": "Could not apply default summary language",
+    "theRecoveredMeetingWasSaved": "The recovered meeting was saved, but the default summary language was not applied."
+  },
+  "recordingStop": {
+    "couldNotApplyDefaultSummary": "Could not apply default summary language",
+    "theMeetingWasSavedBut": "The meeting was saved, but the default summary language was not applied.",
+    "couldNotDetectSummaryLanguage": "Could not detect summary language",
+    "theMeetingWasSavedBut2": "The meeting was saved, but Auto could not detect the summary language.",
+    "recordingSavedSuccessfully": "Recording saved successfully!",
+    "transcriptSegmentsSaved": "{{p1}} transcript segments saved.",
+    "viewMeeting": "View Meeting",
+    "unknownError": "Unknown error",
+    "failedToSaveMeeting": "Failed to save meeting"
+  },
+  "importHook": {
+    "couldNotApplyDefaultSummary": "Could not apply default summary language",
+    "theImportedMeetingWasSaved": "The imported meeting was saved, but the default summary language was not applied."
+  },
+  "meetingData": {
+    "changesSavedSuccessfully": "Changes saved successfully",
+    "failedToSaveChanges": "Failed to save changes"
+  },
+  "paginated": {
+    "failedToLoadMeetingDetails": "Failed to load meeting details",
+    "failedToLoadTranscripts": "Failed to load transcripts"
+  },
+  "modalState": {
+    "modelReadyClosingWindow": "Model ready! Closing window..."
+  },
+  "modelConfig": {
+    "summarySettingsSavedSuccessfully": "Summary settings Saved successfully",
+    "failedToSaveSummarySettings": "Failed to save summary settings",
+    "failedToSaveModelConfig": "Failed to save model config: Unknown error"
+  },
+  "transcriptCtx": {
+    "failedToSetupTranscriptListener": "Failed to setup transcript listener. Check console for details.",
+    "transcriptCopiedToClipboard": "Transcript copied to clipboard"
+  },
+  "configCtx": {
+    "failedToLoadOllamaModels": "Failed to load Ollama models",
+    "couldNotLoadSavedRecording": "Could not load saved recording devices"
+  },
+  "ollamaCtx": {
+    "modelDownloaded": "Model {{modelName}} downloaded!",
+    "modelIsNowReadyTo": "Model is now ready to use",
+    "downloadFailed": "Download failed: {{modelName}}"
+  },
+  "importCtx": {
+    "betaFeatureDisabled": "Beta feature disabled",
+    "enableImportAudioRetranscribeIn": "Enable \"Import Audio & Retranscribe\" in Settings > Beta to use this feature."
+  },
+  "recordingNotification": {
+    "recordingStarted": "🔴 Recording Started",
+    "informAllParticipantsThisMeeting": "Inform all participants this meeting is being recorded.",
+    "donTShowThisAgain": "Don't show this again",
+    "iVeNotifiedParticipants": "I've Notified Participants"
   }
 }

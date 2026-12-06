@@ -8,6 +8,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { toast } from 'sonner';
 import { DEFAULT_TRANSCRIPTION_LANGUAGE } from '@/constants/languages';
 import { BetaFeatures, BetaFeatureKey, loadBetaFeatures, saveBetaFeatures } from '@/types/betaFeatures';
+import i18n from '@/i18n'
 
 export interface OllamaModel {
   name: string;
@@ -189,7 +190,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
         setModels(modelList);
         setError('');
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load Ollama models');
+        setError(err instanceof Error ? err.message : i18n.t('configCtx.failedToLoadOllamaModels'));
         console.error('Error loading models:', err);
       }
     };
@@ -363,7 +364,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
         }
       } catch (error) {
         console.error('Failed to load device preferences:', error);
-        toast.error('Could not load saved recording devices', { description: String(error) });
+        toast.error(i18n.t('configCtx.couldNotLoadSavedRecording'), { description: String(error) });
       }
     };
     loadDevicePreferences();

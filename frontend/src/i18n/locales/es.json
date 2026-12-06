@@ -654,5 +654,252 @@
         "description": "Importa archivos de audio para transcribirlos o retranscribe reuniones existentes con otros ajustes de idioma."
       }
     }
+  },
+  "permissionWarning": {
+    "microphonePermissionRequired": "Se necesita permiso de micrófono",
+    "systemAudioPermissionRequired": "Se necesita permiso de audio del sistema",
+    "openMicrophoneSettings": "Abrir ajustes del micrófono",
+    "openScreenRecordingSettings": "Abrir ajustes de grabación de pantalla",
+    "recheck": "Volver a comprobar",
+    "meetFindNeedsAccessTo": "Meet Find necesita acceso a tu micrófono para grabar reuniones. No se detectó ningún micrófono.",
+    "pleaseCheck": "Comprueba lo siguiente:",
+    "yourMicrophoneIsConnectedAnd": "Tu micrófono está conectado y encendido",
+    "microphonePermissionIsGrantedIn": "El permiso de micrófono está concedido en Ajustes del Sistema",
+    "noOtherAppIsExclusively": "Ninguna otra aplicación usa el micrófono en exclusiva",
+    "toEnableSystemAudioOn": "Para activar el audio del sistema en macOS:",
+    "installAVirtualAudioDevice": "Instala un dispositivo de audio virtual (p. ej., BlackHole 2ch)",
+    "grantScreenRecordingPermissionTo": "Concede a Meet Find el permiso de grabación de pantalla",
+    "configureYourAudioRoutingIn": "Configura el enrutamiento de audio en Configuración de Audio MIDI"
+  },
+  "chunkProgress": {
+    "calculating": "Calculando...",
+    "processingProgress": "Progreso del procesamiento",
+    "paused": "En pausa",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "completed": "Completado",
+    "processing": "Procesando",
+    "pending": "Pendiente",
+    "failed": "Fallido"
+  },
+  "aiSummary": {
+    "agenda": "Orden del día",
+    "decisions": "Decisiones",
+    "actionItems": "Tareas pendientes",
+    "closingRemarks": "Comentarios finales",
+    "newSection": "Nueva sección",
+    "errorGeneratingSummary": "Error al generar el resumen",
+    "pleaseCheckYourModelConfiguration": "Revisa la configuración de tu modelo y tus claves de API, o inténtalo de nuevo.",
+    "processingTranscript": "Procesando la transcripción",
+    "generatingSummary": "Generando resumen",
+    "noSummaryContentAvailable": "No hay contenido de resumen disponible.",
+    "tryGeneratingANewSummary": "Prueba a generar un resumen nuevo.",
+    "aiEnhancedSummary": "Resumen mejorado con IA",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "addNewSection": "Añadir nueva sección",
+    "copy": "Copiar",
+    "regenerateSummary": "Regenerar resumen",
+    "regenerate": "Regenerar"
+  },
+  "transcriptView": {
+    "recordingPaused": "Grabación en pausa",
+    "listeningForSpeech": "Escuchando voz...",
+    "clickResumeToContinueRecording": "Pulsa reanudar para continuar grabando",
+    "speakToSeeLiveTranscription": "Habla para ver la transcripción en directo",
+    "welcomeToMeetFind": "¡Te damos la bienvenida a Meet Find!",
+    "startRecordingToSeeLive": "Empieza a grabar para ver la transcripción en directo",
+    "loadingMore": "Cargando más...",
+    "listening": "Escuchando..."
+  },
+  "audioBackend": {
+    "failedToLoadBackendOptions": "No se pudieron cargar las opciones de backend",
+    "failedToChangeBackendPlease": "No se pudo cambiar el backend. Inténtalo de nuevo.",
+    "systemAudioBackend": "Backend de audio del sistema",
+    "audioCaptureMethods": "Métodos de captura de audio:",
+    "tryDifferentBackendsToFind": "Prueba distintos backends para encontrar el que mejor funciona en tu sistema.",
+    "active": "Activo",
+    "disabled": "Desactivado",
+    "backendSelectionOnlyAffectsSystem": "• La selección de backend solo afecta a la captura del audio del sistema",
+    "microphoneAlwaysUsesTheDefault": "• El micrófono siempre usa el método predeterminado",
+    "changesApplyToNewRecording": "• Los cambios se aplican a las nuevas sesiones de grabación"
+  },
+  "settingTabs": {
+    "transcript": "Transcripción",
+    "aiSummary": "Resumen con IA",
+    "preferences": "Preferencias",
+    "about": "Acerca de"
+  },
+  "logo": {
+    "aboutMeetFind": "Acerca de Meet Find",
+    "meetFind": "Meet Find"
+  },
+  "emptyState": {
+    "noSummaryGeneratedYet": "Aún no se ha generado ningún resumen",
+    "generateAnAiPoweredSummary": "Genera un resumen con IA de la transcripción de tu reunión para obtener los puntos clave, las tareas pendientes y las decisiones.",
+    "retrySummary": "Reintentar resumen",
+    "generateSummary": "Generar resumen",
+    "pleaseSelectAModelIn": "Selecciona primero un modelo en Ajustes"
+  },
+  "compliance": {
+    "recordingNotice": "Aviso de grabación",
+    "informParticipantsAboutRecording": "Informa a los participantes de que se está grabando.",
+    "usComplianceRequired": "Cumplimiento normativo de EE. UU. obligatorio",
+    "later": "Más tarde"
+  },
+  "transcriptViewSimple": {
+    "listening": "Escuchando...",
+    "recordingPaused": "Grabación en pausa",
+    "listeningForSpeech": "Escuchando voz...",
+    "welcomeToMeetFind": "¡Te damos la bienvenida a Meet Find!",
+    "startRecordingToSeeLive": "Empieza a grabar para ver la transcripción en directo"
+  },
+  "feedbackLink": {
+    "sendFeedback": "Enviar comentarios"
+  },
+  "consoleToggle": {
+    "developerConsole": "Consola de desarrollador",
+    "toggleConsole": "Mostrar/ocultar consola",
+    "showOrHideTheDeveloper": "Muestra u oculta la ventana de la consola de desarrollador. En Windows controla la ventana de la consola. En macOS abre Terminal con los registros de la aplicación."
+  },
+  "bluetoothWarning": {
+    "bluetoothPlaybackDetected": "Reproducción por Bluetooth detectada",
+    "dismissWarning": "Descartar aviso",
+    "message": "Estás usando <strong>{{device}}</strong> para la reproducción. Las grabaciones pueden sonar distorsionadas o aceleradas a través de dispositivos Bluetooth. Para una revisión precisa, usa los <strong>altavoces del ordenador</strong> o unos <strong>auriculares con cable</strong>."
+  },
+  "editableTitle": {
+    "editSectionTitle": "Editar título de la sección",
+    "deleteSection": "Eliminar sección"
+  },
+  "aiBlock": {
+    "text": "Texto",
+    "justStartWritingWithPlain": "Empieza a escribir con texto sin formato",
+    "bulletList": "Lista con viñetas",
+    "createABulletedList": "Crea una lista con viñetas",
+    "heading1": "Encabezado 1",
+    "bigSectionHeading": "Encabezado de sección grande",
+    "heading2": "Encabezado 2",
+    "mediumSectionHeading": "Encabezado de sección mediano",
+    "typeForCommands": "Escribe «/» para ver los comandos..."
+  },
+  "modelDownloadProgress": {
+    "downloading": "Descargando..."
+  },
+  "meetingDetailsPage": {
+    "modelSettingsSavedSuccessfully": "Ajustes del modelo guardados correctamente",
+    "failedToSaveModelSettings": "No se pudieron guardar los ajustes del modelo"
+  },
+  "meetingDetailsRoute": {
+    "noMeetingSelected": "Ninguna reunión seleccionada",
+    "goBack": "Volver"
+  },
+  "notesPage": {
+    "teamSyncDec26": "Sincronización de equipo - 26 dic",
+    "productReview": "Revisión de producto",
+    "projectIdeas": "Ideas de proyecto",
+    "actionItems": "Tareas pendientes",
+    "noteNotFound": "Nota no encontrada"
+  },
+  "sidebarProvider": {
+    "meetingNotes": "Notas de reuniones",
+    "unknownError": "Error desconocido"
+  },
+  "summaryGen": {
+    "processingTranscript": "Procesando la transcripción...",
+    "generatingSummary": "Generando resumen...",
+    "regeneratingSummary": "Regenerando resumen...",
+    "summaryCompleted": "Resumen completado",
+    "errorGeneratingSummary": "Error al generar el resumen",
+    "failedToRegenerateSummary": "No se pudo regenerar el resumen",
+    "yourPreviousSummaryHasBeen": "{{errorMessage}}. Se ha restaurado tu resumen anterior.",
+    "summaryGeneratedWithFallback": "Resumen generado con solución alternativa",
+    "englishNormalizationFailedSoThe": "Falló la normalización a inglés, así que se conservó el resumen original saneado.",
+    "summaryGeneratedSuccessfully": "¡Resumen generado correctamente!",
+    "using": "Usando {{p1}}/{{p2}}",
+    "summaryGenerationFailed": "La generación del resumen falló.",
+    "failedToFetchTranscriptsFor": "No se pudieron obtener las transcripciones para generar el resumen",
+    "loadingModelConfigurationPleaseWait": "Cargando la configuración del modelo, espera un momento...",
+    "noTranscriptsAvailableForSummary": "No hay transcripciones disponibles para regenerar el resumen",
+    "summaryGenerationStopped": "Generación del resumen detenida",
+    "youCanGenerateANew": "Puedes generar un resumen nuevo cuando quieras",
+    "summaryIsAlreadyFinishing": "El resumen ya está terminando",
+    "waitingForTheLatestResult": "Esperando el último resultado.",
+    "failedToStopSummaryGeneration": "No se pudo detener la generación del resumen",
+    "generationIsStillRunningWaiting": "La generación sigue en curso; esperando su último estado.",
+    "failedToGenerateSummary": "No se pudo generar el resumen"
+  },
+  "recordingStart": {
+    "modelDownloadInProgress": "Descarga de modelo en curso",
+    "pleaseWaitForTheTranscription": "Espera a que termine la descarga del modelo de transcripción antes de grabar.",
+    "transcriptionModelNotReady": "El modelo de transcripción no está listo",
+    "pleaseDownloadATranscriptionModel": "Descarga un modelo de transcripción antes de grabar.",
+    "recordingStartTimedOutPlease": "Se agotó el tiempo para iniciar la grabación; inténtalo de nuevo"
+  },
+  "copyOps": {
+    "failedToFetchTranscriptsFor": "No se pudieron obtener las transcripciones para copiar",
+    "transcriptCopiedToClipboard": "Transcripción copiada al portapapeles",
+    "noSummaryContentAvailableTo": "No hay contenido de resumen para copiar",
+    "summaryCopiedToClipboard": "Resumen copiado al portapapeles",
+    "failedToCopySummary": "No se pudo copiar el resumen"
+  },
+  "recoveryHook": {
+    "unknownError": "Error desconocido",
+    "noFolderPathAvailable": "No hay ruta de carpeta disponible",
+    "couldNotApplyDefaultSummary": "No se pudo aplicar el idioma de resumen predeterminado",
+    "theRecoveredMeetingWasSaved": "La reunión recuperada se guardó, pero no se aplicó el idioma de resumen predeterminado."
+  },
+  "recordingStop": {
+    "couldNotApplyDefaultSummary": "No se pudo aplicar el idioma de resumen predeterminado",
+    "theMeetingWasSavedBut": "La reunión se guardó, pero no se aplicó el idioma de resumen predeterminado.",
+    "couldNotDetectSummaryLanguage": "No se pudo detectar el idioma del resumen",
+    "theMeetingWasSavedBut2": "La reunión se guardó, pero «Automático» no pudo detectar el idioma del resumen.",
+    "recordingSavedSuccessfully": "¡Grabación guardada correctamente!",
+    "transcriptSegmentsSaved": "{{p1}} segmentos de transcripción guardados.",
+    "viewMeeting": "Ver reunión",
+    "unknownError": "Error desconocido",
+    "failedToSaveMeeting": "No se pudo guardar la reunión"
+  },
+  "importHook": {
+    "couldNotApplyDefaultSummary": "No se pudo aplicar el idioma de resumen predeterminado",
+    "theImportedMeetingWasSaved": "La reunión importada se guardó, pero no se aplicó el idioma de resumen predeterminado."
+  },
+  "meetingData": {
+    "changesSavedSuccessfully": "Cambios guardados correctamente",
+    "failedToSaveChanges": "No se pudieron guardar los cambios"
+  },
+  "paginated": {
+    "failedToLoadMeetingDetails": "No se pudieron cargar los detalles de la reunión",
+    "failedToLoadTranscripts": "No se pudieron cargar las transcripciones"
+  },
+  "modalState": {
+    "modelReadyClosingWindow": "¡Modelo listo! Cerrando la ventana..."
+  },
+  "modelConfig": {
+    "summarySettingsSavedSuccessfully": "Ajustes del resumen guardados correctamente",
+    "failedToSaveSummarySettings": "No se pudieron guardar los ajustes del resumen",
+    "failedToSaveModelConfig": "No se pudo guardar la configuración del modelo: error desconocido"
+  },
+  "transcriptCtx": {
+    "failedToSetupTranscriptListener": "No se pudo configurar el receptor de transcripciones. Revisa la consola para más detalles.",
+    "transcriptCopiedToClipboard": "Transcripción copiada al portapapeles"
+  },
+  "configCtx": {
+    "failedToLoadOllamaModels": "No se pudieron cargar los modelos de Ollama",
+    "couldNotLoadSavedRecording": "No se pudieron cargar los dispositivos de grabación guardados"
+  },
+  "ollamaCtx": {
+    "modelDownloaded": "¡Modelo {{modelName}} descargado!",
+    "modelIsNowReadyTo": "El modelo ya está listo para usarse",
+    "downloadFailed": "La descarga falló: {{modelName}}"
+  },
+  "importCtx": {
+    "betaFeatureDisabled": "Función beta desactivada",
+    "enableImportAudioRetranscribeIn": "Activa «Importar audio y retranscribir» en Ajustes > Beta para usar esta función."
+  },
+  "recordingNotification": {
+    "recordingStarted": "🔴 Grabación iniciada",
+    "informAllParticipantsThisMeeting": "Informa a todos los participantes de que se está grabando esta reunión.",
+    "donTShowThisAgain": "No volver a mostrar",
+    "iVeNotifiedParticipants": "He avisado a los participantes"
   }
 }

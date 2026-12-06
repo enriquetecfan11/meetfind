@@ -2,6 +2,7 @@
 
 import { Block } from '@/types';
 import { useRef, useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next'
 
 interface BlockProps {
   block: Block;
@@ -28,32 +29,33 @@ interface CommandOption {
 
 const COMMANDS: CommandOption[] = [
   { 
+  const { t } = useTranslation();
     id: 'text', 
-    label: 'Text', 
+    label: t('aiBlock.text'), 
     type: 'text', 
     icon: 'T', 
-    description: 'Just start writing with plain text' 
+    description: t('aiBlock.justStartWritingWithPlain') 
   },
   { 
     id: 'bullet', 
-    label: 'Bullet List', 
+    label: t('aiBlock.bulletList'), 
     type: 'bullet', 
     icon: '•', 
-    description: 'Create a bulleted list' 
+    description: t('aiBlock.createABulletedList') 
   },
   { 
     id: 'h1', 
-    label: 'Heading 1', 
+    label: t('aiBlock.heading1'), 
     type: 'heading1', 
     icon: 'H1', 
-    description: 'Big section heading' 
+    description: t('aiBlock.bigSectionHeading') 
   },
   { 
     id: 'h2', 
-    label: 'Heading 2', 
+    label: t('aiBlock.heading2'), 
     type: 'heading2', 
     icon: 'H2', 
-    description: 'Medium section heading' 
+    description: t('aiBlock.mediumSectionHeading') 
   },
 ];
 
@@ -71,6 +73,7 @@ export const BlockComponent: React.FC<BlockProps> = ({
   onNavigate,
   onCreateNewBlock,
 }) => {
+  const { t } = useTranslation();
   const [showCommands, setShowCommands] = useState(false);
   const [commandFilter, setCommandFilter] = useState('');
   const [selectedCommandIndex, setSelectedCommandIndex] = useState(0);
@@ -250,7 +253,7 @@ export const BlockComponent: React.FC<BlockProps> = ({
             ${block.type === 'heading1' ? 'text-xl font-bold' : ''}
             ${block.type === 'heading2' ? 'text-lg font-semibold' : ''}
           `}
-          placeholder="Type '/' for commands..."
+          placeholder={t('aiBlock.typeForCommands')}
         />
 
         {showCommands && (

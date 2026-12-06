@@ -11,6 +11,7 @@ import {
   applyPinnedSummaryLanguageToMeeting,
   detectAndCacheSummaryLanguage,
 } from '@/lib/summary-language-preferences';
+import i18n from '@/i18n'
 
 type SummaryStatus = 'idle' | 'processing' | 'summarizing' | 'regenerating' | 'completed' | 'error';
 
@@ -268,8 +269,8 @@ export function useRecordingStop(
             shouldDetectSummaryLanguage = !(await applyPinnedSummaryLanguageToMeeting(meetingId));
           } catch (error) {
             console.warn('Failed to apply pinned summary language preference for new meeting:', error);
-            toast.warning('Could not apply default summary language', {
-              description: 'The meeting was saved, but the default summary language was not applied.',
+            toast.warning(i18n.t('recordingStop.couldNotApplyDefaultSummary'), {
+              description: i18n.t('recordingStop.theMeetingWasSavedBut'),
             });
           }
 
@@ -281,8 +282,8 @@ export function useRecordingStop(
               );
             } catch (error) {
               console.warn('Failed to detect summary language for new meeting:', error);
-              toast.warning('Could not detect summary language', {
-                description: 'The meeting was saved, but Auto could not detect the summary language.',
+              toast.warning(i18n.t('recordingStop.couldNotDetectSummaryLanguage'), {
+                description: i18n.t('recordingStop.theMeetingWasSavedBut2'),
               });
             }
           }
@@ -321,10 +322,10 @@ export function useRecordingStop(
           setStatus(RecordingStatus.COMPLETED);
 
           // Show success toast with navigation option
-          toast.success('Recording saved successfully!', {
-            description: `${freshTranscripts.length} transcript segments saved.`,
+          toast.success(i18n.t('recordingStop.recordingSavedSuccessfully'), {
+            description: i18n.t('recordingStop.transcriptSegmentsSaved', { p1: freshTranscripts.length }),
             action: {
-              label: 'View Meeting',
+              label: i18n.t('recordingStop.viewMeeting'),
               onClick: () => {
                 router.push(`/meeting-details?id=${meetingId}`);
               }
@@ -343,9 +344,9 @@ export function useRecordingStop(
 
         } catch (saveError) {
           console.error('Failed to save meeting to database:', saveError);
-          setStatus(RecordingStatus.ERROR, saveError instanceof Error ? saveError.message : 'Unknown error');
-          toast.error('Failed to save meeting', {
-            description: saveError instanceof Error ? saveError.message : 'Unknown error'
+          setStatus(RecordingStatus.ERROR, saveError instanceof Error ? saveError.message : i18n.t('recordingStop.unknownError'));
+          toast.error(i18n.t('recordingStop.failedToSaveMeeting'), {
+            description: saveError instanceof Error ? saveError.message : i18n.t('recordingStop.unknownError')
           });
           throw saveError;
         }
@@ -359,7 +360,7 @@ export function useRecordingStop(
       setIsRecordingDisabled(false);
     } catch (error) {
       console.error('Error in handleRecordingStop:', error);
-      setStatus(RecordingStatus.ERROR, error instanceof Error ? error.message : 'Unknown error');
+      setStatus(RecordingStatus.ERROR, error instanceof Error ? error.message : i18n.t('recordingStop.unknownError'));
       // isRecording already set to false at function start
       setIsRecordingDisabled(false);
     } finally {

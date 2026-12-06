@@ -97,15 +97,15 @@ export function useSummaryGeneration({
   const getSummaryStatusMessage = useCallback((status: SummaryStatus) => {
     switch (status) {
       case 'processing':
-        return 'Processing transcript...';
+        return i18n.t('summaryGen.processingTranscript');
       case 'summarizing':
-        return 'Generating summary...';
+        return i18n.t('summaryGen.generatingSummary');
       case 'regenerating':
-        return 'Regenerating summary...';
+        return i18n.t('summaryGen.regeneratingSummary');
       case 'completed':
-        return 'Summary completed';
+        return i18n.t('summaryGen.summaryCompleted');
       case 'error':
-        return 'Error generating summary';
+        return i18n.t('summaryGen.errorGeneratingSummary');
       default:
         return '';
     }
@@ -122,7 +122,7 @@ export function useSummaryGeneration({
     activeProcessIdRef.current = null;
     setSummaryError(message);
     setSummaryStatus('error');
-    toast.error(`Failed to ${isRegeneration ? 'regenerate' : 'generate'} summary`, {
+    toast.error((isRegeneration ? i18n.t('summaryGen.failedToRegenerateSummary') : i18n.t('summaryGen.failedToGenerateSummary')), {
       description: message,
     });
   }, [meeting.id]);
@@ -181,8 +181,8 @@ export function useSummaryGeneration({
           setAiSummary(restoredSummary);
           setSummaryStatus('completed');
           setSummaryError(null);
-          toast.error('Failed to regenerate summary', {
-            description: `${errorMessage}. Your previous summary has been restored.`,
+          toast.error(i18n.t('summaryGen.failedToRegenerateSummary'), {
+            description: i18n.t('summaryGen.yourPreviousSummaryHasBeen', { errorMessage }),
           });
           activeProcessIdRef.current = null;
           return;
@@ -210,11 +210,11 @@ export function useSummaryGeneration({
       activeProcessIdRef.current = null;
       setSummaryError(null);
       if (metadata.normalizationFallback) {
-        toast.warning('Summary generated with fallback', {
-          description: 'English normalization failed, so the original sanitized summary was kept.',
+        toast.warning(i18n.t('summaryGen.summaryGeneratedWithFallback'), {
+          description: i18n.t('summaryGen.englishNormalizationFailedSoThe'),
         });
       } else {
-        toast.success('Summary generated successfully!', {
+        toast.success(i18n.t('summaryGen.summaryGeneratedSuccessfully'), {
           description: metadata.reasoningStripped
             ? 'Your meeting summary is ready. Model reasoning was filtered out of the notes.'
             : 'Your meeting summary is ready',
@@ -279,8 +279,8 @@ export function useSummaryGeneration({
         return;
       }
 
-      toast.info(`${isRegeneration ? 'Regenerating' : 'Generating'} summary...`, {
-        description: `Using ${modelConfig.provider}/${modelConfig.model}`,
+      toast.info((isRegeneration ? i18n.t('summaryGen.regeneratingSummary') : i18n.t('summaryGen.generatingSummary')), {
+        description: i18n.t('summaryGen.using', { p1: modelConfig.provider, p2: modelConfig.model }),
         duration: 3000,
       });
 
@@ -314,7 +314,7 @@ export function useSummaryGeneration({
       startSummaryPolling(meeting.id, processId, result =>
         pollingResultRef.current(result, generationId, isRegeneration));
     } catch (error) {
-      await failGeneration(generationId, isRegeneration, error instanceof Error ? error.message : 'Summary generation failed.');
+      await failGeneration(generationId, isRegeneration, error instanceof Error ? error.message : i18n.t('summaryGen.summaryGenerationFailed'));
     }
   }, [
     failGeneration,
@@ -357,7 +357,7 @@ export function useSummaryGeneration({
       return allData.transcripts;
     } catch (error) {
       console.error('❌ Error fetching all transcripts:', error);
-      toast.error('Failed to fetch transcripts for summary generation');
+      toast.error(i18n.t('summaryGen.failedToFetchTranscriptsFor'));
       return [];
     }
   }, []);
@@ -387,7 +387,7 @@ export function useSummaryGeneration({
 
   const handleGenerateSummary = useCallback(async (customPrompt: string = '') => {
     if (isModelConfigLoading) {
-      toast.info('Loading model configuration, please wait...');
+      toast.info(i18n.t('summaryGen.loadingModelConfigurationPleaseWait'));
       return;
     }
     const allTranscripts = await fetchAllTranscripts(meeting.id);
@@ -449,7 +449,7 @@ export function useSummaryGeneration({
 
     if (!allTranscripts.length) {
       console.error('No transcripts available for regeneration');
-      toast.error('No transcripts available for summary regeneration');
+      toast.error(i18n.t('summaryGen.noTranscriptsAvailableForSummary'));
       return;
     }
 
@@ -468,8 +468,8 @@ export function useSummaryGeneration({
       activeProcessIdRef.current = null;
       setSummaryStatus('idle');
       setSummaryError(null);
-      toast.info('Summary generation stopped', {
-        description: 'You can generate a new summary anytime',
+      toast.info(i18n.t('summaryGen.summaryGenerationStopped'), {
+        description: i18n.t('summaryGen.youCanGenerateANew'),
         duration: 3000,
       });
       return;
@@ -489,13 +489,13 @@ export function useSummaryGeneration({
         stopSummaryPolling(meeting.id, processId);
         setSummaryStatus('idle');
         setSummaryError(null);
-        toast.info('Summary generation stopped', {
-          description: 'You can generate a new summary anytime',
+        toast.info(i18n.t('summaryGen.summaryGenerationStopped'), {
+          description: i18n.t('summaryGen.youCanGenerateANew'),
           duration: 3000,
         });
       } else if (activeProcessIdRef.current === processId) {
-        toast.info('Summary is already finishing', {
-          description: 'Waiting for the latest result.',
+        toast.info(i18n.t('summaryGen.summaryIsAlreadyFinishing'), {
+          description: i18n.t('summaryGen.waitingForTheLatestResult'),
         });
       }
     } catch (error) {
@@ -504,8 +504,8 @@ export function useSummaryGeneration({
         generationId === generationIdRef.current
         && activeProcessIdRef.current === processId
       ) {
-        toast.error('Failed to stop summary generation', {
-          description: 'Generation is still running; waiting for its latest status.',
+        toast.error(i18n.t('summaryGen.failedToStopSummaryGeneration'), {
+          description: i18n.t('summaryGen.generationIsStillRunningWaiting'),
         });
       }
     }

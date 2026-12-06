@@ -1,5 +1,6 @@
 import React from 'react';
 import { Clock, Users, Calendar, Tag } from 'lucide-react';
+import { useTranslation } from 'react-i18next'
 
 interface PageProps {
   params: {
@@ -27,10 +28,11 @@ export function generateStaticParams() {
 }
 
 const NotePage = ({ params }: PageProps) => {
+  const { t } = useTranslation();
   // This would normally come from your database
   const sampleData: Record<string, Note> = {
     'team-sync-dec-26': {
-      title: 'Team Sync - Dec 26',
+      title: t('notesPage.teamSyncDec26'),
       date: '2024-12-26',
       time: '10:00 AM - 11:00 AM',
       attendees: ['John Doe', 'Jane Smith', 'Mike Johnson'],
@@ -61,7 +63,7 @@ Team sync discussion about Q1 2024 goals and current project status.
       `
     },
     'product-review': {
-      title: 'Product Review',
+      title: t('notesPage.productReview'),
       date: '2024-12-26',
       time: '2:00 PM - 3:00 PM',
       attendees: ['Sarah Wilson', 'Tom Brown', 'Alex Chen'],
@@ -84,7 +86,7 @@ Quarterly product review session with stakeholders.
       `
     },
     'project-ideas': {
-      title: 'Project Ideas',
+      title: t('notesPage.projectIdeas'),
       date: '2024-12-26',
       tags: ['Ideas', 'Planning'],
       content: `
@@ -102,7 +104,7 @@ Quarterly product review session with stakeholders.
       `
     },
     'action-items': {
-      title: 'Action Items',
+      title: t('notesPage.actionItems'),
       date: '2024-12-26',
       tags: ['Tasks', 'Todo', 'Planning'],
       content: `
@@ -129,7 +131,7 @@ Quarterly product review session with stakeholders.
   const note = sampleData[params.id as keyof typeof sampleData];
 
   if (!note) {
-    return <div className="p-8">Note not found</div>;
+    return <div className="p-8">{t('notesPage.noteNotFound')}</div>;
   }
 
   return (
