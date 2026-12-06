@@ -79,7 +79,7 @@
         "longDescription": "Meet Find is a free, open-source AI meeting assistant, based on Meetily Community Edition. Record meetings, transcribe audio locally and create AI summaries using local models or a provider you choose. Your recordings and transcripts stay on your device.",
         "category": "Productivity",
         "publisher": "Enrique Rodriguez Vela",
-        "homepage": "https://github.com/enriquetecfan11/meet-find",
+        "homepage": "https://github.com/enriquetecfan11/meetfind",
         "targets": [
             "deb",
             "appimage",
