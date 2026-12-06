@@ -24,6 +24,8 @@ Documentación técnica derivada de la lectura del código (commit `8b6b748`). L
 
 ### Diagramas generales (`diagramas/`)
 
+Vista conjunta con todos los diagramas: [diagramas/index.md](diagramas/index.md).
+
 | Diagrama | Tipo | Archivo |
 | --- | --- | --- |
 | Arquitectura general | architecture | [arquitectura-general.html](diagramas/arquitectura-general.html) |
