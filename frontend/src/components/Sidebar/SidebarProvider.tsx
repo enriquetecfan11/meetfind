@@ -82,6 +82,8 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
   const [isMeetingActive, setIsMeetingActive] = useState(false);
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [isSearching, setIsSearching] = useState(false);
+  // There is no remote backend: meetings come from the local Tauri database.
+  // The value only signals that the local data source is ready to be queried.
   const [serverAddress, setServerAddress] = useState('');
   const [transcriptServerAddress, setTranscriptServerAddress] = useState('');
   const summaryPollsRef = React.useRef(new Map<string, SummaryPoll>());
@@ -115,7 +117,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const fetchSettings = async () => {
-      setServerAddress('http://localhost:5167');
+      setServerAddress('local');
       setTranscriptServerAddress('http://127.0.0.1:8178/stream');
     };
     fetchSettings();
