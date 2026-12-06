@@ -69,6 +69,10 @@ Use npm (bundled with Node.js 18+; the lockfile is `frontend/package-lock.json`)
 - Report exactly what ran, observed results, the platform, and what remains untested. Never invent build, test, or hardware results. If nothing was run, say so.
 - Use synthetic or redacted reproduction data. Never share private recordings, transcripts, credentials, or unredacted logs and attachments.
 
+## Documentation
+
+- Whenever you finish touching anything, document what is important in its corresponding screen document under [docs/screens/](docs/screens/) (index in [docs/README.md](docs/README.md)). Update the screen's diagram source in `docs/diagramas/fuentes/` when its flow changes.
+
 ## Git and Publication
 
 - Do not commit, push, create issues or PRs, or post comments without explicit user authorization for that action. Permission to edit locally is not permission to publish.
