@@ -169,6 +169,7 @@ fn map_recording_start_error<R: Runtime>(
             error!("Failed to initialize speech recognition: {source:#}");
             let error = RecordingStartError::TranscriptionRuntime(source);
             if let Err(emit_error) = app.emit("transcription-error", serde_json::json!({
+                "code": TRANSCRIPTION_RUNTIME_START_ERROR_CODE,
                 "error": error.to_string(),
                 "userMessage": TRANSCRIPTION_RUNTIME_USER_MESSAGE,
                 "actionable": false,
@@ -333,7 +334,7 @@ fn resolve_system_for_start<R: Runtime>(app: &AppHandle<R>, requested: Option<&s
                 Some(Arc::new(device))
             }
             Err(e) => {
-                let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true, "message": e.to_string()}));
+                let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "LINUX_AUDIO_ERROR", e.to_string(), serde_json::json!({"detail": e.to_string()})));
                 None
             }
         }
@@ -464,6 +465,8 @@ pub async fn start_recording_with_meeting_name<R: Runtime>(
         // Emit error event for frontend - actionable: false to show toast instead of modal
         // (download progress is already shown in top-right toast)
         let _ = app.emit("transcription-error", serde_json::json!({
+            "code": "RECORDING_CANNOT_START",
+            "params": { "detail": validation_error },
             "error": validation_error,
             "userMessage": format!("Recording cannot start: {}", validation_error),
             "actionable": false,
@@ -539,7 +542,7 @@ pub async fn start_recording_with_meeting_name<R: Runtime>(
     manager.set_error_callback(move |error| {
         let _ = app_for_error.emit("recording-error", error.user_message());
         #[cfg(target_os = "linux")]
-        let _ = app_for_error.emit("linux-audio-notice", serde_json::json!({"error": true, "message": error.user_message()}));
+        let _ = app_for_error.emit("linux-audio-notice", crate::i18n::coded_notice(true, error.code(), error.user_message(), serde_json::json!({"detail": error.user_message()})));
     });
 
     // Start recording with resolved devices (replaces start_recording_with_defaults_and_auto_save call)
@@ -556,7 +559,7 @@ pub async fn start_recording_with_meeting_name<R: Runtime>(
     #[cfg(target_os = "linux")]
     if let (Some(requested), Some(active)) = (preferred_system_name.as_deref(), manager.get_state().get_system_device()) {
         if requested != active.name {
-            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": false, "message": format!("System audio switched to {} for this meeting.", super::devices::device_label(&active.name))}));
+            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(false, "SYSTEM_AUDIO_SWITCHED", format!("System audio switched to {} for this meeting.", super::devices::device_label(&active.name)), serde_json::json!({"device": super::devices::device_label(&active.name)})));
         }
     }
     #[cfg(target_os = "linux")]
@@ -692,6 +695,8 @@ pub async fn start_recording_with_devices_and_meeting<R: Runtime>(
         // Emit error event for frontend - actionable: false to show toast instead of modal
         // (download progress is already shown in top-right toast)
         let _ = app.emit("transcription-error", serde_json::json!({
+            "code": "RECORDING_CANNOT_START",
+            "params": { "detail": validation_error },
             "error": validation_error,
             "userMessage": format!("Recording cannot start: {}", validation_error),
             "actionable": false,
@@ -753,7 +758,7 @@ pub async fn start_recording_with_devices_and_meeting<R: Runtime>(
     manager.set_error_callback(move |error| {
         let _ = app_for_error.emit("recording-error", error.user_message());
         #[cfg(target_os = "linux")]
-        let _ = app_for_error.emit("linux-audio-notice", serde_json::json!({"error": true, "message": error.user_message()}));
+        let _ = app_for_error.emit("linux-audio-notice", crate::i18n::coded_notice(true, error.code(), error.user_message(), serde_json::json!({"detail": error.user_message()})));
     });
 
     // Start recording with specified devices and auto_save setting
@@ -770,7 +775,7 @@ pub async fn start_recording_with_devices_and_meeting<R: Runtime>(
     #[cfg(target_os = "linux")]
     if let (Some(requested), Some(active)) = (system_device_name.as_deref(), manager.get_state().get_system_device()) {
         if requested != active.name {
-            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": false, "message": format!("System audio switched to {} for this meeting.", super::devices::device_label(&active.name))}));
+            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(false, "SYSTEM_AUDIO_SWITCHED", format!("System audio switched to {} for this meeting.", super::devices::device_label(&active.name)), serde_json::json!({"device": super::devices::device_label(&active.name)})));
         }
     }
     #[cfg(target_os = "linux")]
@@ -930,8 +935,8 @@ async fn stop_recording_for_session<R: Runtime>(
             #[cfg(not(target_os = "linux"))]
             return Err(format!("Failed to stop audio streams: {}", e));
             #[cfg(target_os = "linux")]
-            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true,
-                "message": format!("Some queued audio could not be preserved: {}. Saving the available recording.", e)}));
+            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "QUEUED_AUDIO_NOT_PRESERVED",
+                format!("Some queued audio could not be preserved: {}. Saving the available recording.", e), serde_json::json!({"detail": e.to_string()})));
         }
     }
 
@@ -1424,6 +1429,7 @@ async fn perform_mic_hot_swap_task<R: Runtime>(
                     error!("[HOT_SWAP] Mic swap failed after retry: {}", e);
                     if session_live(session) {
                         let _ = app.emit("mic-swap-failed", serde_json::json!({
+                            "code": "MIC_SWAP_FAILED",
                             "error": e,
                             "device_name": new_device_name,
                             "device_label": super::devices::device_label(&new_device_name),
@@ -1602,14 +1608,14 @@ fn spawn_device_event_processor<R: Runtime>(
                         if linux_audio_loss_expired(&mut audio_loss_since, all_ended, tokio::time::Instant::now())
                             && !MIC_SWAP_IN_PROGRESS.load(Ordering::SeqCst)
                         {
-                            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true, "message": "Audio capture is unavailable. Stopping and saving this recording."}));
+                            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "AUDIO_CAPTURE_UNAVAILABLE", "Audio capture is unavailable. Stopping and saving this recording.", serde_json::json!({})));
                             let result = stop_recording_for_session(app.clone(), RecordingArgs { save_path: String::new() }, Some(&session)).await;
                             let result = result.and_then(|outcome| {
                                 if outcome == StopOutcome::Stopped { app.emit("recording-stop-complete", true).map_err(|e| e.to_string()) } else { Ok(()) }
                             });
                             if let Err(e) = result {
                                 error!("Automatic recording shutdown failed: {}", e);
-                                let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true, "message": format!("Could not finish saving the recording: {}", e)}));
+                                let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "RECORDING_SAVE_FAILED", format!("Could not finish saving the recording: {}", e), serde_json::json!({"detail": e.to_string()})));
                             }
                             break;
                         }
@@ -1730,8 +1736,8 @@ async fn swap_linux_stream<R: Runtime>(
     if let Some(old) = old {
         if let Err(e) = old.stop().await {
             if session_live(session) {
-                let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true,
-                    "message": format!("Some audio from the previous device could not be preserved: {}", e)}));
+                let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "PREVIOUS_DEVICE_AUDIO_NOT_PRESERVED",
+                    format!("Some audio from the previous device could not be preserved: {}", e), serde_json::json!({"detail": e.to_string()})));
             }
         }
     }
@@ -1762,11 +1768,12 @@ async fn follow_linux_default<R: Runtime>(app: &AppHandle<R>, session: &Arc<supe
             *attempts = (String::new(), 0);
             if session_live(session) {
                 let role = if microphone { "Microphone" } else { "System audio" };
-                let _ = app.emit("linux-audio-notice", serde_json::json!({"error": false, "message": format!("{} switched to {} to follow your system default.", role, super::devices::device_label(&device.name))}));
+                let role_code = if microphone { "microphone" } else { "system" };
+                let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(false, "DEVICE_FOLLOWED_DEFAULT", format!("{} switched to {} to follow your system default.", role, super::devices::device_label(&device.name)), serde_json::json!({"role": role_code, "device": super::devices::device_label(&device.name)})));
             }
         }
         Err(e) if attempts.1 == 1 && session_live(session) => {
-            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true, "message": format!("Could not follow the default audio device: {}", e)}));
+            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "FOLLOW_DEFAULT_FAILED", format!("Could not follow the default audio device: {}", e), serde_json::json!({"detail": e.to_string()})));
         }
         Err(_) => {}
     }
@@ -1865,14 +1872,15 @@ async fn repair_linux_stream<R: Runtime>(
     ).await;
     if !session_live(session) { return; }
     let role = if microphone { "Microphone" } else { "System audio" };
+    let role_code = if microphone { "microphone" } else { "system" };
     match result {
         Ok(Some(device)) if device.name != previous_name => {
-            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": false,
-                "message": format!("{} switched to {} for this meeting.", role, super::devices::device_label(&device.name))}));
+            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(false, "DEVICE_SWITCHED",
+                format!("{} switched to {} for this meeting.", role, super::devices::device_label(&device.name)), serde_json::json!({"role": role_code, "device": super::devices::device_label(&device.name)})));
         }
         Err(e) if attempts.1 == 1 => {
-            let _ = app.emit("linux-audio-notice", serde_json::json!({"error": true,
-                "message": format!("{} is unavailable: {}", role, e)}));
+            let _ = app.emit("linux-audio-notice", crate::i18n::coded_notice(true, "DEVICE_UNAVAILABLE",
+                format!("{} is unavailable: {}", role, e), serde_json::json!({"role": role_code, "detail": e.to_string()})));
         }
         _ => {}
     }
@@ -1990,6 +1998,7 @@ async fn trigger_mic_fallback_to_default<R: Runtime>(
             let _ = app.emit(
                 "mic-swap-failed",
                 serde_json::json!({
+                    "code": "MIC_DEFAULT_QUERY_FAILED",
                     "error": format!("Failed to query default input: {}", e),
                     "device_name": disconnected_name,
                     "device_label": super::devices::device_label(&disconnected_name),
@@ -2032,6 +2041,7 @@ async fn trigger_mic_fallback_to_default<R: Runtime>(
                 let _ = app.emit(
                     "mic-swap-failed",
                     serde_json::json!({
+                        "code": "MIC_DEFAULT_STILL_DISCONNECTED",
                         "error": "System default input still reports disconnected device after retry",
                         "device_name": disconnected_name,
                         "device_label": super::devices::device_label(&disconnected_name),
@@ -2051,6 +2061,7 @@ async fn trigger_mic_fallback_to_default<R: Runtime>(
                 let _ = app.emit(
                     "mic-swap-failed",
                     serde_json::json!({
+                        "code": "MIC_DEFAULT_REQUERY_FAILED",
                         "error": format!("Failed to re-query default input: {}", e),
                         "device_name": disconnected_name,
                         "device_label": super::devices::device_label(&disconnected_name),

@@ -5,6 +5,8 @@ import { recordingService } from '@/services/recordingService';
 import { toast } from 'sonner';
 import { listen } from '@tauri-apps/api/event';
 import { resolveDeviceLabel } from '@/lib/audioDevices';
+import i18n from '@/i18n';
+import { translateCoded, type CodedPayload } from '@/lib/errorCodes';
 
 /**
  * Recording state synchronized with backend
@@ -241,10 +243,11 @@ export function RecordingStateProvider({ children }: { children: React.ReactNode
   useEffect(() => {
     let cancelled = false;
     let unlisten: (() => void) | undefined;
-    listen<{ error: boolean; message: string }>('linux-audio-notice', ({ payload }) => {
+    listen<{ error: boolean; message: string } & CodedPayload>('linux-audio-notice', ({ payload }) => {
       if (cancelled) return;
-      if (payload.error) toast.error(payload.message, { duration: 8000 });
-      else toast.info(payload.message, { duration: 6000 });
+      const message = translateCoded(payload, payload.message);
+      if (payload.error) toast.error(message, { duration: 8000 });
+      else toast.info(message, { duration: 6000 });
     }).then(fn => { if (cancelled) fn(); else unlisten = fn; }).catch(console.error);
     return () => { cancelled = true; unlisten?.(); };
   }, []);
@@ -288,7 +291,7 @@ export function RecordingStateProvider({ children }: { children: React.ReactNode
           // selected mic that wasn't available at start (backend fell back to
           // the default). Copy is worded to be accurate for both.
           toast.info(
-            `Microphone switched to ${label} for this meeting.`,
+            i18n.t('recording.micSwitched', { device: label }),
             { duration: 6000 }
           );
         });
@@ -303,7 +306,7 @@ export function RecordingStateProvider({ children }: { children: React.ReactNode
           // available" — expected, not an error worth a toast.
           if (isRecordingRef.current) {
             toast.error(
-              `Microphone fallback failed for ${label}: ${error}`,
+              i18n.t('recording.micFallbackFailed', { device: label, error }),
               { duration: 8000 }
             );
           }
@@ -316,7 +319,7 @@ export function RecordingStateProvider({ children }: { children: React.ReactNode
           // Fires at recording start, before isRecording flips true, so this
           // is intentionally NOT gated by isRecordingRef.
           toast.error(
-            'No microphone available — recording system audio only.',
+            i18n.t('recording.micUnavailable'),
             { duration: 8000 }
           );
         });
@@ -330,7 +333,7 @@ export function RecordingStateProvider({ children }: { children: React.ReactNode
           // mic-swap-failed so a stale event after Stop doesn't alarm the user.
           if (isRecordingRef.current) {
             toast.error(
-              `Microphone '${label}' could not be recovered — recording continues without a microphone. Stop and restart to fix.`,
+              i18n.t('recording.micRecoveryExhausted', { device: label }),
               { duration: 10000 }
             );
           }

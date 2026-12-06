@@ -225,8 +225,8 @@ export class RecordingService {
    * @param callback - Function to call when the mic swap fails
    * @returns Promise that resolves to unlisten function
    */
-  async onMicSwapFailed(callback: (payload: { error: string; device_name: string; device_label?: string }) => void): Promise<UnlistenFn> {
-    return listen<{ error: string; device_name: string; device_label?: string }>('mic-swap-failed', (event) => {
+  async onMicSwapFailed(callback: (payload: { error: string; device_name: string; device_label?: string; code?: string; params?: Record<string, unknown> }) => void): Promise<UnlistenFn> {
+    return listen<{ error: string; device_name: string; device_label?: string; code?: string; params?: Record<string, unknown> }>('mic-swap-failed', (event) => {
       callback(event.payload);
     });
   }

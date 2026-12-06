@@ -5,6 +5,7 @@
  * Pure 1-to-1 wrapper - no error handling changes, exact same behavior as direct invoke/listen calls.
  */
 
+import { translateCoded } from '@/lib/errorCodes';
 import { invoke } from '@tauri-apps/api/core';
 import { listen, UnlistenFn } from '@tauri-apps/api/event';
 import { TranscriptUpdate, Transcript } from '@/types';
@@ -16,6 +17,9 @@ export interface TranscriptionStatus {
 }
 
 export interface TranscriptionErrorPayload {
+  /** Stable code from Rust, translated by lib/errorCodes (optional for older events). */
+  code?: string;
+  params?: Record<string, unknown>;
   error: string;
   userMessage: string;
   actionable: boolean;
@@ -116,3 +120,8 @@ export class TranscriptService {
 
 // Export singleton instance
 export const transcriptService = new TranscriptService();
+
+/** User-facing text for a transcription-error payload, translated by code when known. */
+export function getTranscriptionErrorMessage(payload: TranscriptionErrorPayload): string {
+  return translateCoded(payload, payload.userMessage || payload.error);
+}

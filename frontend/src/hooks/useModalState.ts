@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { listen } from '@tauri-apps/api/event';
 import { toast } from 'sonner';
 import { TranscriptModelProps } from '@/components/TranscriptSettings';
-import type { TranscriptionErrorPayload } from '@/services/transcriptService';
+import { getTranscriptionErrorMessage, type TranscriptionErrorPayload } from '@/services/transcriptService';
 
 export type ModalType =
   | 'modelSettings'
@@ -135,7 +135,8 @@ export function useModalState(transcriptModelConfig?: TranscriptModelProps): Use
         console.log('Setting up transcription-error listener...');
         unlistenFn = await listen<TranscriptionErrorPayload>('transcription-error', (event) => {
           console.log('Transcription error received:', event.payload);
-          const { userMessage, actionable } = event.payload;
+          const { actionable } = event.payload;
+          const userMessage = getTranscriptionErrorMessage(event.payload);
 
           if (actionable) {
             // This is a model-related error that requires user action

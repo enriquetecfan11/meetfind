@@ -11,7 +11,7 @@ import { listen } from '@tauri-apps/api/event';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useRecordingState } from '@/contexts/RecordingStateContext';
-import type { TranscriptionErrorPayload } from '@/services/transcriptService';
+import { getTranscriptionErrorMessage, type TranscriptionErrorPayload } from '@/services/transcriptService';
 
 interface RecordingControlsProps {
   isRecording: boolean;
@@ -280,7 +280,7 @@ export const RecordingControls: React.FC<RecordingControlsProps> = ({
           console.log('transcription-error event received:', event);
           console.error('Transcription error received:', event.payload);
 
-          const errorMessage = event.payload.userMessage || event.payload.error;
+          const errorMessage = getTranscriptionErrorMessage(event.payload);
 
           console.log('Tracked transcription error:', errorMessage);
 

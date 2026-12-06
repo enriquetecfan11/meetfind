@@ -84,5 +84,49 @@
   "templates": {
     "selected": "Plantilla seleccionada",
     "selectedDescription": "Se usará la plantilla «{{name}}» para generar el resumen"
+  },
+  "errors": {
+    "generic": "Algo salió mal: {{detail}}",
+    "roles": {
+      "microphone": "Micrófono",
+      "system": "Audio del sistema"
+    },
+    "codes": {
+      "AUDIO_DEVICE_DISCONNECTED": "Se desconectó el dispositivo de audio",
+      "AUDIO_STREAM_FAILED": "El flujo de audio ha encontrado un error",
+      "LINUX_AUDIO_ERROR": "{{detail}}",
+      "AUDIO_PROCESSING_FAILED": "Falló el procesamiento del audio",
+      "AUDIO_TRANSCRIPTION_FAILED": "Falló la transcripción de voz",
+      "AUDIO_CHANNEL_CLOSED": "El canal de audio se cerró inesperadamente",
+      "AUDIO_INIT_FAILED": "No se pudo inicializar el sistema de audio",
+      "AUDIO_CONFIG_ERROR": "Error de configuración de audio",
+      "MICROPHONE_PERMISSION_DENIED": "Permiso de micrófono denegado",
+      "AUDIO_BUFFER_OVERFLOW": "Desbordamiento del búfer de audio",
+      "AUDIO_SAMPLE_RATE_UNSUPPORTED": "Frecuencia de muestreo de audio no admitida",
+      "SYSTEM_AUDIO_SWITCHED": "El audio del sistema cambió a {{device}} para esta reunión.",
+      "QUEUED_AUDIO_NOT_PRESERVED": "No se pudo conservar parte del audio en cola: {{detail}}. Se guardará la grabación disponible.",
+      "AUDIO_CAPTURE_UNAVAILABLE": "La captura de audio no está disponible. Se detiene y guarda esta grabación.",
+      "RECORDING_SAVE_FAILED": "No se pudo terminar de guardar la grabación: {{detail}}",
+      "PREVIOUS_DEVICE_AUDIO_NOT_PRESERVED": "No se pudo conservar parte del audio del dispositivo anterior: {{detail}}",
+      "DEVICE_FOLLOWED_DEFAULT": "{{role}} cambió a {{device}} para seguir el predeterminado del sistema.",
+      "FOLLOW_DEFAULT_FAILED": "No se pudo seguir el dispositivo de audio predeterminado: {{detail}}",
+      "DEVICE_SWITCHED": "{{role}} cambió a {{device}} para esta reunión.",
+      "DEVICE_UNAVAILABLE": "{{role}} no está disponible: {{detail}}",
+      "MIC_SWAP_FAILED": "No se pudo cambiar de micrófono: {{detail}}",
+      "MIC_DEFAULT_QUERY_FAILED": "No se pudo consultar la entrada predeterminada: {{detail}}",
+      "MIC_DEFAULT_STILL_DISCONNECTED": "La entrada predeterminada del sistema sigue indicando un dispositivo desconectado tras reintentar",
+      "MIC_DEFAULT_REQUERY_FAILED": "No se pudo volver a consultar la entrada predeterminada: {{detail}}",
+      "RECORDING_CANNOT_START": "No se puede iniciar la grabación: {{detail}}",
+      "TRANSCRIPTION_RUNTIME_INITIALIZATION_FAILED": "No se pudo iniciar el reconocimiento de voz. Revisa los ajustes del modelo de transcripción.",
+      "TRANSCRIPTION_INIT_FAILED": "La grabación falló: no se pudo inicializar el reconocimiento de voz. Revisa los ajustes del modelo.",
+      "TRANSCRIPTION_FAILED": "Falló la transcripción: {{detail}}",
+      "PARAKEET_DOWNLOAD_FAILED": "No se pudo descargar el modelo de Parakeet: {{detail}}"
+    }
+  },
+  "recording": {
+    "micFallbackFailed": "No se pudo cambiar el micrófono a {{device}}: {{error}}",
+    "micSwitched": "El micrófono cambió a {{device}} para esta reunión.",
+    "micUnavailable": "No hay micrófono disponible: se grabará solo el audio del sistema.",
+    "micRecoveryExhausted": "No se pudo recuperar el micrófono «{{device}}»: la grabación continúa sin micrófono. Detén la grabación y vuelve a iniciarla para solucionarlo."
   }
 }

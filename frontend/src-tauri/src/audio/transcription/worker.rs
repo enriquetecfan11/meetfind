@@ -190,6 +190,7 @@ pub fn start_transcription_task<R: Runtime>(
             Err(e) => {
                 error!("Failed to initialize transcription engine");
                 let _ = app.emit("transcription-error", serde_json::json!({
+                    "code": "TRANSCRIPTION_INIT_FAILED",
                     "error": e,
                     "userMessage": "Recording failed: Unable to initialize speech recognition. Please check your model settings.",
                     "actionable": true,
@@ -435,6 +436,8 @@ async fn transcribe_chunk_with_provider<R: Runtime>(
                     let _ = app.emit(
                         "transcription-error",
                         &serde_json::json!({
+                            "code": "TRANSCRIPTION_FAILED",
+                            "params": { "detail": transcription_error.to_string() },
                             "error": transcription_error.to_string(),
                             "userMessage": format!("Transcription failed: {}", transcription_error),
                             "actionable": false,
@@ -453,6 +456,8 @@ async fn transcribe_chunk_with_provider<R: Runtime>(
                     let _ = app.emit(
                         "transcription-error",
                         &serde_json::json!({
+                            "code": "TRANSCRIPTION_FAILED",
+                            "params": { "detail": transcription_error.to_string() },
                             "error": transcription_error.to_string(),
                             "userMessage": format!("Transcription failed: {}", transcription_error),
                             "actionable": false,
@@ -475,6 +480,8 @@ async fn transcribe_chunk_with_provider<R: Runtime>(
                     let _ = app.emit(
                         "transcription-error",
                         &serde_json::json!({
+                            "code": "TRANSCRIPTION_FAILED",
+                            "params": { "detail": error.to_string() },
                             "error": error.to_string(),
                             "userMessage": format!("Transcription failed: {}", error),
                             "actionable": false,

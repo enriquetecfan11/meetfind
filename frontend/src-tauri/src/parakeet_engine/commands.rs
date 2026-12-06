@@ -465,6 +465,7 @@ pub async fn parakeet_download_model<R: Runtime>(
                 if let Err(emit_error) = app_handle.emit(
                     "parakeet-model-download-error",
                     serde_json::json!({
+                        "code": "PARAKEET_DOWNLOAD_FAILED",
                         "modelName": model_name,
                         "error": error.to_string()
                     }),

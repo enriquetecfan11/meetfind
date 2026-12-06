@@ -84,5 +84,49 @@
   "templates": {
     "selected": "Template selected",
     "selectedDescription": "Using \"{{name}}\" template for summary generation"
+  },
+  "errors": {
+    "generic": "Something went wrong: {{detail}}",
+    "roles": {
+      "microphone": "Microphone",
+      "system": "System audio"
+    },
+    "codes": {
+      "AUDIO_DEVICE_DISCONNECTED": "Audio device was disconnected",
+      "AUDIO_STREAM_FAILED": "Audio stream encountered an error",
+      "LINUX_AUDIO_ERROR": "{{detail}}",
+      "AUDIO_PROCESSING_FAILED": "Audio processing failed",
+      "AUDIO_TRANSCRIPTION_FAILED": "Speech transcription failed",
+      "AUDIO_CHANNEL_CLOSED": "Audio channel was closed unexpectedly",
+      "AUDIO_INIT_FAILED": "Failed to initialize audio system",
+      "AUDIO_CONFIG_ERROR": "Audio configuration error",
+      "MICROPHONE_PERMISSION_DENIED": "Microphone permission denied",
+      "AUDIO_BUFFER_OVERFLOW": "Audio buffer overflow",
+      "AUDIO_SAMPLE_RATE_UNSUPPORTED": "Audio sample rate not supported",
+      "SYSTEM_AUDIO_SWITCHED": "System audio switched to {{device}} for this meeting.",
+      "QUEUED_AUDIO_NOT_PRESERVED": "Some queued audio could not be preserved: {{detail}}. Saving the available recording.",
+      "AUDIO_CAPTURE_UNAVAILABLE": "Audio capture is unavailable. Stopping and saving this recording.",
+      "RECORDING_SAVE_FAILED": "Could not finish saving the recording: {{detail}}",
+      "PREVIOUS_DEVICE_AUDIO_NOT_PRESERVED": "Some audio from the previous device could not be preserved: {{detail}}",
+      "DEVICE_FOLLOWED_DEFAULT": "{{role}} switched to {{device}} to follow your system default.",
+      "FOLLOW_DEFAULT_FAILED": "Could not follow the default audio device: {{detail}}",
+      "DEVICE_SWITCHED": "{{role}} switched to {{device}} for this meeting.",
+      "DEVICE_UNAVAILABLE": "{{role}} is unavailable: {{detail}}",
+      "MIC_SWAP_FAILED": "Microphone swap failed: {{detail}}",
+      "MIC_DEFAULT_QUERY_FAILED": "Failed to query default input: {{detail}}",
+      "MIC_DEFAULT_STILL_DISCONNECTED": "System default input still reports disconnected device after retry",
+      "MIC_DEFAULT_REQUERY_FAILED": "Failed to re-query default input: {{detail}}",
+      "RECORDING_CANNOT_START": "Recording cannot start: {{detail}}",
+      "TRANSCRIPTION_RUNTIME_INITIALIZATION_FAILED": "Could not start speech recognition. Check your transcription model settings.",
+      "TRANSCRIPTION_INIT_FAILED": "Recording failed: Unable to initialize speech recognition. Please check your model settings.",
+      "TRANSCRIPTION_FAILED": "Transcription failed: {{detail}}",
+      "PARAKEET_DOWNLOAD_FAILED": "Failed to download Parakeet model: {{detail}}"
+    }
+  },
+  "recording": {
+    "micFallbackFailed": "Microphone fallback failed for {{device}}: {{error}}",
+    "micSwitched": "Microphone switched to {{device}} for this meeting.",
+    "micUnavailable": "No microphone available — recording system audio only.",
+    "micRecoveryExhausted": "Microphone '{{device}}' could not be recovered — recording continues without a microphone. Stop and restart to fix."
   }
 }

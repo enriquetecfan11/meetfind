@@ -113,6 +113,24 @@ fn en(key: &str) -> Option<&'static str> {
     })
 }
 
+/// Payload for events that carry a user-visible notice or error.
+///
+/// `message` stays the English text so older listeners keep working; new listeners translate
+/// `code` (with `params`) through react-i18next and fall back to `message` for unknown codes.
+pub fn coded_notice(
+    error: bool,
+    code: &str,
+    message: impl Into<String>,
+    params: serde_json::Value,
+) -> serde_json::Value {
+    serde_json::json!({
+        "error": error,
+        "message": message.into(),
+        "code": code,
+        "params": params,
+    })
+}
+
 /// Looks up `key` in the current language, then English, then returns the key itself.
 pub fn tr(key: &'static str) -> &'static str {
     let primary = match current() {

@@ -70,6 +70,24 @@ impl AudioError {
         }
     }
 
+    /// Stable machine-readable code the frontend maps to a translated message
+    pub fn code(&self) -> &'static str {
+        match self {
+            AudioError::DeviceDisconnected => "AUDIO_DEVICE_DISCONNECTED",
+            AudioError::StreamFailed => "AUDIO_STREAM_FAILED",
+            #[cfg(target_os = "linux")]
+            AudioError::LinuxCapture(_) => "LINUX_AUDIO_ERROR",
+            AudioError::ProcessingFailed => "AUDIO_PROCESSING_FAILED",
+            AudioError::TranscriptionFailed => "AUDIO_TRANSCRIPTION_FAILED",
+            AudioError::ChannelClosed => "AUDIO_CHANNEL_CLOSED",
+            AudioError::InitializationFailed => "AUDIO_INIT_FAILED",
+            AudioError::ConfigurationError => "AUDIO_CONFIG_ERROR",
+            AudioError::PermissionDenied => "MICROPHONE_PERMISSION_DENIED",
+            AudioError::BufferOverflow => "AUDIO_BUFFER_OVERFLOW",
+            AudioError::SampleRateUnsupported => "AUDIO_SAMPLE_RATE_UNSUPPORTED",
+        }
+    }
+
     /// Get user-friendly error message
     pub fn user_message(&self) -> &str {
         match self {
