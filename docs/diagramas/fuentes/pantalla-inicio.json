@@ -1,0 +1,310 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Pantalla de inicio (/): flujo de grabación",
+    "locale": "es",
+    "output": "docs/diagramas/pantalla-inicio.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "Pantalla (React)"
+    },
+    {
+      "id": "rust",
+      "label": "Núcleo Rust"
+    },
+    {
+      "id": "store",
+      "label": "Almacenes"
+    },
+    {
+      "id": "alert",
+      "label": "Avisos",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "model",
+    "start",
+    "live",
+    "stop",
+    "save"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "ui",
+      "col": 0,
+      "type": "frontend",
+      "label": "Abrir /",
+      "sublabel": "Home",
+      "sources": [
+        {
+          "path": "frontend/src/app/page.tsx",
+          "line": 24,
+          "label": "Home"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "lane": "ui",
+      "col": 1,
+      "type": "frontend",
+      "label": "Modelo listo",
+      "sublabel": "y permisos",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStart.ts",
+          "line": 128,
+          "label": "modelReady"
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "lane": "rust",
+      "col": 2,
+      "type": "backend",
+      "label": "Iniciar",
+      "sublabel": "recording-started",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_commands.rs",
+          "line": 657,
+          "label": "start"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "lane": "rust",
+      "col": 3,
+      "type": "backend",
+      "label": "Grabar",
+      "sublabel": "transcript-update",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/transcription/worker.rs",
+          "line": 286,
+          "label": "transcript-update"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "lane": "rust",
+      "col": 4,
+      "type": "backend",
+      "label": "Parar",
+      "sublabel": "shutdown-progress",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_commands.rs",
+          "line": 867,
+          "label": "stop"
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "Guardar",
+      "sublabel": "y abrir detalle",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStop.ts",
+          "line": 120,
+          "label": "handleRecordingStop"
+        },
+        {
+          "path": "frontend/src/services/storageService.ts",
+          "line": 39,
+          "label": "saveMeeting"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "lane": "alert",
+      "col": 0,
+      "type": "security",
+      "label": "Recuperación",
+      "sublabel": "transcripciones",
+      "sources": [
+        {
+          "path": "frontend/src/app/page.tsx",
+          "line": 95,
+          "label": "startup check"
+        }
+      ]
+    },
+    {
+      "id": "nomodel",
+      "lane": "alert",
+      "col": 1,
+      "type": "security",
+      "label": "Sin modelo",
+      "sublabel": "modal de configuración",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStart.ts",
+          "line": 140,
+          "label": "modelSelector"
+        }
+      ]
+    },
+    {
+      "id": "idb",
+      "lane": "store",
+      "col": 3,
+      "type": "database",
+      "label": "IndexedDB",
+      "sublabel": "MeetFindRecoveryDB",
+      "sources": [
+        {
+          "path": "frontend/src/services/indexedDBService.ts",
+          "line": 32,
+          "label": "IndexedDB"
+        }
+      ]
+    },
+    {
+      "id": "folder",
+      "lane": "store",
+      "col": 4,
+      "type": "database",
+      "label": "Carpeta",
+      "sublabel": "audio.mp4 + JSON",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_saver.rs",
+          "line": 351,
+          "label": "stop_and_save"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "lane": "store",
+      "col": 5,
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "reunión",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/manager.rs",
+          "line": 7,
+          "label": "DatabaseManager"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "open",
+      "to": "model"
+    },
+    {
+      "id": "e2",
+      "from": "model",
+      "to": "start",
+      "label": "listo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "model",
+      "to": "nomodel",
+      "label": "no listo",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e4",
+      "from": "open",
+      "to": "recovery",
+      "label": "pendientes",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e5",
+      "from": "start",
+      "to": "live"
+    },
+    {
+      "id": "e6",
+      "from": "live",
+      "to": "idb",
+      "label": "guarda",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e7",
+      "from": "live",
+      "to": "stop"
+    },
+    {
+      "id": "e8",
+      "from": "stop",
+      "to": "folder",
+      "label": "escribe",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e9",
+      "from": "stop",
+      "to": "save",
+      "label": "recording-stopped",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e10",
+      "from": "save",
+      "to": "sqlite",
+      "label": "INSERT",
+      "variant": "default",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Estados",
+      "items": [
+        "idle, starting, recording, stopping, processing, saving, completed"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Además",
+      "items": [
+        "Importar audio arrastrando un archivo (beta)",
+        "Pausar y reanudar con eventos recording-paused/resumed"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Detalle",
+      "items": [
+        "Rust no guarda en SQLite; lo hace el frontend",
+        "Documento: docs/screens/inicio-grabacion.md"
+      ]
+    }
+  ]
+}

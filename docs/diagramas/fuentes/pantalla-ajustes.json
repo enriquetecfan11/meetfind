@@ -1,0 +1,349 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Ajustes (/settings): pestañas y efectos",
+    "locale": "es",
+    "output": "docs/diagramas/pantalla-ajustes.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "lanes": [
+    {
+      "id": "nav",
+      "label": "Navegación"
+    },
+    {
+      "id": "tabs",
+      "label": "Pestañas"
+    },
+    {
+      "id": "rust",
+      "label": "Núcleo Rust"
+    },
+    {
+      "id": "store",
+      "label": "Almacenes"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "general",
+    "recording",
+    "trans",
+    "summary",
+    "beta"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "nav",
+      "col": 0,
+      "type": "frontend",
+      "label": "Abrir /settings",
+      "sublabel": "carga config",
+      "sources": [
+        {
+          "path": "frontend/src/app/settings/page.tsx",
+          "line": 26,
+          "label": "SettingsPage"
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "lane": "tabs",
+      "col": 1,
+      "type": "frontend",
+      "label": "General",
+      "sublabel": "idioma, carpetas",
+      "sources": [
+        {
+          "path": "frontend/src/components/PreferenceSettings.tsx",
+          "line": 89,
+          "label": "carpetas"
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "lane": "tabs",
+      "col": 2,
+      "type": "frontend",
+      "label": "Grabación",
+      "sublabel": "carpeta y backend",
+      "sources": [
+        {
+          "path": "frontend/src/components/RecordingSettings.tsx",
+          "line": 132,
+          "label": "preferencias"
+        }
+      ]
+    },
+    {
+      "id": "trans",
+      "lane": "tabs",
+      "col": 3,
+      "type": "frontend",
+      "label": "Transcripción",
+      "sublabel": "Whisper / Parakeet",
+      "sources": [
+        {
+          "path": "frontend/src/app/settings/page.tsx",
+          "line": 21,
+          "label": "pestaña"
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "lane": "tabs",
+      "col": 4,
+      "type": "frontend",
+      "label": "Resumen",
+      "sublabel": "proveedor y modelo",
+      "sources": [
+        {
+          "path": "frontend/src/components/SummaryModelSettings.tsx",
+          "line": 106,
+          "label": "guardar"
+        }
+      ]
+    },
+    {
+      "id": "beta",
+      "lane": "tabs",
+      "col": 5,
+      "type": "frontend",
+      "label": "Beta",
+      "sublabel": "importar y retranscribir",
+      "sources": [
+        {
+          "path": "frontend/src/types/betaFeatures.ts",
+          "line": 28,
+          "label": "beta"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "lane": "rust",
+      "col": 1,
+      "type": "backend",
+      "label": "set_ui_language",
+      "sublabel": "abrir carpetas",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/lib.rs",
+          "line": 552,
+          "label": "set_ui_language"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "lane": "rust",
+      "col": 2,
+      "type": "backend",
+      "label": "Preferencias",
+      "sublabel": "recording_preferences",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_preferences.rs",
+          "line": 422,
+          "label": "set_recording_preferences"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "lane": "rust",
+      "col": 3,
+      "type": "backend",
+      "label": "Motores",
+      "sublabel": "whisper_* / parakeet_*",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/whisper_engine/commands.rs",
+          "line": 422,
+          "label": "whisper_download_model"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "lane": "rust",
+      "col": 4,
+      "type": "backend",
+      "label": "Modelo de resumen",
+      "sublabel": "api_save_model_config",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/api/api.rs",
+          "line": 299,
+          "label": "api_save_model_config"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "lane": "store",
+      "col": 3,
+      "type": "database",
+      "label": "Modelos",
+      "sublabel": "app_data/models",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/whisper_engine/commands.rs",
+          "line": 19,
+          "label": "models"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "lane": "store",
+      "col": 4,
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "settings",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/manager.rs",
+          "line": 7,
+          "label": "DatabaseManager"
+        }
+      ]
+    },
+    {
+      "id": "ls",
+      "lane": "store",
+      "col": 5,
+      "type": "database",
+      "label": "localStorage",
+      "sublabel": "betaFeatures",
+      "sources": [
+        {
+          "path": "frontend/src/types/betaFeatures.ts",
+          "line": 54,
+          "label": "localStorage"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "open",
+      "to": "general"
+    },
+    {
+      "id": "e2",
+      "from": "general",
+      "to": "recording",
+      "label": "pestaña"
+    },
+    {
+      "id": "e3",
+      "from": "recording",
+      "to": "trans",
+      "label": "pestaña"
+    },
+    {
+      "id": "e4",
+      "from": "trans",
+      "to": "summary",
+      "label": "pestaña"
+    },
+    {
+      "id": "e5",
+      "from": "summary",
+      "to": "beta",
+      "label": "pestaña"
+    },
+    {
+      "id": "e6",
+      "from": "general",
+      "to": "r1",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e7",
+      "from": "recording",
+      "to": "r2",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e8",
+      "from": "trans",
+      "to": "r3",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e9",
+      "from": "summary",
+      "to": "r4",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e10",
+      "from": "r3",
+      "to": "models",
+      "label": "descarga",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e11",
+      "from": "r4",
+      "to": "sqlite",
+      "label": "guarda",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e12",
+      "from": "beta",
+      "to": "ls",
+      "label": "guarda",
+      "variant": "default",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Pestañas",
+      "items": [
+        "Se pueden abrir en cualquier orden; el diagrama sigue el orden visual"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Eventos",
+      "items": [
+        "model-download-*, parakeet-model-download-*, builtin-ai-download-progress",
+        "model-config-updated entre componentes"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Detalle",
+      "items": [
+        "Documento: docs/screens/ajustes.md"
+      ]
+    }
+  ]
+}

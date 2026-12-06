@@ -37,4 +37,4 @@ Los `.html` se abren en el navegador; no necesitan servidor.
 
 ## Cómo regenerar un diagrama
 
-Edita el JSON de `diagramas/fuentes/<nombre>.json` y ejecuta, desde la raíz del repositorio, `node ~/.claude/skills/archify/bin/archify.mjs finalize <tipo> docs/diagramas/fuentes/<nombre>.json docs/diagramas/<nombre>.html --repo-root . --quality showcase`. Las referencias de código de los diagramas apuntan al commit fijado en `meta.repository.revision` de cada JSON.
+Edita el JSON de `diagramas/fuentes/<nombre>.json` y ejecuta, desde la raíz del repositorio, `node ~/.claude/skills/archify/bin/archify.mjs finalize <tipo> docs/diagramas/fuentes/<nombre>.json docs/diagramas/<nombre>.html --repo-root . --quality <perfil>`, donde `<perfil>` es el `meta.quality_profile` del JSON (`showcase`, salvo el ERD que usa `standard`). Las referencias de código de los diagramas apuntan al commit fijado en `meta.repository.revision` de cada JSON.

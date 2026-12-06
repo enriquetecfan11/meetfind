@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Meet Find: arquitectura general",
+    "locale": "es",
+    "output": "docs/diagramas/arquitectura-general.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "components": [
+    { "id": "usuario", "type": "external", "label": "Usuario", "sublabel": "Reuniones y audio", "pos": [40, 180], "size": [150, 60] },
+    { "id": "ui", "type": "frontend", "label": "Frontend", "sublabel": "Next.js + React", "pos": [290, 180], "size": [150, 60],
+      "sources": [ { "path": "frontend/src/app/layout.tsx", "line": 66, "label": "RootLayout" }, { "path": "frontend/src/app/page.tsx", "line": 24, "label": "Home" } ] },
+    { "id": "nucleo", "type": "backend", "label": "Núcleo Rust", "sublabel": "Tauri + comandos", "pos": [540, 180], "size": [150, 60], "tag": "168 comandos",
+      "sources": [ { "path": "frontend/src-tauri/src/lib.rs", "line": 582, "label": "run()" }, { "path": "frontend/src-tauri/src/lib.rs", "line": 768, "label": "generate_handler" } ] },
+    { "id": "audio", "type": "backend", "label": "Audio", "sublabel": "Captura, mezcla, VAD", "pos": [790, 180], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/audio/recording_manager.rs", "line": 187, "label": "RecordingManager" }, { "path": "frontend/src-tauri/src/audio/pipeline.rs", "line": 977, "label": "AudioPipeline" } ] },
+    { "id": "transcripcion", "type": "backend", "label": "Transcripción", "sublabel": "Whisper / Parakeet", "pos": [1040, 180], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/audio/transcription/worker.rs", "line": 181, "label": "worker" }, { "path": "frontend/src-tauri/src/audio/transcription/engine.rs", "line": 15, "label": "engine" } ] },
+    { "id": "resumen", "type": "backend", "label": "Resúmenes", "sublabel": "Plantillas y proveedor", "pos": [540, 40], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/summary/service.rs", "line": 335, "label": "process_transcript" }, { "path": "frontend/src-tauri/src/summary/llm_client.rs", "line": 215, "label": "LLMProvider" } ] },
+    { "id": "ia-remota", "type": "cloud", "label": "Proveedores IA", "sublabel": "Cloud, Ollama, propio", "pos": [290, 40], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/summary/llm_client.rs", "line": 215, "label": "LLMProvider" } ] },
+    { "id": "llama", "type": "backend", "label": "llama-helper", "sublabel": "Sidecar GGUF local", "pos": [790, 40], "size": [150, 60],
+      "sources": [ { "path": "llama-helper/src/main.rs", "line": 24, "label": "Request" }, { "path": "frontend/src-tauri/src/summary/summary_engine/sidecar.rs", "line": 25, "label": "SidecarManager" } ] },
+    { "id": "sqlite", "type": "database", "label": "SQLite", "sublabel": "meeting_minutes.sqlite", "pos": [540, 320], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/database/manager.rs", "line": 7, "label": "DatabaseManager" }, { "path": "frontend/src-tauri/src/database/manager.rs", "line": 35, "label": "migrate" } ] },
+    { "id": "ffmpeg", "type": "backend", "label": "ffmpeg", "sublabel": "Sidecar empaquetado", "pos": [790, 320], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/audio/ffmpeg.rs", "line": 24, "label": "find_ffmpeg" }, { "path": "frontend/src-tauri/tauri.conf.json", "line": 88, "label": "externalBin" } ] },
+    { "id": "modelos", "type": "database", "label": "Modelos", "sublabel": "app_data/models", "pos": [1040, 320], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/whisper_engine/commands.rs", "line": 19, "label": "models" }, { "path": "frontend/src-tauri/src/summary/summary_engine/commands.rs", "line": 53, "label": "models/summary" } ] },
+    { "id": "carpeta", "type": "database", "label": "Carpeta reunión", "sublabel": "audio.mp4 y JSON", "pos": [790, 460], "size": [150, 60],
+      "sources": [ { "path": "frontend/src-tauri/src/audio/recording_saver.rs", "line": 252, "label": "audio.mp4" }, { "path": "frontend/src-tauri/src/audio/incremental_saver.rs", "line": 133, "label": "merge" } ] }
+  ],
+  "connections": [
+    { "id": "usuario-ui", "from": "usuario", "to": "ui" },
+    { "id": "ui-nucleo", "from": "ui", "to": "nucleo", "label": "invoke", "variant": "emphasis" },
+    { "id": "nucleo-ui", "from": "nucleo", "to": "ui", "label": "eventos" },
+    { "id": "nucleo-audio", "from": "nucleo", "to": "audio", "label": "start/stop" },
+    { "id": "audio-transcripcion", "from": "audio", "to": "transcripcion", "label": "VAD 16kHz" },
+    { "id": "nucleo-resumen", "from": "nucleo", "to": "resumen", "label": "resumir" },
+    { "id": "resumen-ia", "from": "resumen", "to": "ia-remota", "label": "HTTP", "variant": "dashed" },
+    { "id": "resumen-llama", "from": "resumen", "to": "llama", "label": "stdio JSON" },
+    { "id": "nucleo-sqlite", "from": "nucleo", "to": "sqlite", "label": "SQL" },
+    { "id": "audio-ffmpeg", "from": "audio", "to": "ffmpeg", "label": "unir" },
+    { "id": "ffmpeg-carpeta", "from": "ffmpeg", "to": "carpeta", "label": "audio.mp4" },
+    { "id": "transcripcion-modelos", "from": "transcripcion", "to": "modelos", "label": "carga" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Autónoma", "items": ["Sin backend propio ni telemetría", "Cloud solo si el usuario elige un proveedor"] },
+    { "dot": "emerald", "title": "Persistencia", "items": ["SQLite la escribe el frontend al parar la grabación", "Rust guarda audio y JSON en la carpeta de la reunión", "Los resúmenes usan SQLite desde Rust"] },
+    { "dot": "amber", "title": "Dos salidas de audio", "items": ["Grabación: audio mezclado", "Transcripción: solo voz del VAD"] }
+  ]
+}

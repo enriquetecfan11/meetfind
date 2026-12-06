@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Feedback (/feedback): flujo",
+    "locale": "es",
+    "output": "docs/diagramas/pantalla-feedback.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "Pantalla (React)"
+    },
+    {
+      "id": "rust",
+      "label": "Núcleo Rust"
+    },
+    {
+      "id": "ext",
+      "label": "Sistema"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "card",
+    "click",
+    "cmd",
+    "browser"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "ui",
+      "col": 0,
+      "type": "frontend",
+      "label": "Abrir /feedback",
+      "sublabel": "FeedbackPage",
+      "sources": [
+        {
+          "path": "frontend/src/app/feedback/page.tsx",
+          "line": 27,
+          "label": "FeedbackPage"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "lane": "ui",
+      "col": 1,
+      "type": "frontend",
+      "label": "Tarjeta",
+      "sublabel": "enlace a issues",
+      "sources": [
+        {
+          "path": "frontend/src/app/feedback/page.tsx",
+          "line": 10,
+          "label": "cards"
+        }
+      ]
+    },
+    {
+      "id": "click",
+      "lane": "ui",
+      "col": 2,
+      "type": "frontend",
+      "label": "Pulsar",
+      "sublabel": "openExternalLink",
+      "sources": [
+        {
+          "path": "frontend/src/app/feedback/page.tsx",
+          "line": 18,
+          "label": "openExternalLink"
+        }
+      ]
+    },
+    {
+      "id": "cmd",
+      "lane": "rust",
+      "col": 3,
+      "type": "backend",
+      "label": "open_external_url",
+      "sublabel": "abre la URL",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/api/api.rs",
+          "line": 848,
+          "label": "open_external_url"
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "lane": "ext",
+      "col": 4,
+      "type": "external",
+      "label": "Navegador",
+      "sublabel": "issues de GitHub"
+    },
+    {
+      "id": "err",
+      "lane": "ui",
+      "col": 4,
+      "type": "security",
+      "label": "Toast de error",
+      "sublabel": "feedback.openLinkError",
+      "sources": [
+        {
+          "path": "frontend/src/app/feedback/page.tsx",
+          "line": 23,
+          "label": "toast"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "open",
+      "to": "card"
+    },
+    {
+      "id": "e2",
+      "from": "card",
+      "to": "click"
+    },
+    {
+      "id": "e3",
+      "from": "click",
+      "to": "cmd",
+      "label": "invoke",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "cmd",
+      "to": "browser",
+      "label": "abre"
+    },
+    {
+      "id": "e5",
+      "from": "cmd",
+      "to": "err",
+      "label": "falla",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Sin envío de datos",
+      "items": [
+        "No hay analítica ni formularios; solo abre un enlace"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Detalle",
+      "items": [
+        "Documento: docs/screens/feedback.md"
+      ]
+    }
+  ]
+}

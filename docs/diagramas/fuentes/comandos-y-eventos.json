@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mapa de comandos y eventos Tauri",
+    "locale": "es",
+    "output": "docs/diagramas/comandos-y-eventos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Frontend",
+      "sublabel": "invoke() y listen()",
+      "pos": [
+        485,
+        300
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "tag": "168 comandos · 49 eventos",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/lib.rs",
+          "line": 768,
+          "label": "generate_handler"
+        },
+        {
+          "path": "frontend/src/services/recordingService.ts",
+          "line": 52,
+          "label": "RecordingService"
+        }
+      ]
+    },
+    {
+      "id": "datos",
+      "type": "backend",
+      "label": "Datos",
+      "sublabel": "19 comandos",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/api/api.rs",
+          "line": 185,
+          "label": "api_get_meetings"
+        }
+      ]
+    },
+    {
+      "id": "grab",
+      "type": "backend",
+      "label": "Grabación",
+      "sublabel": "26 comandos",
+      "pos": [
+        290,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_commands.rs",
+          "line": 657,
+          "label": "start"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "disp",
+      "type": "backend",
+      "label": "Dispositivos",
+      "sublabel": "19 comandos",
+      "pos": [
+        540,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_preferences.rs",
+          "line": 413,
+          "label": "preferences"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "imp",
+      "type": "backend",
+      "label": "Importar",
+      "sublabel": "8 comandos",
+      "pos": [
+        790,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/import.rs",
+          "line": 965,
+          "label": "import"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/retranscription.rs",
+          "line": 781,
+          "label": "retranscription"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "notif",
+      "type": "backend",
+      "label": "Notificaciones",
+      "sublabel": "17 con consola",
+      "pos": [
+        1040,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/notifications/commands.rs",
+          "line": 32,
+          "label": "settings"
+        }
+      ]
+    },
+    {
+      "id": "whisper",
+      "type": "backend",
+      "label": "Whisper",
+      "sublabel": "24 comandos",
+      "pos": [
+        40,
+        560
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/whisper_engine/commands.rs",
+          "line": 41,
+          "label": "whisper_init"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "parakeet",
+      "type": "backend",
+      "label": "Parakeet",
+      "sublabel": "14 comandos",
+      "pos": [
+        290,
+        560
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/parakeet_engine/commands.rs",
+          "line": 41,
+          "label": "parakeet_init"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "resumen",
+      "type": "backend",
+      "label": "Resumen",
+      "sublabel": "20 comandos",
+      "pos": [
+        540,
+        560
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/summary/commands.rs",
+          "line": 462,
+          "label": "api_process_transcript"
+        },
+        {
+          "path": "frontend/src-tauri/src/summary/summary_engine/commands.rs",
+          "line": 72,
+          "label": "builtin_ai"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "ia",
+      "type": "backend",
+      "label": "Proveedores IA",
+      "sublabel": "8 comandos",
+      "pos": [
+        790,
+        560
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/ollama/ollama.rs",
+          "line": 97,
+          "label": "get_ollama_models"
+        }
+      ],
+      "tag": "emite eventos"
+    },
+    {
+      "id": "bd",
+      "type": "backend",
+      "label": "Base y onboarding",
+      "sublabel": "13 comandos",
+      "pos": [
+        1040,
+        560
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/commands.rs",
+          "line": 17,
+          "label": "check_first_launch"
+        },
+        {
+          "path": "frontend/src-tauri/src/onboarding.rs",
+          "line": 171,
+          "label": "complete_onboarding"
+        }
+      ],
+      "tag": "emite eventos"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-datos",
+      "from": "ui",
+      "to": "datos",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-grab",
+      "from": "ui",
+      "to": "grab",
+      "label": "invoke",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-disp",
+      "from": "ui",
+      "to": "disp",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-imp",
+      "from": "ui",
+      "to": "imp",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-notif",
+      "from": "ui",
+      "to": "notif",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-whisper",
+      "from": "ui",
+      "to": "whisper",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-parakeet",
+      "from": "ui",
+      "to": "parakeet",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-resumen",
+      "from": "ui",
+      "to": "resumen",
+      "label": "invoke",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-ia",
+      "from": "ui",
+      "to": "ia",
+      "label": "invoke",
+      "variant": "default"
+    },
+    {
+      "id": "c-bd",
+      "from": "ui",
+      "to": "bd",
+      "label": "invoke",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Eventos de grabación",
+      "items": [
+        "recording-starting, started, paused, resumed, stopped, stop-complete, shutdown-progress, error",
+        "transcript-update, speech-detected, transcription-error, transcription-warning, transcription-queue-complete",
+        "mic-unavailable, mic-device-switched, mic-swap-failed, mic-recovery-exhausted, linux-audio-notice, audio-levels"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Eventos de modelos e importación",
+      "items": [
+        "model-download-*, model-loading-* (Whisper) y parakeet-model-* (Parakeet)",
+        "ollama-model-download-*, builtin-ai-download-progress",
+        "import-progress, complete, error, warning; retranscription-progress, complete, error"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Sin pareja (ver deuda técnica)",
+      "items": [
+        "Sin oyente: first-launch-detected, database-initialized, recording-saved",
+        "Sin emisor: transcription-complete, transcript-error, chunk-drop-warning",
+        "Sin registrar: api_get_auto_generate_setting, builtin_ai_get_models_directory"
+      ]
+    }
+  ]
+}

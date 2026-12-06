@@ -1,0 +1,307 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Detalle de reunión (/meeting-details): flujo",
+    "locale": "es",
+    "output": "docs/diagramas/pantalla-detalle-reunion.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "Pantalla (React)"
+    },
+    {
+      "id": "rust",
+      "label": "Núcleo Rust"
+    },
+    {
+      "id": "store",
+      "label": "Almacenes"
+    },
+    {
+      "id": "opt",
+      "label": "Retranscribir",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "load",
+    "show",
+    "gen",
+    "proc",
+    "poll"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "ui",
+      "col": 0,
+      "type": "frontend",
+      "label": "Abrir ?id=",
+      "sublabel": "desde la barra lateral",
+      "sources": [
+        {
+          "path": "frontend/src/app/meeting-details/page.tsx",
+          "line": 23,
+          "label": "MeetingDetailsContent"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "lane": "rust",
+      "col": 1,
+      "type": "backend",
+      "label": "Cargar reunión",
+      "sublabel": "api_get_meeting_*",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/api/api.rs",
+          "line": 596,
+          "label": "api_get_meeting_metadata"
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "lane": "ui",
+      "col": 2,
+      "type": "frontend",
+      "label": "Mostrar",
+      "sublabel": "transcripción y resumen",
+      "sources": [
+        {
+          "path": "frontend/src/app/meeting-details/page.tsx",
+          "line": 52,
+          "label": "transcripts"
+        }
+      ]
+    },
+    {
+      "id": "gen",
+      "lane": "ui",
+      "col": 3,
+      "type": "frontend",
+      "label": "Generar resumen",
+      "sublabel": "botón o auto",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/meeting-details/useSummaryGeneration.ts",
+          "line": 71,
+          "label": "useSummaryGeneration"
+        }
+      ]
+    },
+    {
+      "id": "proc",
+      "lane": "rust",
+      "col": 4,
+      "type": "backend",
+      "label": "Procesar",
+      "sublabel": "api_process_transcript",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/summary/commands.rs",
+          "line": 462,
+          "label": "api_process_transcript"
+        },
+        {
+          "path": "frontend/src-tauri/src/summary/service.rs",
+          "line": 335,
+          "label": "background"
+        }
+      ]
+    },
+    {
+      "id": "poll",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "Sondear",
+      "sublabel": "api_get_summary y editar",
+      "sources": [
+        {
+          "path": "frontend/src/app/meeting-details/page.tsx",
+          "line": 199,
+          "label": "api_get_summary"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "lane": "store",
+      "col": 1,
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "meetings, transcripts",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/manager.rs",
+          "line": 7,
+          "label": "DatabaseManager"
+        }
+      ]
+    },
+    {
+      "id": "sp",
+      "lane": "store",
+      "col": 4,
+      "type": "database",
+      "label": "summary_processes",
+      "sublabel": "estado y resultado",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/summary/service.rs",
+          "line": 670,
+          "label": "summary_processes"
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "lane": "store",
+      "col": 5,
+      "type": "cloud",
+      "label": "Proveedor IA",
+      "sublabel": "local o cloud",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/summary/llm_client.rs",
+          "line": 215,
+          "label": "LLMProvider"
+        }
+      ]
+    },
+    {
+      "id": "retr",
+      "lane": "opt",
+      "col": 2,
+      "type": "frontend",
+      "label": "Retranscribir",
+      "sublabel": "diálogo",
+      "sources": [
+        {
+          "path": "frontend/src/components/MeetingDetails/RetranscribeDialog.tsx",
+          "line": 207,
+          "label": "start"
+        }
+      ]
+    },
+    {
+      "id": "retrcmd",
+      "lane": "opt",
+      "col": 3,
+      "type": "backend",
+      "label": "Retranscripción",
+      "sublabel": "retranscription-*",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/retranscription.rs",
+          "line": 781,
+          "label": "start"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "open",
+      "to": "load"
+    },
+    {
+      "id": "e2",
+      "from": "load",
+      "to": "show",
+      "label": "datos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "load",
+      "to": "sqlite",
+      "label": "lee",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e4",
+      "from": "show",
+      "to": "gen"
+    },
+    {
+      "id": "e5",
+      "from": "gen",
+      "to": "proc",
+      "label": "texto",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "proc",
+      "to": "poll",
+      "label": "en segundo plano",
+      "variant": "dashed"
+    },
+    {
+      "id": "e7",
+      "from": "proc",
+      "to": "sp",
+      "label": "escribe",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e8",
+      "from": "proc",
+      "to": "llm",
+      "label": "pide",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e9",
+      "from": "show",
+      "to": "retr",
+      "label": "opcional",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "e10",
+      "from": "retr",
+      "to": "retrcmd"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Resumen automático",
+      "items": [
+        "Con source=recording e isAutoSummary activo"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Progreso",
+      "items": [
+        "El resumen se sondea; no hay eventos de resumen"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Detalle",
+      "items": [
+        "Documento: docs/screens/detalle-reunion.md"
+      ]
+    }
+  ]
+}

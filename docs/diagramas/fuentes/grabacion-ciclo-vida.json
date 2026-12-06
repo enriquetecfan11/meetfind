@@ -1,0 +1,272 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Grabación: ciclo de vida del estado en el frontend",
+    "locale": "es",
+    "output": "docs/diagramas/grabacion-ciclo-vida.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "mainPath": [
+    "idle",
+    "starting",
+    "recording",
+    "stopping",
+    "processing",
+    "saving"
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "type": "start",
+      "label": "Idle",
+      "sublabel": "sin grabar",
+      "tag": "inicial",
+      "step": "01",
+      "sources": [
+        {
+          "path": "frontend/src/contexts/RecordingStateContext.tsx",
+          "line": 21,
+          "label": "RecordingStatus"
+        }
+      ]
+    },
+    {
+      "id": "starting",
+      "type": "active",
+      "label": "Starting",
+      "sublabel": "recording-starting",
+      "step": "02",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStart.ts",
+          "line": 152,
+          "label": "setStatus"
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "type": "active",
+      "label": "Recording",
+      "sublabel": "recording-started",
+      "step": "03",
+      "sources": [
+        {
+          "path": "frontend/src/contexts/RecordingStateContext.tsx",
+          "line": 21,
+          "label": "RecordingStatus"
+        }
+      ]
+    },
+    {
+      "id": "stopping",
+      "type": "active",
+      "label": "Stopping",
+      "sublabel": "stopping_audio",
+      "step": "04",
+      "sources": [
+        {
+          "path": "frontend/src/contexts/RecordingStateContext.tsx",
+          "line": 21,
+          "label": "RecordingStatus"
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "type": "waiting",
+      "label": "Processing",
+      "sublabel": "cola de transcripción",
+      "step": "05",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStop.ts",
+          "line": 148,
+          "label": "processing"
+        }
+      ]
+    },
+    {
+      "id": "saving",
+      "type": "active",
+      "label": "Saving",
+      "sublabel": "guardar en SQLite",
+      "step": "06",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStop.ts",
+          "line": 237,
+          "label": "saving"
+        }
+      ]
+    },
+    {
+      "id": "completed",
+      "type": "success",
+      "label": "Completed",
+      "sublabel": "reunión guardada",
+      "step": "07",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStop.ts",
+          "line": 322,
+          "label": "completed"
+        }
+      ]
+    },
+    {
+      "id": "paused",
+      "type": "waiting",
+      "label": "Paused",
+      "sublabel": "isPaused de Rust",
+      "tag": "indicador",
+      "sources": [
+        {
+          "path": "frontend/src/contexts/RecordingStateContext.tsx",
+          "line": 21,
+          "label": "isPaused"
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "type": "failure",
+      "label": "Error",
+      "sublabel": "mensaje de error",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStart.ts",
+          "line": 191,
+          "label": "ERROR"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t1",
+      "from": "idle",
+      "to": "starting",
+      "label": "iniciar"
+    },
+    {
+      "id": "t2",
+      "from": "starting",
+      "to": "recording",
+      "label": "started"
+    },
+    {
+      "id": "t3",
+      "from": "recording",
+      "to": "stopping",
+      "label": "parar"
+    },
+    {
+      "id": "t4",
+      "from": "stopping",
+      "to": "processing",
+      "label": "cola"
+    },
+    {
+      "id": "t5",
+      "from": "processing",
+      "to": "saving",
+      "label": "guardar"
+    },
+    {
+      "id": "t6",
+      "from": "saving",
+      "to": "completed",
+      "label": "ok"
+    },
+    {
+      "id": "t7",
+      "from": "completed",
+      "to": "idle",
+      "label": "2 s"
+    },
+    {
+      "id": "t8",
+      "from": "recording",
+      "to": "paused",
+      "label": "pausa",
+      "variant": "dashed"
+    },
+    {
+      "id": "t9",
+      "from": "paused",
+      "to": "recording",
+      "label": "reanudar"
+    },
+    {
+      "id": "t10",
+      "from": "paused",
+      "to": "stopping",
+      "label": "parar"
+    },
+    {
+      "id": "t11",
+      "from": "starting",
+      "to": "idle",
+      "label": "sin modelo"
+    },
+    {
+      "id": "t12",
+      "from": "starting",
+      "to": "error",
+      "label": "falla",
+      "variant": "security"
+    },
+    {
+      "id": "t13",
+      "from": "error",
+      "to": "starting",
+      "label": "reintentar"
+    },
+    {
+      "id": "t14",
+      "from": "saving",
+      "to": "error",
+      "label": "falla",
+      "variant": "security"
+    },
+    {
+      "id": "t15",
+      "from": "processing",
+      "to": "idle",
+      "label": "nada"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dos fuentes de estado",
+      "items": [
+        "status viene de eventos y hooks del frontend",
+        "isRecording e isPaused se sincronizan con Rust cada 500 ms"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Pausa",
+      "items": [
+        "Paused no es un valor de RecordingStatus",
+        "Se deduce de isPaused (eventos recording-paused/resumed)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "No verificado",
+      "items": [
+        "Salida de Error a Idle sin reintentar",
+        "Estado tras errores de parada fuera del guardado"
+      ]
+    }
+  ]
+}

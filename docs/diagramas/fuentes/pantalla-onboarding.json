@@ -1,0 +1,348 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Onboarding: flujo de primer arranque",
+    "locale": "es",
+    "output": "docs/diagramas/pantalla-onboarding.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "lanes": [
+    {
+      "id": "ui",
+      "label": "Pantalla (React)"
+    },
+    {
+      "id": "rust",
+      "label": "Núcleo Rust"
+    },
+    {
+      "id": "store",
+      "label": "Almacenes"
+    }
+  ],
+  "mainPath": [
+    "layout",
+    "welcome",
+    "setup",
+    "download",
+    "perms",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "layout",
+      "lane": "ui",
+      "col": 0,
+      "type": "frontend",
+      "label": "Decidir",
+      "sublabel": "get_onboarding_status",
+      "sources": [
+        {
+          "path": "frontend/src/app/layout.tsx",
+          "line": 81,
+          "label": "layout"
+        }
+      ]
+    },
+    {
+      "id": "welcome",
+      "lane": "ui",
+      "col": 1,
+      "type": "frontend",
+      "label": "Bienvenida",
+      "sublabel": "paso 1",
+      "sources": [
+        {
+          "path": "frontend/src/components/onboarding/OnboardingFlow.tsx",
+          "line": 42,
+          "label": "WelcomeStep"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "lane": "ui",
+      "col": 2,
+      "type": "frontend",
+      "label": "Preparar",
+      "sublabel": "base de datos",
+      "sources": [
+        {
+          "path": "frontend/src/components/onboarding/OnboardingFlow.tsx",
+          "line": 43,
+          "label": "SetupOverviewStep"
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "lane": "ui",
+      "col": 3,
+      "type": "frontend",
+      "label": "Descargar",
+      "sublabel": "modelos recomendados",
+      "sources": [
+        {
+          "path": "frontend/src/components/onboarding/OnboardingFlow.tsx",
+          "line": 44,
+          "label": "DownloadProgressStep"
+        }
+      ]
+    },
+    {
+      "id": "perms",
+      "lane": "ui",
+      "col": 4,
+      "type": "frontend",
+      "label": "Permisos",
+      "sublabel": "solo macOS",
+      "sources": [
+        {
+          "path": "frontend/src/components/onboarding/OnboardingFlow.tsx",
+          "line": 45,
+          "label": "PermissionsStep"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "lane": "ui",
+      "col": 5,
+      "type": "frontend",
+      "label": "Terminar",
+      "sublabel": "recarga la ventana",
+      "sources": [
+        {
+          "path": "frontend/src/app/layout.tsx",
+          "line": 225,
+          "label": "handleOnboardingComplete"
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "lane": "rust",
+      "col": 0,
+      "type": "backend",
+      "label": "Estado",
+      "sublabel": "onboarding.rs",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/onboarding.rs",
+          "line": 132,
+          "label": "get_onboarding_status"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "lane": "rust",
+      "col": 2,
+      "type": "backend",
+      "label": "Base de datos",
+      "sublabel": "fresh o importar",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/commands.rs",
+          "line": 177,
+          "label": "initialize_fresh_database"
+        },
+        {
+          "path": "frontend/src-tauri/src/database/commands.rs",
+          "line": 146,
+          "label": "import"
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "lane": "rust",
+      "col": 3,
+      "type": "backend",
+      "label": "Descargas",
+      "sublabel": "parakeet y GGUF",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/parakeet_engine/commands.rs",
+          "line": 379,
+          "label": "parakeet_download_model"
+        }
+      ]
+    },
+    {
+      "id": "perm",
+      "lane": "rust",
+      "col": 4,
+      "type": "backend",
+      "label": "Permisos",
+      "sublabel": "micro y sistema",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/permissions.rs",
+          "line": 137,
+          "label": "trigger_system_audio"
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "lane": "rust",
+      "col": 5,
+      "type": "backend",
+      "label": "Completar",
+      "sublabel": "complete_onboarding",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/onboarding.rs",
+          "line": 171,
+          "label": "complete_onboarding"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "lane": "store",
+      "col": 2,
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "nueva o importada",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/manager.rs",
+          "line": 7,
+          "label": "DatabaseManager"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "lane": "store",
+      "col": 3,
+      "type": "database",
+      "label": "Modelos",
+      "sublabel": "app_data/models",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/whisper_engine/commands.rs",
+          "line": 19,
+          "label": "models"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "layout",
+      "to": "welcome",
+      "label": "sin completar",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "welcome",
+      "to": "setup"
+    },
+    {
+      "id": "e3",
+      "from": "setup",
+      "to": "download"
+    },
+    {
+      "id": "e4",
+      "from": "download",
+      "to": "perms"
+    },
+    {
+      "id": "e5",
+      "from": "perms",
+      "to": "done"
+    },
+    {
+      "id": "e6",
+      "from": "layout",
+      "to": "status",
+      "label": "consulta",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e7",
+      "from": "setup",
+      "to": "db",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e8",
+      "from": "download",
+      "to": "dl",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e9",
+      "from": "perms",
+      "to": "perm",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e10",
+      "from": "done",
+      "to": "fin",
+      "label": "invoke",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e11",
+      "from": "db",
+      "to": "sqlite",
+      "label": "crea",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "e12",
+      "from": "dl",
+      "to": "models",
+      "label": "descarga",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Paso 4",
+      "items": [
+        "Solo se muestra en macOS"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Eventos",
+      "items": [
+        "parakeet-model-download-*",
+        "builtin-ai-download-progress"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "No verificado",
+      "items": [
+        "Dónde persiste onboarding.rs el estado"
+      ]
+    }
+  ]
+}

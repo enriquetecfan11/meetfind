@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Grabación: flujo de datos",
+    "locale": "es",
+    "output": "docs/diagramas/grabacion-flujo-datos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "stages": [
+    {
+      "label": "Captura"
+    },
+    {
+      "label": "Mezcla y VAD"
+    },
+    {
+      "label": "Dos salidas"
+    },
+    {
+      "label": "Frontend y archivo"
+    },
+    {
+      "label": "Persistencia y resumen"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mic",
+      "type": "external",
+      "label": "Micrófono",
+      "stage": 0,
+      "row": 0,
+      "sublabel": "dispositivo de entrada"
+    },
+    {
+      "id": "sistema",
+      "type": "external",
+      "label": "Audio del sistema",
+      "stage": 0,
+      "row": 2,
+      "sublabel": "salida del equipo"
+    },
+    {
+      "id": "pipeline",
+      "type": "backend",
+      "label": "Pipeline",
+      "stage": 1,
+      "row": 1,
+      "sublabel": "48 kHz, mezcla, VAD",
+      "tag": "VAD 500 ms",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/pipeline.rs",
+          "line": 977,
+          "label": "AudioPipeline"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/pipeline.rs",
+          "line": 25,
+          "label": "VAD 500 ms"
+        }
+      ]
+    },
+    {
+      "id": "stt",
+      "type": "backend",
+      "label": "Transcripción",
+      "stage": 2,
+      "row": 0,
+      "sublabel": "Whisper / Parakeet",
+      "tag": "16 kHz",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/transcription/worker.rs",
+          "line": 181,
+          "label": "worker"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/transcription/engine.rs",
+          "line": 15,
+          "label": "engine"
+        }
+      ]
+    },
+    {
+      "id": "checkpoints",
+      "type": "database",
+      "label": "Checkpoints",
+      "stage": 2,
+      "row": 2,
+      "sublabel": "cada 30 s, mp4",
+      "tag": "mezclado",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/incremental_saver.rs",
+          "line": 19,
+          "label": "IncrementalAudioSaver"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Frontend",
+      "stage": 3,
+      "row": 0,
+      "sublabel": "TranscriptContext",
+      "tag": "texto",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStop.ts",
+          "line": 120,
+          "label": "handleRecordingStop"
+        },
+        {
+          "path": "frontend/src/services/storageService.ts",
+          "line": 39,
+          "label": "saveMeeting"
+        }
+      ]
+    },
+    {
+      "id": "archivo",
+      "type": "database",
+      "label": "audio.mp4 + JSON",
+      "stage": 3,
+      "row": 2,
+      "sublabel": "carpeta de la reunión",
+      "tag": "ffmpeg",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_saver.rs",
+          "line": 252,
+          "label": "audio.mp4"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/incremental_saver.rs",
+          "line": 133,
+          "label": "merge"
+        }
+      ]
+    },
+    {
+      "id": "resumen",
+      "type": "backend",
+      "label": "Resumen",
+      "stage": 4,
+      "row": 0,
+      "sublabel": "proveedor elegido",
+      "tag": "segundo plano",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/summary/service.rs",
+          "line": 335,
+          "label": "process_transcript"
+        },
+        {
+          "path": "frontend/src-tauri/src/summary/llm_client.rs",
+          "line": 215,
+          "label": "LLMProvider"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite",
+      "stage": 4,
+      "row": 2,
+      "sublabel": "reunión y resumen",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/manager.rs",
+          "line": 7,
+          "label": "DatabaseManager"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "f1",
+      "from": "mic",
+      "to": "pipeline",
+      "label": "micrófono"
+    },
+    {
+      "id": "f2",
+      "from": "sistema",
+      "to": "pipeline",
+      "label": "sistema"
+    },
+    {
+      "id": "f3",
+      "from": "pipeline",
+      "to": "stt",
+      "label": "voz VAD",
+      "variant": "emphasis",
+      "classification": "segmentos de voz"
+    },
+    {
+      "id": "f4",
+      "from": "pipeline",
+      "to": "checkpoints",
+      "label": "audio mezclado",
+      "variant": "default",
+      "classification": "grabación"
+    },
+    {
+      "id": "f5",
+      "from": "stt",
+      "to": "ui",
+      "label": "transcript-update",
+      "variant": "emphasis",
+      "classification": "evento"
+    },
+    {
+      "id": "f6",
+      "from": "checkpoints",
+      "to": "archivo",
+      "label": "unir con ffmpeg"
+    },
+    {
+      "id": "f7",
+      "from": "ui",
+      "to": "resumen",
+      "label": "texto a resumir",
+      "variant": "dashed"
+    },
+    {
+      "id": "f8",
+      "from": "ui",
+      "to": "sqlite",
+      "label": "guardar reunión",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f9",
+      "from": "resumen",
+      "to": "sqlite",
+      "label": "guardar resumen",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Dos salidas",
+      "items": [
+        "Grabación: audio mezclado a checkpoints",
+        "Transcripción: solo segmentos de voz del VAD"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Guardado",
+      "items": [
+        "Rust escribe audio.mp4, metadata.json y transcripts.json",
+        "El frontend escribe la reunión en SQLite"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Resumen",
+      "items": [
+        "Parte del texto transcrito que envía el frontend",
+        "Proveedor local o cloud según configuración"
+      ]
+    }
+  ]
+}

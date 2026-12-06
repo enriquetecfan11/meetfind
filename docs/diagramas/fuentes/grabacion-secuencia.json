@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Grabación: secuencia de inicio a resumen",
+    "locale": "es",
+    "output": "docs/diagramas/grabacion-secuencia.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/enriquetecfan11/meetfind.git",
+      "link_mode": "local-only",
+      "revision": "8b6b748a801517948c9802ec8f2ba1b9044e7ff1"
+    }
+  },
+  "participants": [
+    {
+      "id": "usuario",
+      "type": "external",
+      "label": "Usuario",
+      "sublabel": "Pantalla de inicio"
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Frontend",
+      "sublabel": "hooks y contextos",
+      "sources": [
+        {
+          "path": "frontend/src/hooks/useRecordingStop.ts",
+          "line": 120,
+          "label": "handleRecordingStop"
+        },
+        {
+          "path": "frontend/src/services/recordingService.ts",
+          "line": 52,
+          "label": "RecordingService"
+        }
+      ]
+    },
+    {
+      "id": "nucleo",
+      "type": "backend",
+      "label": "Comandos Rust",
+      "sublabel": "recording_commands",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_commands.rs",
+          "line": 657,
+          "label": "start"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/recording_commands.rs",
+          "line": 867,
+          "label": "stop"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "type": "backend",
+      "label": "Audio",
+      "sublabel": "manager + pipeline",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_manager.rs",
+          "line": 228,
+          "label": "start_recording"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/pipeline.rs",
+          "line": 1130,
+          "label": "emit_mixed_window"
+        }
+      ]
+    },
+    {
+      "id": "trans",
+      "type": "backend",
+      "label": "Transcripción",
+      "sublabel": "worker",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/transcription/worker.rs",
+          "line": 181,
+          "label": "start task"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/transcription/worker.rs",
+          "line": 286,
+          "label": "transcript-update"
+        }
+      ]
+    },
+    {
+      "id": "carpeta",
+      "type": "database",
+      "label": "Carpeta reunión",
+      "sublabel": "audio y JSON",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/audio/recording_saver.rs",
+          "line": 351,
+          "label": "stop_and_save"
+        },
+        {
+          "path": "frontend/src-tauri/src/audio/incremental_saver.rs",
+          "line": 133,
+          "label": "merge"
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "meetings, summaries",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/database/manager.rs",
+          "line": 7,
+          "label": "DatabaseManager"
+        }
+      ]
+    },
+    {
+      "id": "resumen",
+      "type": "backend",
+      "label": "Resumen",
+      "sublabel": "service + proveedor",
+      "sources": [
+        {
+          "path": "frontend/src-tauri/src/summary/service.rs",
+          "line": 335,
+          "label": "process_transcript"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 330,
+      "label": "Inicio"
+    },
+    {
+      "from": 335,
+      "to": 395,
+      "label": "Grabando"
+    },
+    {
+      "from": 415,
+      "to": 600,
+      "label": "Parada"
+    },
+    {
+      "from": 615,
+      "to": 800,
+      "label": "Guardado y resumen"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "usuario",
+      "to": "ui",
+      "y": 165,
+      "label": "iniciar"
+    },
+    {
+      "id": "m2",
+      "from": "ui",
+      "to": "nucleo",
+      "y": 195,
+      "label": "iniciar grabación",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m3",
+      "from": "nucleo",
+      "to": "ui",
+      "y": 225,
+      "label": "recording-starting",
+      "variant": "return"
+    },
+    {
+      "id": "m4",
+      "from": "nucleo",
+      "to": "audio",
+      "y": 255,
+      "label": "abrir streams"
+    },
+    {
+      "id": "m5",
+      "from": "audio",
+      "to": "carpeta",
+      "y": 285,
+      "label": "carpeta + checkpoints",
+      "variant": "dashed"
+    },
+    {
+      "id": "m6",
+      "from": "nucleo",
+      "to": "ui",
+      "y": 315,
+      "label": "recording-started",
+      "variant": "return"
+    },
+    {
+      "id": "m7",
+      "from": "audio",
+      "to": "trans",
+      "y": 355,
+      "label": "voz VAD 16 kHz",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m8",
+      "from": "trans",
+      "to": "ui",
+      "y": 385,
+      "label": "transcript-update",
+      "variant": "return"
+    },
+    {
+      "id": "m9",
+      "from": "usuario",
+      "to": "ui",
+      "y": 435,
+      "label": "parar"
+    },
+    {
+      "id": "m10",
+      "from": "ui",
+      "to": "nucleo",
+      "y": 465,
+      "label": "stop_recording",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m11",
+      "from": "nucleo",
+      "to": "audio",
+      "y": 495,
+      "label": "parar y vaciar"
+    },
+    {
+      "id": "m12",
+      "from": "nucleo",
+      "to": "trans",
+      "y": 525,
+      "label": "esperar cola"
+    },
+    {
+      "id": "m13",
+      "from": "audio",
+      "to": "carpeta",
+      "y": 555,
+      "label": "audio.mp4 + JSON"
+    },
+    {
+      "id": "m14",
+      "from": "nucleo",
+      "to": "ui",
+      "y": 585,
+      "label": "recording-stopped",
+      "variant": "return"
+    },
+    {
+      "id": "m15",
+      "from": "ui",
+      "to": "nucleo",
+      "y": 635,
+      "label": "guardar reunión",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m16",
+      "from": "nucleo",
+      "to": "sqlite",
+      "y": 665,
+      "label": "INSERT"
+    },
+    {
+      "id": "m17",
+      "from": "ui",
+      "to": "nucleo",
+      "y": 695,
+      "label": "generar resumen"
+    },
+    {
+      "id": "m18",
+      "from": "nucleo",
+      "to": "resumen",
+      "y": 725,
+      "label": "segundo plano",
+      "variant": "dashed"
+    },
+    {
+      "id": "m19",
+      "from": "resumen",
+      "to": "sqlite",
+      "y": 755,
+      "label": "guardar resumen"
+    },
+    {
+      "id": "m20",
+      "from": "ui",
+      "to": "nucleo",
+      "y": 785,
+      "label": "leer resumen",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Quién guarda",
+      "items": [
+        "Rust escribe audio y JSON en la carpeta",
+        "El frontend guarda la reunión en SQLite tras recording-stopped"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Parada",
+      "items": [
+        "Etapas: stopping_audio, processing_transcripts, unloading_model, finalizing",
+        "La cola se espera hasta 10 minutos"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Resumen",
+      "items": [
+        "El frontend pasa el texto y Rust lee la clave en SQLite",
+        "El frontend sondea api_get_summary"
+      ]
+    }
+  ]
+}
