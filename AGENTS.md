@@ -17,14 +17,14 @@ These instructions apply to AI coding agents working in this repository.
 
 ## Development Commands
 
-Use pnpm 9.15.9 (`packageManager` in `frontend/package.json`). Commands run from `frontend/`; see the Execution Rule before running any of them.
+Use npm (bundled with Node.js 18+; the lockfile is `frontend/package-lock.json`). Commands run from `frontend/`; see the Execution Rule before running any of them.
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm install --frozen-lockfile` | Install the committed dependency set |
-| `pnpm run sidecar` | Build `llama-helper` and stage it in `src-tauri/binaries/` (needed once, and when the target changes) |
-| `pnpm tauri dev` | Run the full desktop app |
-| `pnpm tauri build` | Build the desktop app for production |
+| `npm ci` | Install the committed dependency set |
+| `npm run sidecar` | Build `llama-helper` and stage it in `src-tauri/binaries/` (needed once, and when the target changes) |
+| `npm run tauri dev` | Run the full desktop app |
+| `npm run tauri build` | Build the desktop app for production |
 
 `src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary; it is not tracked in git, and the build (`build.rs`) fails with an explicit message if it is missing. Use the Tauri app for development and validation; a standalone Next.js server does not exercise native commands, audio, or permissions. See [README.md](README.md) for requirements.
 
@@ -65,7 +65,7 @@ Use pnpm 9.15.9 (`packageManager` in `frontend/package.json`). Commands run from
 ## Verification and Privacy
 
 - When the user asks for verification, exercise the changed path in the Tauri app and check relevant platform permissions, devices, and models for native/audio work.
-- Use existing frontend tests under `frontend/tests/` and Rust tests for the affected subsystem. Inspect their runner and configuration before choosing commands; do not assume a `pnpm test` script exists.
+- Use existing frontend tests under `frontend/tests/` and Rust tests for the affected subsystem. Inspect their runner and configuration before choosing commands; do not assume an `npm test` script exists.
 - Report exactly what ran, observed results, the platform, and what remains untested. Never invent build, test, or hardware results. If nothing was run, say so.
 - Use synthetic or redacted reproduction data. Never share private recordings, transcripts, credentials, or unredacted logs and attachments.
 
