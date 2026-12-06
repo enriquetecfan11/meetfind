@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo-meetfind.png" alt="MeetFind" width="420">
+</p>
+
 # Meet Find
 
 Desktop app that records meetings, transcribes them locally and generates summaries.
