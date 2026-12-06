@@ -15,7 +15,6 @@ import { toast } from 'sonner';
 import i18n from '@/i18n'
 
 const TRANSCRIPTION_RUNTIME_START_ERROR_CODE = 'TRANSCRIPTION_RUNTIME_INITIALIZATION_FAILED';
-const TRANSCRIPTION_RUNTIME_USER_MESSAGE = 'Speech recognition could not initialize. Restart Meet Find. If the problem continues, repair or reinstall the app.';
 
 const isTranscriptionRuntimeStartError = (error: unknown) =>
   String(error) === TRANSCRIPTION_RUNTIME_START_ERROR_CODE;
@@ -190,7 +189,7 @@ export function useRecordingStart(
       }
 
       setStatus(RecordingStatus.ERROR, isRuntimeError
-        ? TRANSCRIPTION_RUNTIME_USER_MESSAGE
+        ? i18n.t('recordingStart.runtimeInitFailed')
         : errorMsg);
       setIsRecording(false); // Reset state on error
       if (isRuntimeError) return;
@@ -266,10 +265,10 @@ export function useRecordingStart(
             } else {
               const isRuntimeError = isTranscriptionRuntimeStartError(error);
               setStatus(RecordingStatus.ERROR, isRuntimeError
-                ? TRANSCRIPTION_RUNTIME_USER_MESSAGE
+                ? i18n.t('recordingStart.runtimeInitFailed')
                 : errorMsg);
               if (!isRuntimeError) {
-                alert(`Failed to start recording.\n\n${errorMsg}`);
+                alert(i18n.t('recordingStart.startFailedAlert', { error: errorMsg }));
               }
             }
           } finally {
@@ -360,10 +359,10 @@ export function useRecordingStart(
         } else {
           const isRuntimeError = isTranscriptionRuntimeStartError(error);
           setStatus(RecordingStatus.ERROR, isRuntimeError
-            ? TRANSCRIPTION_RUNTIME_USER_MESSAGE
+            ? i18n.t('recordingStart.runtimeInitFailed')
             : errorMsg);
           if (!isRuntimeError) {
-            alert(`Failed to start recording.\n\n${errorMsg}`);
+            alert(i18n.t('recordingStart.startFailedAlert', { error: errorMsg }));
           }
         }
       } finally {

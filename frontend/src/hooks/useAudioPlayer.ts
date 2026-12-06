@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import i18n from '@/i18n'
 
 export const useAudioPlayer = (audioPath: string | null) => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -35,7 +36,7 @@ export const useAudioPlayer = (audioPath: string | null) => {
       return true;
     } catch (error) {
       console.error('Error initializing AudioContext:', error);
-      setError('Failed to initialize audio');
+      setError(i18n.t('audioPlayer.initFailed'));
       return false;
     }
   };
@@ -78,7 +79,7 @@ export const useAudioPlayer = (audioPath: string | null) => {
       });
       
       if (!result || result.length === 0) {
-        throw new Error('Empty audio data received');
+        throw new Error(i18n.t('audioPlayer.emptyData'));
       }
       
       console.log('Audio file read, size:', result.length, 'bytes');
@@ -122,7 +123,7 @@ export const useAudioPlayer = (audioPath: string | null) => {
           stack: error.stack,
         });
       }
-      setError('Failed to load audio file');
+      setError(i18n.t('audioPlayer.loadFailed'));
     }
   };
 
@@ -232,7 +233,7 @@ export const useAudioPlayer = (audioPath: string | null) => {
       rafRef.current = requestAnimationFrame(updateTime);
     } catch (error) {
       console.error('Error during playback:', error);
-      setError('Failed to play audio');
+      setError(i18n.t('audioPlayer.playFailed'));
       stopPlayback();
     }
   };

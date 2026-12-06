@@ -261,7 +261,7 @@ export function useRecordingStop(
           const meetingId = responseData.meeting_id;
           if (!meetingId) {
             console.error('No meeting_id in response:', responseData);
-            throw new Error('No meeting ID received from save operation');
+            throw new Error(i18n.t('recordingStop.noMeetingId'));
           }
 
           let shouldDetectSummaryLanguage = false;

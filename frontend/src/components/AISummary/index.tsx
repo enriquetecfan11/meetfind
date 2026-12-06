@@ -6,6 +6,7 @@ import { Section } from './Section';
 import { EditableTitle } from '../EditableTitle';
 import { ExclamationTriangleIcon, CheckCircleIcon, ClipboardDocumentCheckIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'react-i18next'
+import { getIntlLocale } from '@/lib/dateLocale'
 
 interface Props {
   summary: Summary | null;
@@ -560,12 +561,12 @@ export const AISummary = ({ summary, status, error, onSummaryChange, onRegenerat
   };
 
   const convertToMarkdown = () => {
-    let markdown = `# AI Generated Summary of Meeting: ${meeting?.id || 'Unknown'} - ${meeting?.title || 'Untitled Meeting'}\n\n`;
-    markdown += `## Date: ${meeting?.created_at ? new Date(meeting.created_at).toLocaleDateString() : new Date().toLocaleDateString()}\n\n`;
+    let markdown = `# ${t('aiSummary.markdownTitle', { id: meeting?.id || t('aiSummary.unknown'), title: meeting?.title || t('aiSummary.untitledMeeting') })}\n\n`;
+    markdown += `## ${t('aiSummary.date')}: ${meeting?.created_at ? new Date(meeting.created_at).toLocaleDateString(getIntlLocale()) : new Date().toLocaleDateString(getIntlLocale())}\n\n`;
     
     Object.entries(currentSummary).forEach(([key, section]) => {
       if (key === 'title') {
-        markdown = `# ${section.title || 'AI Enhanced Summary'}\n\n`;
+        markdown = `# ${section.title || t('aiSummary.aiEnhancedSummary')}\n\n`;
       } else {
         markdown += `## ${section.title || key}\n\n`;
         section.blocks.forEach(block => {

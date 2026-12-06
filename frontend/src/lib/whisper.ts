@@ -179,15 +179,15 @@ export function getModelPerformanceBadge(modelName: string): { label: string; co
   const type = getModelType(modelName);
   switch (type) {
     case 'f16':
-      return { label: 'Full Precision', color: 'blue' };
+      return { label: i18n.t('modelLabels.fullPrecision'), color: 'blue' };
     case 'q5_1':
-      return { label: 'Balanced+', color: 'green' };
+      return { label: i18n.t('modelLabels.balancedPlus'), color: 'green' };
     case 'q5_0':
-      return { label: 'Balanced', color: 'green' };
+      return { label: i18n.t('modelLabels.balanced'), color: 'green' };
     case 'q4_0':
-      return { label: 'Fast', color: 'orange' };
+      return { label: i18n.t('modelLabels.fast'), color: 'orange' };
     default:
-      return { label: 'Standard', color: 'gray' };
+      return { label: i18n.t('modelLabels.standard'), color: 'gray' };
   }
 }
 
@@ -200,42 +200,42 @@ export function getModelTagline(modelName: string, speed: ProcessingSpeed, accur
   let speedText = '';
   switch (speed) {
     case 'Very Fast':
-      speedText = 'Real time';
+      speedText = i18n.t('modelLabels.realTime');
       break;
     case 'Fast':
-      speedText = 'Fast processing';
+      speedText = i18n.t('modelLabels.fastProcessing');
       break;
     case 'Medium':
-      speedText = 'Moderate speed';
+      speedText = i18n.t('modelLabels.moderateSpeed');
       break;
     case 'Slow':
-      speedText = 'Slower processing';
+      speedText = i18n.t('modelLabels.slowerProcessing');
       break;
   }
 
   // Key feature based on model and accuracy
   let featureText = '';
   if (baseName === 'large-v3') {
-    featureText = 'Most accurate';
+    featureText = i18n.t('modelLabels.mostAccurate');
   } else if (baseName === 'large-v3-turbo') {
-    featureText = 'Best accuracy with speed';
+    featureText = i18n.t('modelLabels.bestAccuracyWithSpeed');
   } else if (baseName === 'medium') {
-    featureText = accuracy === 'High' ? 'Professional quality' : 'Balanced quality';
+    featureText = accuracy === 'High' ? i18n.t('modelLabels.professionalQuality') : i18n.t('modelLabels.balancedQuality');
   } else if (baseName === 'small') {
-    featureText = 'Good accuracy';
+    featureText = i18n.t('modelLabels.goodAccuracy');
   } else if (baseName === 'base') {
-    featureText = 'Balanced quality';
+    featureText = i18n.t('modelLabels.balancedQuality');
   } else if (baseName === 'tiny') {
-    featureText = 'Fastest option';
+    featureText = i18n.t('modelLabels.fastestOption');
   }
 
   // Add quantization note if applicable
   if (isQuantized) {
     const quantType = getModelType(modelName);
     if (quantType === 'q5_0') {
-      featureText += ', optimized';
+      featureText += i18n.t('modelLabels.optimizedSuffix');
     } else if (quantType === 'q4_0') {
-      featureText += ', ultra fast';
+      featureText += i18n.t('modelLabels.ultraFastSuffix');
     }
   }
 
@@ -280,6 +280,7 @@ export function getRecommendedModel(systemSpecs?: { ram: number; cores: number }
 
 // Tauri command wrappers for whisper-rs backend
 import { invoke } from '@tauri-apps/api/core';
+import i18n from '@/i18n'
 
 export class WhisperAPI {
   static async init(): Promise<void> {

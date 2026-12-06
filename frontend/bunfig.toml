@@ -1,0 +1,3 @@
+[test]
+# Initialise i18next (forced to English) before any test renders translated components.
+preload = ["./tests/setup-i18n.ts"]

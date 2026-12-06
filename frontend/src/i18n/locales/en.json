@@ -562,7 +562,8 @@
       "gettingThingsReady": "Getting things ready",
       "youCanContinueWhileThis": "You can continue while this finishes",
       "downloadWillContinueInThe": "Download will continue in the background.",
-      "youCanStartUsingMeet": "You can start using Meet Find after downloading the Transcription Engine."
+      "youCanStartUsingMeet": "You can start using Meet Find after downloading the Transcription Engine.",
+      "recommendationNotReady": "Summary model recommendation is not ready yet"
     },
     "permissionRow": {
       "accessGranted": "Access Granted",
@@ -610,7 +611,8 @@
     "importing": "Importing...",
     "success": "Success!",
     "importDatabase": "Import Database",
-    "or": "or"
+    "or": "or",
+    "startFresh": "Start Fresh (No Import)"
   },
   "homebrewImport": {
     "databaseImportedSuccessfullyReloading": "Database imported successfully! Reloading...",
@@ -619,7 +621,8 @@
     "wouldYouLikeToImport": "Would you like to import your previous meetings, transcripts, and summaries?",
     "importing": "Importing...",
     "yesImport": "Yes, Import",
-    "noBrowseManually": "No, Browse Manually"
+    "noBrowseManually": "No, Browse Manually",
+    "foundExisting": "We found an existing database from a previous installation (Python backend version)."
   },
   "downloadToast": {
     "networkErrorCheckYourInternet": "Network error - Check your internet connection",
@@ -700,7 +703,11 @@
     "addNewSection": "Add new section",
     "copy": "Copy",
     "regenerateSummary": "Regenerate Summary",
-    "regenerate": "Regenerate"
+    "regenerate": "Regenerate",
+    "markdownTitle": "AI Generated Summary of Meeting: {{id}} - {{title}}",
+    "unknown": "Unknown",
+    "untitledMeeting": "Untitled Meeting",
+    "date": "Date"
   },
   "transcriptView": {
     "recordingPaused": "Recording paused",
@@ -802,7 +809,8 @@
   },
   "sidebarProvider": {
     "meetingNotes": "Meeting Notes",
-    "unknownError": "Unknown error"
+    "unknownError": "Unknown error",
+    "summaryTimeout": "Summary generation timed out after 15 minutes. Please try again or check your model configuration."
   },
   "summaryGen": {
     "processingTranscript": "Processing transcript...",
@@ -826,27 +834,43 @@
     "waitingForTheLatestResult": "Waiting for the latest result.",
     "failedToStopSummaryGeneration": "Failed to stop summary generation",
     "generationIsStillRunningWaiting": "Generation is still running; waiting for its latest status.",
-    "failedToGenerateSummary": "Failed to generate summary"
+    "failedToGenerateSummary": "Failed to generate summary",
+    "preflight": {
+      "noTranscripts": "No transcripts available for summary",
+      "noOllamaModels": "No Ollama models found. Please download gemma3:1b from Model Settings.",
+      "noBuiltInModel": "No built-in AI model selected. Please select a model in settings.",
+      "builtInNotReady": "Built-in AI model is not ready. Please check model settings.",
+      "validateFailed": "Failed to validate summary model. Please check model settings."
+    }
   },
   "recordingStart": {
     "modelDownloadInProgress": "Model download in progress",
     "pleaseWaitForTheTranscription": "Please wait for the transcription model to finish downloading before recording.",
     "transcriptionModelNotReady": "Transcription model not ready",
     "pleaseDownloadATranscriptionModel": "Please download a transcription model before recording.",
-    "recordingStartTimedOutPlease": "Recording start timed out — please try again"
+    "recordingStartTimedOutPlease": "Recording start timed out — please try again",
+    "runtimeInitFailed": "Speech recognition could not initialize. Restart Meet Find. If the problem continues, repair or reinstall the app.",
+    "startFailedAlert": "Failed to start recording.\n\n{{error}}"
   },
   "copyOps": {
     "failedToFetchTranscriptsFor": "Failed to fetch transcripts for copying",
     "transcriptCopiedToClipboard": "Transcript copied to clipboard",
     "noSummaryContentAvailableTo": "No summary content available to copy",
     "summaryCopiedToClipboard": "Summary copied to clipboard",
-    "failedToCopySummary": "Failed to copy summary"
+    "failedToCopySummary": "Failed to copy summary",
+    "transcriptHeader": "Transcript of the Meeting: {{id}} - {{title}}",
+    "date": "Date",
+    "summaryHeader": "Meeting Summary: {{title}}",
+    "meetingId": "Meeting ID",
+    "copiedOn": "Copied on"
   },
   "recoveryHook": {
     "unknownError": "Unknown error",
     "noFolderPathAvailable": "No folder path available",
     "couldNotApplyDefaultSummary": "Could not apply default summary language",
-    "theRecoveredMeetingWasSaved": "The recovered meeting was saved, but the default summary language was not applied."
+    "theRecoveredMeetingWasSaved": "The recovered meeting was saved, but the default summary language was not applied.",
+    "metadataNotFound": "Meeting metadata not found",
+    "noTranscripts": "No transcripts found for this meeting"
   },
   "recordingStop": {
     "couldNotApplyDefaultSummary": "Could not apply default summary language",
@@ -857,7 +881,8 @@
     "transcriptSegmentsSaved": "{{p1}} transcript segments saved.",
     "viewMeeting": "View Meeting",
     "unknownError": "Unknown error",
-    "failedToSaveMeeting": "Failed to save meeting"
+    "failedToSaveMeeting": "Failed to save meeting",
+    "noMeetingId": "No meeting ID received from save operation"
   },
   "importHook": {
     "couldNotApplyDefaultSummary": "Could not apply default summary language",
@@ -865,7 +890,8 @@
   },
   "meetingData": {
     "changesSavedSuccessfully": "Changes saved successfully",
-    "failedToSaveChanges": "Failed to save changes"
+    "failedToSaveChanges": "Failed to save changes",
+    "noVisibleContent": "Summary contains no visible content to save."
   },
   "paginated": {
     "failedToLoadMeetingDetails": "Failed to load meeting details",
@@ -901,5 +927,37 @@
     "informAllParticipantsThisMeeting": "Inform all participants this meeting is being recorded.",
     "donTShowThisAgain": "Don't show this again",
     "iVeNotifiedParticipants": "I've Notified Participants"
+  },
+  "modelLabels": {
+    "fullPrecision": "Full Precision",
+    "balancedPlus": "Balanced+",
+    "balanced": "Balanced",
+    "fast": "Fast",
+    "standard": "Standard",
+    "realTime": "Real time",
+    "fastProcessing": "Fast processing",
+    "moderateSpeed": "Moderate speed",
+    "slowerProcessing": "Slower processing",
+    "mostAccurate": "Most accurate",
+    "bestAccuracyWithSpeed": "Best accuracy with speed",
+    "professionalQuality": "Professional quality",
+    "balancedQuality": "Balanced quality",
+    "goodAccuracy": "Good accuracy",
+    "fastestOption": "Fastest option",
+    "optimizedSuffix": ", optimized",
+    "ultraFastSuffix": ", ultra fast",
+    "parakeetLightning": "Lightning",
+    "parakeetCompact": "Compact",
+    "parakeetPrecise": "Precise",
+    "parakeetLightningTagline": "Real time • Best for speed, great accuracy",
+    "parakeetCompactTagline": "Real time • Smaller size",
+    "parakeetPreciseTagline": "20x real-time • Higher accuracy",
+    "int8Quantized": "Int8 Quantized"
+  },
+  "audioPlayer": {
+    "initFailed": "Failed to initialize audio",
+    "emptyData": "Empty audio data received",
+    "loadFailed": "Failed to load audio file",
+    "playFailed": "Failed to play audio"
   }
 }

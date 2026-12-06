@@ -53,22 +53,22 @@ export interface ModelDisplayInfo {
 
 export const MODEL_DISPLAY_CONFIG: Record<string, ModelDisplayInfo> = {
   'parakeet-tdt-0.6b-v3-int8': {
-    friendlyName: 'Lightning',
+    get friendlyName() { return i18n.t('modelLabels.parakeetLightning'); },
     icon: '⚡',
-    tagline: 'Real time • Best for speed, great accuracy',
+    get tagline() { return i18n.t('modelLabels.parakeetLightningTagline'); },
     recommended: true,
     tier: 'fastest'
   },
   'parakeet-tdt-0.6b-v2-int8': {
-    friendlyName: 'Compact',
+    get friendlyName() { return i18n.t('modelLabels.parakeetCompact'); },
     icon: '📦',
-    tagline: 'Real time • Smaller size',
+    get tagline() { return i18n.t('modelLabels.parakeetCompactTagline'); },
     tier: 'balanced'
   },
   'parakeet-tdt-0.6b-v3-fp32': {
-    friendlyName: 'Precise',
+    get friendlyName() { return i18n.t('modelLabels.parakeetPrecise'); },
     icon: '🎯',
-    tagline: '20x real-time • Higher accuracy',
+    get tagline() { return i18n.t('modelLabels.parakeetPreciseTagline'); },
     tier: 'precise'
   }
 };
@@ -145,11 +145,11 @@ export function isQuantizedModel(modelName: string): boolean {
 export function getModelPerformanceBadge(quantization: QuantizationType): { label: string; color: string } {
   switch (quantization) {
     case 'FP32':
-      return { label: 'Full Precision', color: 'blue' };
+      return { label: i18n.t('modelLabels.fullPrecision'), color: 'blue' };
     case 'Int8':
-      return { label: 'Int8 Quantized', color: 'green' };
+      return { label: i18n.t('modelLabels.int8Quantized'), color: 'green' };
     default:
-      return { label: 'Standard', color: 'gray' };
+      return { label: i18n.t('modelLabels.standard'), color: 'gray' };
   }
 }
 
@@ -164,6 +164,7 @@ export function getRecommendedModel(systemSpecs?: { ram: number; cores: number }
 
 // Tauri command wrappers for Parakeet backend
 import { invoke } from '@tauri-apps/api/core';
+import i18n from '@/i18n'
 
 export class ParakeetAPI {
   static async init(): Promise<void> {

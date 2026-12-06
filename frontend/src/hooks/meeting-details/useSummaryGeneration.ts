@@ -392,7 +392,7 @@ export function useSummaryGeneration({
     }
     const allTranscripts = await fetchAllTranscripts(meeting.id);
     if (!allTranscripts.length) {
-      showPreflightError('No transcripts available for summary');
+      showPreflightError(i18n.t('summaryGen.preflight.noTranscripts'));
       return;
     }
 
@@ -402,13 +402,13 @@ export function useSummaryGeneration({
           endpoint: modelConfig.ollamaEndpoint || null,
         });
         if (models.length === 0) {
-          showPreflightError('No Ollama models found. Please download gemma3:1b from Model Settings.');
+          showPreflightError(i18n.t('summaryGen.preflight.noOllamaModels'));
           return;
         }
       }
       if (modelConfig.provider === 'builtin-ai') {
         if (!modelConfig.model) {
-          showPreflightError('No built-in AI model selected. Please select a model in settings.');
+          showPreflightError(i18n.t('summaryGen.preflight.noBuiltInModel'));
           onOpenModelSettings?.();
           return;
         }
@@ -417,14 +417,14 @@ export function useSummaryGeneration({
           refresh: true,
         });
         if (!isReady) {
-          showPreflightError('Built-in AI model is not ready. Please check model settings.');
+          showPreflightError(i18n.t('summaryGen.preflight.builtInNotReady'));
           onOpenModelSettings?.();
           return;
         }
       }
     } catch (error) {
       console.error('Failed to validate summary model:', error);
-      showPreflightError('Failed to validate summary model. Please check model settings.');
+      showPreflightError(i18n.t('summaryGen.preflight.validateFailed'));
       return;
     }
 
