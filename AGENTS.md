@@ -1,38 +1,38 @@
-# Agent Guide for Meetily
+# Agent Guide for Meet Find
 
 These instructions apply to AI coding agents working in this repository.
 
+## Execution Rule
+
+**Do not execute anything unless the user explicitly asks for it.** This covers builds, dev servers, tests, linters, type checks, installs, scripts, the app itself, and any other command that runs code or changes the environment. Reading and editing files is allowed. If a command would help, say which one and why, then wait for the user to say so.
+
 ## Project Overview
 
-- Meetily is a desktop application for recording meetings, transcribing audio, and generating summaries.
-- The supported app lives in `frontend/`: Next.js/React provides the UI, and the Rust/Tauri core handles native behavior, audio, persistence, transcription, and summary orchestration.
+- Meet Find is a desktop application for recording meetings, transcribing audio, and generating summaries.
+- The app lives in `frontend/`: Next.js/React provides the UI, and the Rust/Tauri core handles native behavior, audio, persistence, transcription, and summary orchestration.
 - Local transcription uses Whisper or Parakeet. Summaries use the configured local or cloud provider; do not assume every provider runs locally.
 - Frontend code invokes Tauri commands; Rust emits events that update frontend state. Preserve existing command contracts, event payloads, and state ownership.
-- `backend/` is an unsupported legacy archive, not a runtime dependency or a place to add new application behavior. Its FastAPI/CORS behavior is not a supported production API.
-
-See [architecture and audio pipeline](docs/architecture.md), including [frontend/native communication](docs/architecture.md#frontend-and-native-communication) and [model management](docs/architecture.md#transcription-and-model-management).
+- The app is self-contained: there is no separate backend service. Analytics, telemetry, automatic updates, and licensing were removed on purpose; do not reintroduce network services without being asked.
+- `llama-helper/` is a Rust sidecar used for built-in summaries. It is a workspace member and is declared in `externalBin` in `tauri.conf.json`.
 
 ## Development Commands
 
-Use pnpm 9.15.9. Run these commands from `frontend/`:
-
-Before running desktop dev/build commands, complete the [first-run sidecar setup](docs/BUILDING.md#first-run-sidecar-setup). Installing frontend dependencies alone does not stage `llama-helper`.
+Use pnpm 9.15.9 (`packageManager` in `frontend/package.json`). Commands run from `frontend/`; see the Execution Rule before running any of them.
 
 | Command | Purpose |
 | --- | --- |
 | `pnpm install --frozen-lockfile` | Install the committed dependency set |
-| `pnpm run tauri:dev` | Run the full desktop app |
-| `pnpm run tauri:build` | Build the desktop app for production |
+| `pnpm run sidecar` | Build `llama-helper` and stage it in `src-tauri/binaries/` (needed once, and when the target changes) |
+| `pnpm tauri dev` | Run the full desktop app |
+| `pnpm tauri build` | Build the desktop app for production |
 
-Use the Tauri app for development and validation; a standalone Next.js server does not exercise native commands, audio, or permissions.
-
-See [build and platform setup](docs/BUILDING.md), [development commands and debugging](docs/BUILDING.md#development-commands-and-debugging), and [GPU acceleration](docs/GPU_ACCELERATION.md) for prerequisites and platform-specific options. After sidecar preparation, prefer the package scripts over clean-run wrappers, which can remove dependencies and generated output.
+`src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary; it is not tracked in git. Use the Tauri app for development and validation; a standalone Next.js server does not exercise native commands, audio, or permissions. See [README.md](README.md) for requirements.
 
 ## Working in This Repository
 
 - Read the relevant source before editing and follow existing patterns. Keep changes focused on the requested problem.
 - Implement native behavior through existing Rust services and Tauri commands/events. Check callers and listeners when changing an interface.
-- Check source and configuration before repeating technical examples or assumptions from documentation.
+- Check source and configuration before repeating technical examples or assumptions.
 
 ## Engineering Guardrails
 
@@ -64,14 +64,12 @@ See [build and platform setup](docs/BUILDING.md), [development commands and debu
 
 ## Verification and Privacy
 
-- Exercise the changed path in the Tauri app when application behavior changes. Check relevant platform permissions, devices, and models for native/audio work.
+- When the user asks for verification, exercise the changed path in the Tauri app and check relevant platform permissions, devices, and models for native/audio work.
 - Use existing frontend tests under `frontend/tests/` and Rust tests for the affected subsystem. Inspect their runner and configuration before choosing commands; do not assume a `pnpm test` script exists.
-- For documentation-only changes, check links and any changed commands or configuration rather than building the app unnecessarily.
-- Report exactly what ran, observed results, the platform, and what remains untested. Never invent build, test, or hardware results.
+- Report exactly what ran, observed results, the platform, and what remains untested. Never invent build, test, or hardware results. If nothing was run, say so.
 - Use synthetic or redacted reproduction data. Never share private recordings, transcripts, credentials, or unredacted logs and attachments.
 
-## Issues, PRs, and Authorization
+## Git and Publication
 
-- When preparing an issue or PR, read and follow [CONTRIBUTING.md](CONTRIBUTING.md) for duplicate searches, coordination with existing work, branch targets, review expectations, and submission requirements. Local-only edits and investigations do not require a GitHub duplicate search.
 - Do not commit, push, create issues or PRs, or post comments without explicit user authorization for that action. Permission to edit locally is not permission to publish.
-- Before requesting publication authorization, provide related issue/PR links, a concise change explanation, verification results, and known limitations.
+- Before requesting publication authorization, provide a concise change explanation, verification results, and known limitations.
