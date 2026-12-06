@@ -165,7 +165,6 @@ pub struct TranscriptSegment {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub duration: Option<f64>,
 }
-}
 
 fn reqwest_error_class(error: &reqwest::Error) -> &'static str {
     if error.is_timeout() {
