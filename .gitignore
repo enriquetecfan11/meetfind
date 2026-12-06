@@ -80,3 +80,4 @@ frontend/src-tauri/binaries/
 
 .agents
 .claude
+skills-lock.json
