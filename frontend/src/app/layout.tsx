@@ -23,6 +23,8 @@ import { RecordingPostProcessingProvider } from '@/contexts/RecordingPostProcess
 import { ImportAudioDialog, ImportDropOverlay } from '@/components/ImportAudio'
 import { ImportDialogProvider } from '@/contexts/ImportDialogContext'
 import { isAudioExtension, getAudioFormatsDisplayList } from '@/constants/audioFormats'
+import i18n from '@/i18n'
+import { I18nProvider } from '@/i18n/I18nProvider'
 
 
 const sourceSans3 = Source_Sans_3({
@@ -110,8 +112,8 @@ export default function RootLayout({
       console.log('[Layout] Received request-recording-toggle from tray');
 
       if (showOnboarding) {
-        toast.error("Please complete setup first", {
-          description: "You need to finish onboarding before you can start recording."
+        toast.error(i18n.t('layout.setupFirst.title'), {
+          description: i18n.t('layout.setupFirst.description')
         });
       } else {
         // If in main app, forward to useRecordingStart via window event
@@ -131,8 +133,8 @@ export default function RootLayout({
     const betaFeatures = loadBetaFeatures();
 
     if (!betaFeatures.importAndRetranscribe) {
-      toast.error('Beta feature disabled', {
-        description: 'Enable "Import Audio & Retranscribe" in Settings > Beta to use this feature.'
+      toast.error(i18n.t('layout.betaDisabled.title'), {
+        description: i18n.t('layout.betaDisabled.description')
       });
       return;
     }
@@ -148,8 +150,8 @@ export default function RootLayout({
       setImportFilePath(audioFile);
       setShowImportDialog(true);
     } else if (paths.length > 0) {
-      toast.error('Please drop an audio file', {
-        description: `Supported formats: ${getAudioFormatsDisplayList()}`
+      toast.error(i18n.t('layout.dropAudio.title'), {
+        description: i18n.t('layout.dropAudio.description', { formats: getAudioFormatsDisplayList() })
       });
     }
   }, []);
@@ -229,8 +231,9 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en">
+    <html lang="es" suppressHydrationWarning>
       <body className={`${sourceSans3.variable} font-sans antialiased`}>
+        <I18nProvider>
           <RecordingStateProvider>
             <TranscriptProvider>
               <ConfigProvider>
@@ -270,7 +273,8 @@ export default function RootLayout({
             </TranscriptProvider>
           </RecordingStateProvider>
 
-        <Toaster position="bottom-center" richColors closeButton />
+          <Toaster position="bottom-center" richColors closeButton />
+        </I18nProvider>
       </body>
     </html>
   )

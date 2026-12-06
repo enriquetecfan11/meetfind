@@ -1,0 +1,16 @@
+{
+  "layout": {
+    "setupFirst": {
+      "title": "Please complete setup first",
+      "description": "You need to finish onboarding before you can start recording."
+    },
+    "betaDisabled": {
+      "title": "Beta feature disabled",
+      "description": "Enable \"Import Audio & Retranscribe\" in Settings > Beta to use this feature."
+    },
+    "dropAudio": {
+      "title": "Please drop an audio file",
+      "description": "Supported formats: {{formats}}"
+    }
+  }
+}

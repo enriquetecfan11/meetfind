@@ -1,0 +1,16 @@
+{
+  "layout": {
+    "setupFirst": {
+      "title": "Completa primero la configuración",
+      "description": "Debes terminar la introducción antes de poder empezar a grabar."
+    },
+    "betaDisabled": {
+      "title": "Función beta desactivada",
+      "description": "Activa «Importar audio y retranscribir» en Ajustes > Beta para usar esta función."
+    },
+    "dropAudio": {
+      "title": "Suelta un archivo de audio",
+      "description": "Formatos admitidos: {{formats}}"
+    }
+  }
+}
