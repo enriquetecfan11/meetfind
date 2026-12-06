@@ -15,7 +15,14 @@
   },
   "common": {
     "loading": "Cargando...",
-    "back": "Volver"
+    "back": "Volver",
+    "done": "Hecho",
+    "default": "Predeterminado",
+    "cancel": "Cancelar",
+    "dismiss": "Descartar",
+    "unknownError": "Se produjo un error desconocido",
+    "save": "Guardar",
+    "delete": "Eliminar"
   },
   "settings": {
     "title": "Ajustes",
@@ -128,5 +135,74 @@
     "micSwitched": "El micrófono cambió a {{device}} para esta reunión.",
     "micUnavailable": "No hay micrófono disponible: se grabará solo el audio del sistema.",
     "micRecoveryExhausted": "No se pudo recuperar el micrófono «{{device}}»: la grabación continúa sin micrófono. Detén la grabación y vuelve a iniciarla para solucionarlo."
+  },
+  "settingsModals": {
+    "preferences": "Preferencias",
+    "aiModelConfig": "Configuración del modelo de IA",
+    "summarizationModel": "Modelo de resumen",
+    "builtInAi": "IA integrada",
+    "ollamaModels": "Modelos de Ollama disponibles",
+    "size": "Tamaño: {{size}}",
+    "modified": "Modificado: {{date}}",
+    "audioDeviceSettings": "Ajustes de dispositivos de audio",
+    "devicesSelected": "Dispositivos seleccionados",
+    "devicesSelectedDescription": "Micrófono: {{microphone}}, audio del sistema: {{system}}",
+    "languageSettings": "Ajustes de idioma",
+    "speechSetupRequired": "Se necesita configurar el reconocimiento de voz",
+    "transcriptionModelSettings": "Ajustes del modelo de transcripción",
+    "showConfidence": "Mostrar indicadores de confianza",
+    "showConfidenceDescription": "Muestra puntos de color con la calidad de confianza de la transcripción",
+    "recordingStopped": "Grabación detenida",
+    "performanceWarning": "Aviso de rendimiento de la transcripción"
+  },
+  "home": {
+    "recovery": {
+      "success": "¡Reunión recuperada correctamente!",
+      "withAudio": "Transcripciones y audio recuperados",
+      "withoutAudio": "Transcripciones recuperadas (sin audio disponible)",
+      "viewMeeting": "Ver reunión",
+      "failed": "No se pudo recuperar la reunión"
+    }
+  },
+  "status": {
+    "finalizing": "Finalizando la transcripción...",
+    "saving": "Guardando la transcripción..."
+  },
+  "transcriptPanel": {
+    "copyTranscript": "Copiar transcripción",
+    "copy": "Copiar",
+    "language": "Idioma"
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "cardTitle": "Informar de un error o sugerir una función",
+    "cardDescription": "Informa de un error o sugiere una función en GitHub. Tus comentarios ayudan a dar forma a Meet Find.",
+    "openIssues": "Abrir incidencias de GitHub",
+    "openLinkError": "No se pudo abrir este enlace. Comprueba tu navegador predeterminado e inténtalo de nuevo."
+  },
+  "sidebar": {
+    "deleted": "Reunión eliminada correctamente",
+    "deletedDescription": "Se han eliminado todos los datos asociados",
+    "deleteFailed": "No se pudo eliminar la reunión",
+    "titleEmpty": "El título de la reunión no puede estar vacío",
+    "titleUpdated": "Título de la reunión actualizado correctamente",
+    "titleUpdateFailed": "No se pudo actualizar el título de la reunión",
+    "home": "Inicio",
+    "importAudio": "Importar audio",
+    "meetingNotes": "Notas de reuniones",
+    "settings": "Ajustes",
+    "searching": "Buscando...",
+    "editTitle": "Editar título de la reunión",
+    "deleteMeeting": "Eliminar reunión",
+    "match": "Coincidencia:",
+    "recordingInProgress": "Grabación en curso...",
+    "startRecording": "Iniciar grabación",
+    "editTitleDialog": "Editar título de la reunión",
+    "meetingTitle": "Título de la reunión",
+    "titlePlaceholder": "Introduce el título de la reunión",
+    "deleteConfirm": "¿Seguro que quieres eliminar esta reunión? Esta acción no se puede deshacer."
+  },
+  "confirmDelete": {
+    "title": "Confirmar eliminación"
   }
 }

@@ -15,7 +15,14 @@
   },
   "common": {
     "loading": "Loading...",
-    "back": "Back"
+    "back": "Back",
+    "done": "Done",
+    "default": "Default",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss",
+    "unknownError": "Unknown error occurred",
+    "save": "Save",
+    "delete": "Delete"
   },
   "settings": {
     "title": "Settings",
@@ -128,5 +135,74 @@
     "micSwitched": "Microphone switched to {{device}} for this meeting.",
     "micUnavailable": "No microphone available — recording system audio only.",
     "micRecoveryExhausted": "Microphone '{{device}}' could not be recovered — recording continues without a microphone. Stop and restart to fix."
+  },
+  "settingsModals": {
+    "preferences": "Preferences",
+    "aiModelConfig": "AI Model Configuration",
+    "summarizationModel": "Summarization Model",
+    "builtInAi": "Built-in AI",
+    "ollamaModels": "Available Ollama Models",
+    "size": "Size: {{size}}",
+    "modified": "Modified: {{date}}",
+    "audioDeviceSettings": "Audio Device Settings",
+    "devicesSelected": "Devices selected",
+    "devicesSelectedDescription": "Microphone: {{microphone}}, System Audio: {{system}}",
+    "languageSettings": "Language Settings",
+    "speechSetupRequired": "Speech Recognition Setup Required",
+    "transcriptionModelSettings": "Transcription Model Settings",
+    "showConfidence": "Show Confidence Indicators",
+    "showConfidenceDescription": "Display colored dots showing transcription confidence quality",
+    "recordingStopped": "Recording Stopped",
+    "performanceWarning": "Transcription Performance Warning"
+  },
+  "home": {
+    "recovery": {
+      "success": "Meeting recovered successfully!",
+      "withAudio": "Transcripts and audio recovered",
+      "withoutAudio": "Transcripts recovered (no audio available)",
+      "viewMeeting": "View Meeting",
+      "failed": "Failed to recover meeting"
+    }
+  },
+  "status": {
+    "finalizing": "Finalizing transcription...",
+    "saving": "Saving transcript..."
+  },
+  "transcriptPanel": {
+    "copyTranscript": "Copy Transcript",
+    "copy": "Copy",
+    "language": "Language"
+  },
+  "feedback": {
+    "title": "Send Feedback",
+    "cardTitle": "Report a bug or suggest a feature",
+    "cardDescription": "Report a bug or suggest a feature on GitHub. Your feedback helps shape Meet Find.",
+    "openIssues": "Open GitHub issues",
+    "openLinkError": "Could not open this link. Please check your default browser and try again."
+  },
+  "sidebar": {
+    "deleted": "Meeting deleted successfully",
+    "deletedDescription": "All associated data has been removed",
+    "deleteFailed": "Failed to delete meeting",
+    "titleEmpty": "Meeting title cannot be empty",
+    "titleUpdated": "Meeting title updated successfully",
+    "titleUpdateFailed": "Failed to update meeting title",
+    "home": "Home",
+    "importAudio": "Import Audio",
+    "meetingNotes": "Meeting Notes",
+    "settings": "Settings",
+    "searching": "Searching...",
+    "editTitle": "Edit meeting title",
+    "deleteMeeting": "Delete meeting",
+    "match": "Match:",
+    "recordingInProgress": "Recording in progress...",
+    "startRecording": "Start Recording",
+    "editTitleDialog": "Edit Meeting Title",
+    "meetingTitle": "Meeting Title",
+    "titlePlaceholder": "Enter meeting title",
+    "deleteConfirm": "Are you sure you want to delete this meeting? This action cannot be undone."
+  },
+  "confirmDelete": {
+    "title": "Confirm Delete"
   }
 }
