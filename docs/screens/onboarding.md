@@ -33,6 +33,7 @@ Escucha `parakeet-model-download-progress|complete|error`, `builtin-ai-download-
 ## Precauciones
 
 - Si no se puede leer el estado, la app muestra el onboarding por defecto.
+- Para repetirlo en desarrollo (macOS y Linux): `./dev.sh --reset`. Renombra `onboarding-status.json` a `.bak`; no borra reuniones ni modelos. Al completarlo de nuevo se sobrescribe la configuración de modelos de resumen y transcripción.
 - Hasta terminar el onboarding no se gestionan arrastres de archivos de audio ni la grabación desde la bandeja (`layout.tsx` avisa con un aviso).
 - En el primer arranque no hay `AppState`; cualquier comando que acceda a la base fallaría hasta inicializarla.
 - Las descargas son pesadas y pueden reintentarse; no bloquear la interfaz.

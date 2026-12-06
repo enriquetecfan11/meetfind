@@ -4,6 +4,7 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 
 ## Esencial
 
+- [ ] **[alta]** **URGENTE:** mejorar el inicio de la aplicación. A veces arranca en dev con la barra lateral y el contenido en blanco; causa sin confirmar (revisar la consola de la webview y la salida de `./dev.sh`).
 - [ ] **[alta]** Corregir `api_get_auto_generate_setting` (registro comentado en `lib.rs`) y `builtin_ai_get_models_directory` (no registrado): el frontend los invoca y fallan.
 - [ ] **[media]** Revisar los eventos escuchados sin emisor en Rust: `transcription-complete`, `transcript-error`, `chunk-drop-warning`, `request-recording-toggle`.
 - [ ] **[media]** Comprobar si iniciar la grabación desde la bandeja funciona: el frontend espera `request-recording-toggle` y Rust no lo emite.
@@ -22,6 +23,10 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 - [ ] **[baja]** Mostrar o eliminar `ConsoleToggle`, `BluetoothPlaybackWarning` y `LegacyDatabaseImport` (no los importa ninguna pantalla).
 - [ ] **[baja]** Decidir qué hacer con los 41 comandos registrados sin uso en el frontend (procesamiento paralelo, notificaciones, audio del sistema).
 - [ ] **[baja]** Unificar `level_monitor.rs` y `simple_level_monitor.rs` (ambos emiten `audio-levels`).
+
+## Interfaz
+
+- [ ] **[media]** Mejorar la UI aplicando los colores que hemos visto (paleta pendiente de anotar). Hoy el tema de `frontend/src/app/globals.css` usa una base en escala de grises.
 
 ## Limpieza
 
