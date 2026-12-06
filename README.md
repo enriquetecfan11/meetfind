@@ -33,6 +33,18 @@ npm run tauri dev
 
 `src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary (not tracked in git); the build fails with an explicit message if it is missing.
 
+## Languages
+
+The interface is available in Spanish (default) and English, chosen in **Settings > General**.
+
+- Frontend text lives in `frontend/src/i18n/locales/{es,en}.json` (react-i18next, English is the fallback). The choice is stored in `preferences.json` (key `ui_language`) through plugin-store; there are no per-language routes because the app is a static export.
+- Tray menu, notifications and native dialog filters are translated in Rust (`frontend/src-tauri/src/i18n.rs`); the frontend keeps Rust in sync through the `set_ui_language` command.
+- Backend errors and notices that the UI shows carry a stable `code` (plus optional `params`); the frontend translates them in `frontend/src/lib/errorCodes.ts` and falls back to the English text for unknown codes.
+- Summary templates are in `frontend/src-tauri/templates/` (English) and `templates/es/` (Spanish, same ids). When the summary language is Spanish the report is written directly in Spanish.
+- Whisper transcription defaults to Spanish; "Auto Detect" remains an option in the transcription language selector.
+
+To add a language, add a locale JSON, register it in `frontend/src/i18n/index.ts`, extend `i18n.rs`, and add `templates/<lang>/`.
+
 ## License
 
 MIT.

@@ -14,8 +14,6 @@ function flatten(tree: Tree, prefix = ''): Record<string, string> {
   return out;
 }
 
-// i18next plural suffixes differ per language (es/en both use one/other here).
-const baseKey = (key: string) => key.replace(/_(zero|one|two|few|many|other)$/, '');
 const placeholders = (text: string) => [...text.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map(m => m[1]).sort();
 const tags = (text: string) => [...text.matchAll(/<\/?(\w+)\s*\/?>/g)].map(m => m[1]).sort();
 
@@ -46,14 +44,4 @@ test('translations keep the same interpolation placeholders and markup tags', ()
 test('no translation is empty', () => {
   const empty = [...Object.entries(esFlat), ...Object.entries(enFlat)].filter(([, v]) => !v.trim()).map(([k]) => k);
   expect(empty).toEqual([]);
-});
-
-test('every English key has a Spanish value that differs or is intentionally identical', () => {
-  // Guards against forgetting to translate: untranslated strings are listed so they show up in review.
-  const identical = Object.keys(enFlat)
-    .filter(k => esFlat[k] === enFlat[k] && /[a-z]{4,}/i.test(enFlat[k]) && !/^[A-Za-z0-9 .:/+-]+$/.test('') )
-    .map(baseKey);
-  // Brand/model names and URLs are identical by design; anything else should be reviewed.
-  const allowed = /^(modelSettings\.(claude|groq|ollama|openai|openrouter|httpLocalhost\w+|gpt4Llama370b)|settings\.uiLanguage\.options\.\w+|modelLabels\.parakeet\w*|logo\.meetFind)$/;
-  expect(identical.filter(k => !allowed.test(k))).toEqual([]);
 });

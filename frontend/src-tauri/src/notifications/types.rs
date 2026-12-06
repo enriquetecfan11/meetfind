@@ -132,7 +132,7 @@ impl Default for NotificationTimeout {
 impl Notification {
     pub fn recording_started(meeting_name: Option<String>) -> Self {
         let body = match meeting_name {
-            Some(name) => tr_fmt("notif.recording_started_named", &[("name", &name)]),
+            Some(name) => tr_fmt("notif.recording_started_named", &[("name", name.as_str())]),
             None => tr("notif.recording_started").to_string(),
         };
 
@@ -173,7 +173,7 @@ impl Notification {
 
     pub fn transcription_complete(file_path: Option<String>) -> Self {
         let body = match file_path {
-            Some(path) => tr_fmt("notif.transcription_saved", &[("path", &path)]),
+            Some(path) => tr_fmt("notif.transcription_saved", &[("path", path.as_str())]),
             None => tr("notif.transcription_done").to_string(),
         };
 
@@ -184,8 +184,8 @@ impl Notification {
 
     pub fn meeting_reminder(minutes_until: u64, meeting_title: Option<String>) -> Self {
         let body = match meeting_title {
-            Some(title) => tr_fmt("notif.reminder_named", &[("title", &title), ("minutes", &minutes_until.to_string())]),
-            None => tr_fmt("notif.reminder", &[("minutes", &minutes_until.to_string())]),
+            Some(title) => tr_fmt("notif.reminder_named", &[("title", title.as_str()), ("minutes", minutes_until.to_string().as_str())]),
+            None => tr_fmt("notif.reminder", &[("minutes", minutes_until.to_string().as_str())]),
         };
 
         Notification::new(tr("notif.title"), body, NotificationType::MeetingReminder(minutes_until))
