@@ -6,6 +6,7 @@ import { SelectedDevices } from '@/components/DeviceSelection';
 import { configService, ModelConfig } from '@/services/configService';
 import { invoke } from '@tauri-apps/api/core';
 import { toast } from 'sonner';
+import { DEFAULT_TRANSCRIPTION_LANGUAGE } from '@/constants/languages';
 import { BetaFeatures, BetaFeatureKey, loadBetaFeatures, saveBetaFeatures } from '@/types/betaFeatures';
 
 export interface OllamaModel {
@@ -143,9 +144,10 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
   const [selectedLanguage, setSelectedLanguage] = useState<string>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('primaryLanguage');
-      return saved || 'auto';
+      // Spanish by default; users who already picked a language keep it ('auto' stays available).
+      return saved || DEFAULT_TRANSCRIPTION_LANGUAGE;
     }
-    return 'auto';
+    return DEFAULT_TRANSCRIPTION_LANGUAGE;
   });
 
   // UI preferences state

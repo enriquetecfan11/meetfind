@@ -50,5 +50,29 @@
         "note": "Database and models are stored together in your application data directory for unified management."
       }
     }
+  },
+  "languages": {
+    "auto": "Auto Detect (Original Language)",
+    "autoTranslate": "Auto Detect (Translate to English)"
+  },
+  "transcriptionLanguage": {
+    "title": "Transcription Language",
+    "saved": "Language preference saved",
+    "savedDescription": "Transcription language set to {{language}}",
+    "saveError": "Failed to save language preference",
+    "current": "Current:",
+    "parakeet": {
+      "title": "ℹ️ Parakeet Language Support",
+      "body": "Parakeet currently only supports automatic language detection. Manual language selection is not available. Use Whisper if you need to specify a particular language."
+    },
+    "autoWarning": {
+      "title": "⚠️ Auto Detect may produce incorrect results",
+      "body": "For best accuracy, select your specific language (e.g., English, Spanish, etc.)"
+    },
+    "translate": {
+      "title": "🌐 Translation Mode Active",
+      "body": "All audio will be automatically translated to English. Best for multilingual meetings where you need English output."
+    },
+    "optimizedFor": "Transcription will be optimized for <strong>{{language}}</strong>"
   }
 }

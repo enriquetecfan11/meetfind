@@ -50,5 +50,29 @@
         "note": "La base de datos y los modelos se guardan juntos en el directorio de datos de la aplicación para gestionarlos de forma unificada."
       }
     }
+  },
+  "languages": {
+    "auto": "Automático (idioma original)",
+    "autoTranslate": "Automático (traducir al inglés)"
+  },
+  "transcriptionLanguage": {
+    "title": "Idioma de transcripción",
+    "saved": "Idioma guardado",
+    "savedDescription": "Idioma de transcripción: {{language}}",
+    "saveError": "No se pudo guardar el idioma",
+    "current": "Actual:",
+    "parakeet": {
+      "title": "ℹ️ Idiomas en Parakeet",
+      "body": "Parakeet solo admite detección automática del idioma. No se puede elegir un idioma manualmente. Usa Whisper si necesitas indicar un idioma concreto."
+    },
+    "autoWarning": {
+      "title": "⚠️ La detección automática puede dar resultados incorrectos",
+      "body": "Para mayor precisión, elige tu idioma concreto (por ejemplo, español, inglés, etc.)"
+    },
+    "translate": {
+      "title": "🌐 Modo traducción activo",
+      "body": "Todo el audio se traducirá automáticamente al inglés. Ideal para reuniones multilingües en las que necesitas la salida en inglés."
+    },
+    "optimizedFor": "La transcripción se optimizará para <strong>{{language}}</strong>"
   }
 }

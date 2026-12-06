@@ -246,9 +246,11 @@ mod onnx_runtime_tests {
     }
 }
 
-// Global language preference storage (default to "auto-translate" for automatic translation to English)
+// Global transcription language preference. Defaults to Spanish ("es"); the frontend can
+// switch to "auto" (detect the original language) or "auto-translate" (translate to English).
+// The frontend re-syncs the saved value on startup, so this is only the pre-sync default.
 static LANGUAGE_PREFERENCE: std::sync::LazyLock<StdMutex<String>> =
-    std::sync::LazyLock::new(|| StdMutex::new("auto-translate".to_string()));
+    std::sync::LazyLock::new(|| StdMutex::new("es".to_string()));
 
 #[derive(Debug, Deserialize)]
 struct RecordingArgs {
