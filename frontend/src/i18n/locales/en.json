@@ -74,5 +74,15 @@
       "body": "All audio will be automatically translated to English. Best for multilingual meetings where you need English output."
     },
     "optimizedFor": "Transcription will be optimized for <strong>{{language}}</strong>"
+  },
+  "summaryGeneration": {
+    "languageLoadFailed": {
+      "title": "Could not load saved summary language",
+      "description": "Using the interface language for this generation."
+    }
+  },
+  "templates": {
+    "selected": "Template selected",
+    "selectedDescription": "Using \"{{name}}\" template for summary generation"
   }
 }

@@ -40,6 +40,7 @@ mock.module('../../src/lib/summary-language-preferences', () => ({
   readCachedDetectedSummaryLanguage: async () => null,
   detectAndCacheSummaryLanguage: async () => ({ language: 'en' }),
   readMeetingSummaryLanguage: async () => ({ language: 'en', storage: 'metadata' }),
+  readPinnedSummaryLanguageDefault: () => null,
 }));
 const { SidebarProvider, useSidebar } = await import('../../src/components/Sidebar/SidebarProvider');
 const { useSummaryGeneration } = await import('../../src/hooks/meeting-details/useSummaryGeneration');

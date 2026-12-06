@@ -74,5 +74,15 @@
       "body": "Todo el audio se traducirá automáticamente al inglés. Ideal para reuniones multilingües en las que necesitas la salida en inglés."
     },
     "optimizedFor": "La transcripción se optimizará para <strong>{{language}}</strong>"
+  },
+  "summaryGeneration": {
+    "languageLoadFailed": {
+      "title": "No se pudo cargar el idioma de resumen guardado",
+      "description": "Se usará el idioma de la interfaz en esta generación."
+    }
+  },
+  "templates": {
+    "selected": "Plantilla seleccionada",
+    "selectedDescription": "Se usará la plantilla «{{name}}» para generar el resumen"
   }
 }

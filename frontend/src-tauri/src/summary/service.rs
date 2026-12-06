@@ -495,8 +495,11 @@ impl SummaryService {
             info!("📝 Detected transcript summary language: {}", code);
         }
 
-        let template = match templates::get_template(&template_id) {
-            Ok(template) => template,
+        // Prefer the template in the summary language (e.g. Spanish): the report is then written
+        // directly in that language instead of English followed by a translation pass.
+        let (template, template_localized) =
+            match templates::get_template_for_language(&template_id, summary_language.as_deref()) {
+            Ok(loaded) => loaded,
             Err(e) => {
                 let err_msg = format!("Failed to load template '{}': {}", template_id, e);
                 Self::fail_and_cleanup(&pool, &meeting_id, started_at, &err_msg).await;
@@ -547,6 +550,9 @@ impl SummaryService {
             }),
         };
 
+        // Localized templates are Spanish today; keep this in sync with `template_locale_for_language`.
+        let base_language = if template_localized { "Spanish" } else { "English" };
+
         let client = reqwest::Client::new();
         let result = generate_meeting_summary(
             &client,
@@ -568,6 +574,7 @@ impl SummaryService {
             summary_language.as_deref(),
             detected_summary_language.as_deref(),
             cached_english.as_deref(),
+            base_language,
         )
         .await;
 

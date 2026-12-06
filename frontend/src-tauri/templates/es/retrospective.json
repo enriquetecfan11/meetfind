@@ -1,0 +1,45 @@
+{
+  "name": "Retrospectiva (Agile)",
+  "description": "Plantilla de retrospectiva de sprint para la mejora continua.",
+  "sections": [
+    {
+      "title": "Sprint",
+      "instruction": "Nombre/número del sprint y rango de fechas",
+      "format": "string"
+    },
+    {
+      "title": "Asistencia",
+      "instruction": "Lista de participantes",
+      "format": "list"
+    },
+    {
+      "title": "Empezar a hacer",
+      "instruction": "Acciones o experimentos para empezar en el próximo sprint",
+      "format": "list",
+      "item_format": "| **Idea** | **Proponente** |\n| --- | --- |"
+    },
+    {
+      "title": "Dejar de hacer",
+      "instruction": "Prácticas que se deben dejar",
+      "format": "list",
+      "item_format": "| **Práctica** | **Motivo** |\n| --- | --- |"
+    },
+    {
+      "title": "Seguir haciendo",
+      "instruction": "Prácticas que se deben mantener",
+      "format": "list",
+      "item_format": "| **Práctica** | **Notas** |\n| --- | --- |"
+    },
+    {
+      "title": "Tareas pendientes",
+      "instruction": "Experimentos concretos con responsables y métricas de éxito",
+      "format": "list",
+      "item_format": "| **Responsable** | **Tarea** | **Fecha límite** | **Métrica de éxito** |\n| --- | --- | --- | --- |"
+    },
+    {
+      "title": "Notas y votos",
+      "instruction": "Resumen y elementos más votados",
+      "format": "paragraph"
+    }
+  ]
+}

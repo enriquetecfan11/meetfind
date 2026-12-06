@@ -42,10 +42,11 @@ pub struct TemplateDetails {
 #[tauri::command]
 pub async fn api_list_templates<R: Runtime>(
     _app: tauri::AppHandle<R>,
+    language: Option<String>,
 ) -> Result<Vec<TemplateInfo>, String> {
     info!("api_list_templates called");
 
-    let templates = templates::list_templates();
+    let templates = templates::list_templates_for_language(language.as_deref());
 
     let template_infos: Vec<TemplateInfo> = templates
         .into_iter()
@@ -72,10 +73,11 @@ pub async fn api_list_templates<R: Runtime>(
 pub async fn api_get_template_details<R: Runtime>(
     _app: tauri::AppHandle<R>,
     template_id: String,
+    language: Option<String>,
 ) -> Result<TemplateDetails, String> {
     info!("api_get_template_details called for template_id: {}", template_id);
 
-    let template = templates::get_template(&template_id)?;
+    let (template, _) = templates::get_template_for_language(&template_id, language.as_deref())?;
 
     let section_titles: Vec<String> = template
         .sections

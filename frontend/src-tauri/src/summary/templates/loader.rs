@@ -54,6 +54,23 @@ fn load_bundled_template(template_id: &str) -> Option<String> {
     }
 }
 
+/// Template locale to use for a summary language code (e.g. "es", "es-MX"), if one is shipped.
+/// Other languages use the English templates and the translation pass.
+pub fn template_locale_for_language(language: Option<&str>) -> Option<&'static str> {
+    let code = language?.trim().to_ascii_lowercase().replace('_', "-");
+    match code.split('-').next()? {
+        "es" => Some("es"),
+        _ => None,
+    }
+}
+
+/// Load a localized template from `<bundled dir>/<locale>/<id>.json`
+fn load_bundled_template_localized(template_id: &str, locale: &str) -> Option<String> {
+    let bundled_dir = BUNDLED_TEMPLATES_DIR.read().ok()?.clone()?;
+    let template_path = bundled_dir.join(locale).join(format!("{}.json", template_id));
+    std::fs::read_to_string(&template_path).ok()
+}
+
 /// Load a template from the user's custom templates directory
 ///
 /// # Arguments
@@ -115,6 +132,36 @@ pub fn get_template(template_id: &str) -> Result<Template, String> {
 
     // Parse and validate
     validate_and_parse_template(&json_content)
+}
+
+/// Load a template, preferring its version in the language of the summary.
+///
+/// Returns the template and whether it is a localized version. A user's custom template with the
+/// same id always wins (and is treated as not localized). When no localized file exists for the
+/// language, the English template is returned and the summary pipeline translates the result.
+pub fn get_template_for_language(
+    template_id: &str,
+    language: Option<&str>,
+) -> Result<(Template, bool), String> {
+    if let Some(locale) = template_locale_for_language(language) {
+        if load_custom_template(template_id).is_none() {
+            let localized = load_bundled_template_localized(template_id, locale)
+                .or_else(|| {
+                    defaults::get_builtin_template_localized(template_id, locale)
+                        .map(str::to_string)
+                });
+            if let Some(content) = localized {
+                match validate_and_parse_template(&content) {
+                    Ok(template) => return Ok((template, true)),
+                    Err(e) => warn!(
+                        "Localized template '{}' ({}) is invalid, falling back to English: {}",
+                        template_id, locale, e
+                    ),
+                }
+            }
+        }
+    }
+    get_template(template_id).map(|template| (template, false))
 }
 
 /// Validate and parse template JSON
@@ -201,11 +248,16 @@ pub fn list_template_ids() -> Vec<String> {
 ///
 /// Returns a list of (id, name, description) tuples
 pub fn list_templates() -> Vec<(String, String, String)> {
+    list_templates_for_language(None)
+}
+
+/// Like [`list_templates`], with names and descriptions in `language` when a localized version exists
+pub fn list_templates_for_language(language: Option<&str>) -> Vec<(String, String, String)> {
     let mut templates = Vec::new();
 
     for id in list_template_ids() {
-        match get_template(&id) {
-            Ok(template) => {
+        match get_template_for_language(&id, language) {
+            Ok((template, _)) => {
                 templates.push((id, template.name, template.description));
             }
             Err(e) => {
@@ -229,6 +281,21 @@ mod tests {
         let template = template.unwrap();
         assert_eq!(template.name, "Daily Standup");
         assert!(!template.sections.is_empty());
+    }
+
+    #[test]
+    fn test_spanish_embedded_template_is_localized() {
+        let (template, localized) = get_template_for_language("daily_standup", Some("es-MX")).unwrap();
+        assert!(localized);
+        assert_eq!(template.sections[0].title, "Fecha");
+    }
+
+    #[test]
+    fn test_other_languages_use_english_template() {
+        let (template, localized) = get_template_for_language("daily_standup", Some("fr")).unwrap();
+        assert!(!localized);
+        assert_eq!(template.name, "Daily Standup");
+        assert_eq!(template_locale_for_language(None), None);
     }
 
     #[test]

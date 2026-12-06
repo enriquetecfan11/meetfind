@@ -1,0 +1,27 @@
+{
+  "name": "Notas de reunión estándar",
+  "description": "Plantilla estándar para reuniones generales, centrada en resultados clave y acciones.",
+  "sections": [
+    {
+      "title": "Resumen",
+      "instruction": "Ofrece un resumen ejecutivo breve, de un párrafo, de toda la reunión.",
+      "format": "paragraph"
+    },
+    {
+      "title": "Decisiones clave",
+      "instruction": "Enumera las decisiones más importantes tomadas durante la reunión.",
+      "format": "list"
+    },
+    {
+      "title": "Tareas pendientes",
+      "instruction": "Enumera todas las tareas asignadas con sus responsables y fecha límite. Incluye siempre en la tabla el fragmento de la transcripción de referencia y su marca de tiempo.",
+      "format": "list",
+      "item_format": "| **Responsable** | Tarea | Fecha límite | Fragmento de transcripción de referencia | Marca de tiempo del fragmento |\n| --- | --- | --- | --- | --- |"
+    },
+    {
+      "title": "Aspectos destacados de la discusión",
+      "instruction": "Resume los temas principales de la discusión, los argumentos clave y las ideas importantes.",
+      "format": "paragraph"
+    }
+  ]
+}

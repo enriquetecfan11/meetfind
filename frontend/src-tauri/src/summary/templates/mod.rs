@@ -43,7 +43,8 @@ mod types;
 
 // Re-export public API
 pub use loader::{
-    get_template, list_template_ids, list_templates, set_bundled_templates_dir,
+    get_template, get_template_for_language, list_template_ids, list_templates,
+    list_templates_for_language, set_bundled_templates_dir, template_locale_for_language,
     validate_and_parse_template,
 };
 pub use types::{Template, TemplateSection};

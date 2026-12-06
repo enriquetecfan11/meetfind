@@ -1,0 +1,44 @@
+{
+  "name": "Reunión con cliente / Ventas",
+  "description": "Recoge los objetivos del cliente, los entregables y los próximos pasos.",
+  "sections": [
+    {
+      "title": "Datos de la reunión",
+      "instruction": "Fecha, hora, lugar/modalidad, responsable de cuenta",
+      "format": "string"
+    },
+    {
+      "title": "Asistentes",
+      "instruction": "Asistentes del cliente y del proveedor con sus roles",
+      "format": "list"
+    },
+    {
+      "title": "Objetivos del cliente y criterios de éxito",
+      "instruction": "Lo que el cliente quiere lograr y cómo se medirá el éxito",
+      "format": "paragraph"
+    },
+    {
+      "title": "Entregables acordados",
+      "instruction": "Entregables, responsables y fechas límite",
+      "format": "list",
+      "item_format": "| **Entregable** | **Responsable** | **Fecha límite** |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Condiciones comerciales tratadas",
+      "instruction": "Precios, SLA, condiciones de pago o puntos del contrato tratados",
+      "format": "paragraph"
+    },
+    {
+      "title": "Riesgos y preocupaciones",
+      "instruction": "Preocupaciones del cliente, bloqueos o puntos de escalado",
+      "format": "list",
+      "item_format": "| **Preocupación** | **Impacto** | **Responsable** |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Próximos pasos",
+      "instruction": "Acciones, responsables y fechas límite",
+      "format": "list",
+      "item_format": "| **Responsable** | **Acción** | **Fecha límite** |\n| --- | --- | --- |"
+    }
+  ]
+}

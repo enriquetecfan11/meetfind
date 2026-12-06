@@ -82,7 +82,8 @@
             "icons/app_icon.ico"
         ],
         "resources": [
-            "templates/*.json"
+            "templates/*.json",
+            "templates/es/*.json"
         ],
         "externalBin": [
             "binaries/llama-helper",

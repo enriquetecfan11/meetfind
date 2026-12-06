@@ -1,0 +1,64 @@
+{
+  "name": "Nota de sesión psiquiátrica (SOAP + IA híbrido)",
+  "description": "Plantilla de nota de evolución psiquiátrica asistida por IA, basada en SOAP, con metadatos clínicos y resumen de IA.",
+  "sections": [
+    {
+      "title": "Metadatos de la sesión",
+      "instruction": "Iniciales/ID del paciente, fecha de la sesión, profesional, tipo de sesión, duración (información sensible)",
+      "format": "string"
+    },
+    {
+      "title": "Resumen de la sesión por IA",
+      "instruction": "Idea principal en una línea y resumen ejecutivo de un párrafo (generado por IA). Incluye una puntuación de confianza.",
+      "format": "paragraph"
+    },
+    {
+      "title": "Subjetivo (S)",
+      "instruction": "Estado de ánimo, síntomas, sueño, apetito y factores de estrés referidos por el paciente",
+      "format": "paragraph"
+    },
+    {
+      "title": "Objetivo (O)",
+      "instruction": "Hallazgos observables: afecto, habla, conducta, orientación, constantes si procede",
+      "format": "paragraph"
+    },
+    {
+      "title": "Valoración (A)",
+      "instruction": "Impresión diagnóstica, valoración de riesgo (ideación suicida/homicida), progreso respecto a los objetivos del tratamiento",
+      "format": "paragraph"
+    },
+    {
+      "title": "Plan (P)",
+      "instruction": "Intervenciones, cambios de medicación, derivaciones, tareas terapéuticas y seguimiento",
+      "format": "list",
+      "item_format": "| **Intervención** | **Responsable** | **Frecuencia** | **Fecha de seguimiento** |\n| --- | --- | --- | --- |"
+    },
+    {
+      "title": "Medicación",
+      "instruction": "Medicación actual, dosis, cambios y justificación",
+      "format": "list",
+      "item_format": "| **Medicamento** | **Dosis** | **Vía** | **Fecha de inicio/cambio** |\n| --- | --- | --- | --- |"
+    },
+    {
+      "title": "Diagnósticos (DSM/CIE)",
+      "instruction": "Enumera los códigos diagnósticos y el diagnóstico de trabajo",
+      "format": "list",
+      "item_format": "| **Código** | **Sistema** | **Diagnóstico** |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Seguridad y gestión del riesgo",
+      "instruction": "Plan de seguridad, contactos de emergencia, consideraciones de hospitalización",
+      "format": "paragraph"
+    },
+    {
+      "title": "Próxima cita",
+      "instruction": "Fecha, hora y modalidad de la próxima sesión",
+      "format": "string"
+    },
+    {
+      "title": "Registro de auditoría",
+      "instruction": "Indicador de revisión humana, nombre del revisor y marca de tiempo, versión de la IA",
+      "format": "paragraph"
+    }
+  ]
+}

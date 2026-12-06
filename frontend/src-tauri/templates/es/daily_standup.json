@@ -1,0 +1,39 @@
+{
+  "name": "Daily Standup",
+  "description": "Actualizaciones diarias breves para equipos de ingeniería y producto.",
+  "sections": [
+    {
+      "title": "Fecha",
+      "instruction": "AAAA-MM-DD",
+      "format": "string"
+    },
+    {
+      "title": "Asistentes",
+      "instruction": "Lista de participantes presentes",
+      "format": "list"
+    },
+    {
+      "title": "Ayer",
+      "instruction": "Lo que completé ayer (viñetas cortas)",
+      "format": "list",
+      "example_item_format": "| **Responsable** | **Trabajo completado** |\n| --- | --- |"
+    },
+    {
+      "title": "Hoy",
+      "instruction": "Trabajo previsto para hoy (viñetas cortas)",
+      "format": "list",
+      "example_item_format": "| **Responsable** | **Trabajo previsto** |\n| --- | --- |"
+    },
+    {
+      "title": "Bloqueos",
+      "instruction": "Impedimentos y responsable si se conoce",
+      "format": "list",
+      "item_format": "| **Responsable** | **Bloqueo** | Impacto |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Notas",
+      "instruction": "Notas rápidas o anuncios opcionales",
+      "format": "paragraph"
+    }
+  ]
+}

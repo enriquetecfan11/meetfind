@@ -11,46 +11,34 @@ import { useSidebar } from '@/components/Sidebar/SidebarProvider';
 import { invoke as invokeTauri } from '@tauri-apps/api/core';
 import { toast } from 'sonner';
 
+import i18n from '@/i18n';
 import {
-  detectAndCacheSummaryLanguage,
   readMeetingSummaryLanguage,
-  readCachedDetectedSummaryLanguage,
+  readPinnedSummaryLanguageDefault,
 } from '@/lib/summary-language-preferences';
 import { parseSummaryContent, readSummaryMetadata } from '@/lib/summary-content';
 
 async function resolveSummaryLanguage(
   meetingId: string,
-  transcriptTexts: string[]
+  _transcriptTexts: string[]
 ): Promise<string | null> {
+  // 1. Language chosen for this meeting.
   try {
     const perMeeting = await readMeetingSummaryLanguage(meetingId);
     if (perMeeting.language) return perMeeting.language;
   } catch (err) {
     console.warn('Failed to load meeting summary language:', err);
-    toast.warning('Could not load saved summary language', {
-      description: 'Using Auto for this generation.',
+    toast.warning(i18n.t('summaryGeneration.languageLoadFailed.title'), {
+      description: i18n.t('summaryGeneration.languageLoadFailed.description'),
     });
   }
 
-  try {
-    const cachedDetected = await readCachedDetectedSummaryLanguage(meetingId);
-    if (cachedDetected) return cachedDetected;
-  } catch (err) {
-    console.warn('Failed to load cached detected summary language:', err);
-  }
+  // 2. Language the user pinned as their default for summaries.
+  const pinned = readPinnedSummaryLanguageDefault();
+  if (pinned) return pinned;
 
-  try {
-    const detection = await detectAndCacheSummaryLanguage(meetingId, transcriptTexts);
-    if (detection.reason === 'tie') {
-      toast.warning('Bilingual transcript detected', {
-        description: 'Pick a summary language manually if Auto chooses the wrong fallback.',
-      });
-    }
-    return detection.language;
-  } catch (err) {
-    console.warn('Failed to detect transcript summary language:', err);
-    return null;
-  }
+  // 3. Otherwise the summary follows the interface language (the model is asked to answer in it).
+  return i18n.language.split('-')[0] || null;
 }
 
 type SummaryStatus = 'idle' | 'processing' | 'summarizing' | 'regenerating' | 'completed' | 'error';

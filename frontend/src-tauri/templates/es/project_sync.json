@@ -1,0 +1,51 @@
+{
+  "name": "Sincronización de proyecto / Estado",
+  "description": "Reunión semanal o quincenal de estado del proyecto, centrada en hitos y riesgos.",
+  "sections": [
+    {
+      "title": "Fecha y hora de la reunión",
+      "instruction": "Fecha, hora de inicio y fin, nombre de quien facilita",
+      "format": "string"
+    },
+    {
+      "title": "Asistentes",
+      "instruction": "Lista de asistentes y sus roles",
+      "format": "list"
+    },
+    {
+      "title": "Hitos y estado",
+      "instruction": "Hitos actuales con su estado y fecha estimada de finalización",
+      "format": "list",
+      "item_format": "| **Hito** | **Estado** | **Fecha estimada** |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Resumen del progreso",
+      "instruction": "Párrafo breve que resume el progreso desde la última reunión de sincronización",
+      "format": "paragraph"
+    },
+    {
+      "title": "Principales riesgos y mitigaciones",
+      "instruction": "Enumera los principales riesgos con nivel de impacto, plan de mitigación y responsable",
+      "format": "list",
+      "item_format": "| **Riesgo** | **Impacto** | **Mitigación** | **Responsable** |\n| --- | --- | --- | --- |"
+    },
+    {
+      "title": "Decisiones clave",
+      "instruction": "Decisiones tomadas en esta reunión con su justificación y marca de tiempo",
+      "format": "list",
+      "item_format": "| **Decisión** | **Justificación** | **Marca de tiempo** |\n| --- | --- | --- |"
+    },
+    {
+      "title": "Tareas pendientes",
+      "instruction": "Tareas con responsables, fechas límite, prioridad y estado",
+      "format": "list",
+      "item_format": "| **Responsable** | **Tarea** | **Fecha límite** | **Prioridad** | **Estado** |\n| --- | --- | --- | --- | --- |"
+    },
+    {
+      "title": "Documentos relacionados",
+      "instruction": "Enlaces a documentos, tickets o diseños relevantes tratados",
+      "format": "list",
+      "item_format": "| **Título del documento** | **URL** | **Tipo** |\n| --- | --- | --- |"
+    }
+  ]
+}

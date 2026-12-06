@@ -9,6 +9,19 @@ pub const DAILY_STANDUP: &str = include_str!("../../../templates/daily_standup.j
 /// Standard meeting notes template
 pub const STANDARD_MEETING: &str = include_str!("../../../templates/standard_meeting.json");
 
+/// Spanish versions of the embedded templates (same ids, translated titles and instructions)
+pub const DAILY_STANDUP_ES: &str = include_str!("../../../templates/es/daily_standup.json");
+pub const STANDARD_MEETING_ES: &str = include_str!("../../../templates/es/standard_meeting.json");
+
+/// Get the embedded template for `id` in `locale` (currently only "es"), if one exists
+pub fn get_builtin_template_localized(id: &str, locale: &str) -> Option<&'static str> {
+    match (locale, id) {
+        ("es", "daily_standup") => Some(DAILY_STANDUP_ES),
+        ("es", "standard_meeting") => Some(STANDARD_MEETING_ES),
+        _ => None,
+    }
+}
+
 /// Registry of all built-in templates
 ///
 /// Maps template identifiers to their embedded JSON content
@@ -42,6 +55,22 @@ pub fn list_builtin_template_ids() -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_localized_builtin_templates_valid_and_match_english_structure() {
+        for id in list_builtin_template_ids() {
+            let es: serde_json::Value =
+                serde_json::from_str(get_builtin_template_localized(id, "es").unwrap()).unwrap();
+            let en: serde_json::Value =
+                serde_json::from_str(get_builtin_template(id).unwrap()).unwrap();
+            let es_sections = es["sections"].as_array().unwrap();
+            let en_sections = en["sections"].as_array().unwrap();
+            assert_eq!(es_sections.len(), en_sections.len(), "section count differs for {id}");
+            for (e, n) in es_sections.iter().zip(en_sections) {
+                assert_eq!(e["format"], n["format"], "format differs in {id}");
+            }
+        }
+    }
 
     #[test]
     fn test_builtin_templates_valid_json() {
