@@ -429,5 +429,147 @@
     "recentlyUsed": "Usados recientemente",
     "auto": "Automático",
     "noMatches": "Sin coincidencias"
+  },
+  "meetingDetails": {
+    "tabs": {
+      "transcript": "Transcripción",
+      "summary": "Resumen"
+    },
+    "resize": "Redimensionar transcripción y resumen"
+  },
+  "summaryGenerator": {
+    "stopSummaryGeneration": "Detener la generación del resumen",
+    "stop": "Detener",
+    "processing": "Procesando...",
+    "summarySettings": "Ajustes del resumen",
+    "aiModel": "Modelo de IA",
+    "modelSettings": "Ajustes del modelo",
+    "selectSummaryTemplate": "Seleccionar plantilla de resumen",
+    "template": "Plantilla"
+  },
+  "summaryUpdater": {
+    "saving": "Guardando...",
+    "copySummary": "Copiar resumen",
+    "copy": "Copiar"
+  },
+  "transcriptButtons": {
+    "copy": "Copiar",
+    "openRecordingFolder": "Abrir carpeta de grabaciones",
+    "recording": "Grabación",
+    "retranscribeToEnhanceYourRecorded": "Retranscribir para mejorar el audio grabado",
+    "enhance": "Mejorar"
+  },
+  "meetingTranscriptPanel": {
+    "addContextForAiSummary": "Añade contexto para el resumen de IA. Por ejemplo, personas implicadas, resumen de la reunión, objetivo, etc..."
+  },
+  "summaryPanel": {
+    "couldNotLoadSavedSummary": "No se pudo cargar el idioma de resumen guardado",
+    "usingAutoUntilMeetingMetadata": "Se usará «Automático» hasta que se puedan leer los metadatos de la reunión.",
+    "summaryLanguageSavedOnThis": "Idioma del resumen guardado en este dispositivo",
+    "thisMeetingHasNoRecording": "Esta reunión no tiene carpeta de grabación, así que la preferencia no se puede escribir en los metadatos de la reunión.",
+    "failedToSaveSummaryLanguage": "No se pudo guardar el idioma del resumen",
+    "setSummaryLanguage": "Establecer idioma del resumen",
+    "generatingAiSummary": "Generando resumen con IA..."
+  },
+  "retranscribe": {
+    "meetingFolderPathNotAvailable": "La ruta de la carpeta de la reunión no está disponible",
+    "retranscriptionCancelled": "Retranscripción cancelada",
+    "retranscribing": "Retranscribiendo...",
+    "retranscriptionFailed": "La retranscripción falló",
+    "retranscribeMeeting": "Retranscribir reunión",
+    "language": "Idioma",
+    "selectLanguage": "Seleccionar idioma",
+    "selectASpecificLanguageTo": "Elige un idioma concreto para mejorar la precisión o usa la detección automática",
+    "languageSelectionIsnTSupported": "Parakeet no admite elegir idioma. Siempre usa detección automática.",
+    "model": "Modelo",
+    "chooseATranscriptionModel": "Elige un modelo de transcripción",
+    "startRetranscription": "Iniciar retranscripción",
+    "tryAgain": "Intentar de nuevo"
+  },
+  "importAudio": {
+    "importCompleteSegmentsCreated": "¡Importación completada! Se crearon {{p1}} segmentos.",
+    "importFailed": "La importación falló",
+    "importCancelled": "Importación cancelada",
+    "importingAudio": "Importando audio...",
+    "importFailed2": "La importación falló",
+    "importComplete": "Importación completada",
+    "importAudioFile": "Importar archivo de audio",
+    "meetingTitle": "Título de la reunión",
+    "enterMeetingTitle": "Introduce el título de la reunión",
+    "chooseDifferentFile": "Elegir otro archivo",
+    "validating": "Validando...",
+    "selectAudioFile": "Seleccionar archivo de audio",
+    "mp4WavMp3FlacOgg": "MP4, WAV, MP3, FLAC, OGG, MKV, WebM, WMA",
+    "advancedOptions": "Opciones avanzadas",
+    "language": "Idioma",
+    "selectLanguage": "Seleccionar idioma",
+    "languageSelectionIsnTSupported": "Parakeet no admite elegir idioma. Siempre usa detección automática.",
+    "model": "Modelo",
+    "import": "Importar",
+    "tryAgain": "Intentar de nuevo"
+  },
+  "importOverlay": {
+    "dropAudioFileToImport": "Suelta un archivo de audio para importarlo"
+  },
+  "onboarding": {
+    "welcome": {
+      "yourDataNeverLeavesYour": "Tus datos nunca salen de tu dispositivo",
+      "intelligentSummariesInsights": "Resúmenes e ideas inteligentes",
+      "worksOfflineNoCloudRequired": "Funciona sin conexión, sin necesidad de la nube",
+      "welcomeToMeetFind": "Te damos la bienvenida a Meet Find",
+      "getStarted": "Empezar",
+      "takesLessThan3Minutes": "Lleva menos de 3 minutos",
+      "recordTranscribeSummarizeAllOn": "Graba. Transcribe. Resume. Todo en tu dispositivo."
+    },
+    "permissions": {
+      "pleaseEnableMicrophoneAccessIn": "Activa el acceso al micrófono en Ajustes del Sistema > Privacidad y seguridad > Micrófono",
+      "pleaseEnableAudioCaptureIn": "Activa la captura de audio en Ajustes del Sistema → Privacidad y seguridad → Captura de audio",
+      "grantPermissions": "Conceder permisos",
+      "microphone": "Micrófono",
+      "systemAudio": "Audio del sistema",
+      "finishSetup": "Terminar configuración",
+      "iLlDoThisLater": "Lo haré más tarde",
+      "recordingWonTWorkWithout": "La grabación no funcionará sin permisos. Puedes concederlos más tarde en los ajustes.",
+      "meetFindNeedsAccessTo": "Meet Find necesita acceso a tu micrófono y al audio del sistema para grabar reuniones",
+      "requiredToCaptureYourVoice": "Necesario para capturar tu voz durante las reuniones",
+      "clickEnableToGrantAudio": "Pulsa Activar para conceder el permiso de captura de audio"
+    },
+    "overview": {
+      "downloadTranscriptionEngine": "Descargar el motor de transcripción",
+      "downloadSummarizationEngine": "Descargar el motor de resumen",
+      "setupOverview": "Resumen de la configuración",
+      "letSGo": "Vamos allá",
+      "reportIssuesOnGithub": "Informar de problemas en GitHub",
+      "meetFindRequiresThatYou": "Meet Find requiere que descargues los modelos de IA de transcripción y resumen para que el programa funcione.",
+      "step": "Paso {{number}}: {{title}}",
+      "externalProviders": "También puedes elegir proveedores de IA externos como OpenAI, Claude u Ollama para generar resúmenes en los ajustes."
+    },
+    "download": {
+      "retryFailed": "El reintento falló",
+      "downloadRetryFailed": "El reintento de la descarga falló",
+      "pleaseCheckYourConnectionAnd": "Comprueba tu conexión e inténtalo de nuevo.",
+      "summaryModelDownloadRetryFailed": "El reintento de descarga del modelo de resumen falló",
+      "transcriptionEngineRequired": "Se necesita el motor de transcripción",
+      "pleaseRetryTheDownloadBefore": "Reintenta la descarga antes de continuar.",
+      "downloadsWillContinueInThe": "Las descargas continuarán en segundo plano",
+      "youCanStartUsingThe": "Ya puedes usar la aplicación. La grabación estará disponible cuando el reconocimiento de voz esté listo.",
+      "failedToCompleteSetup": "No se pudo completar la configuración",
+      "pleaseTryAgain": "Inténtalo de nuevo.",
+      "waiting": "Esperando...",
+      "failed": "Falló",
+      "cancelled": "Cancelado",
+      "tryAgain": "Intentar de nuevo",
+      "gettingThingsReady": "Preparándolo todo",
+      "youCanContinueWhileThis": "Puedes continuar mientras esto termina",
+      "downloadWillContinueInThe": "La descarga continuará en segundo plano.",
+      "youCanStartUsingMeet": "Podrás usar Meet Find tras descargar el motor de transcripción."
+    },
+    "permissionRow": {
+      "accessGranted": "Acceso concedido",
+      "accessDeniedPleaseGrantIn": "Acceso denegado: concédelo en Ajustes del Sistema",
+      "enable": "Activar",
+      "checking": "Comprobando...",
+      "openSettings": "Abrir ajustes"
+    }
   }
 }

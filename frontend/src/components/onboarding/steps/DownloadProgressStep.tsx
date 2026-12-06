@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getSummaryModelSizeLabel, getSummaryModelSizeMb } from '@/lib/onboarding-summary-model';
 import type { ParakeetDownloadProgressEvent } from '@/lib/parakeet';
+import { useTranslation } from 'react-i18next'
 
 const PARAKEET_MODEL = 'parakeet-tdt-0.6b-v3-int8';
 
@@ -24,6 +25,7 @@ interface DownloadState {
 }
 
 export function DownloadProgressStep() {
+  const { t } = useTranslation();
   const {
     goNext,
     selectedSummaryModel,
@@ -89,11 +91,11 @@ export function DownloadProgressStep() {
       setParakeetState((prev) => ({
         ...prev,
         status: 'error',
-        error: error instanceof Error ? error.message : 'Retry failed',
+        error: error instanceof Error ? error.message : t('onboarding.download.retryFailed'),
       }));
 
-      toast.error('Download retry failed', {
-        description: 'Please check your connection and try again.',
+      toast.error(t('onboarding.download.downloadRetryFailed'), {
+        description: t('onboarding.download.pleaseCheckYourConnectionAnd'),
       });
     } finally {
       // Allow retry again after 2 seconds
@@ -137,11 +139,11 @@ export function DownloadProgressStep() {
       setSummaryState((prev) => ({
         ...prev,
         status: 'error',
-        error: error instanceof Error ? error.message : 'Retry failed',
+        error: error instanceof Error ? error.message : t('onboarding.download.retryFailed'),
       }));
 
-      toast.error('Summary model download retry failed', {
-        description: 'Please check your connection and try again.',
+      toast.error(t('onboarding.download.summaryModelDownloadRetryFailed'), {
+        description: t('onboarding.download.pleaseCheckYourConnectionAnd'),
       });
     } finally {
       // Allow retry again after 2 seconds
@@ -355,8 +357,8 @@ export function DownloadProgressStep() {
         !actuallyAvailable &&
         (parakeetState.status === 'error' || parakeetState.status === 'cancelled')
       ) {
-        toast.error('Transcription engine required', {
-          description: 'Please retry the download before continuing.',
+        toast.error(t('onboarding.download.transcriptionEngineRequired'), {
+          description: t('onboarding.download.pleaseRetryTheDownloadBefore'),
         });
         return;
       }
@@ -370,8 +372,8 @@ export function DownloadProgressStep() {
 
     // Show toast if downloads still in progress
     if (!downloadsComplete) {
-      toast.info('Downloads will continue in the background', {
-        description: 'You can start using the app. Recording will be available once speech recognition is ready.',
+      toast.info(t('onboarding.download.downloadsWillContinueInThe'), {
+        description: t('onboarding.download.youCanStartUsingThe'),
         duration: 5000,
       });
     }
@@ -391,8 +393,8 @@ export function DownloadProgressStep() {
         window.location.reload();
       } catch (error) {
         console.error('Failed to complete onboarding:', error);
-        toast.error('Failed to complete setup', {
-          description: 'Please try again.',
+        toast.error(t('onboarding.download.failedToCompleteSetup'), {
+          description: t('onboarding.download.pleaseTryAgain'),
         });
         setIsCompleting(false);
       }
@@ -419,7 +421,7 @@ export function DownloadProgressStep() {
         </div>
         <div>
           {state.status === 'waiting' && (
-            <span className="text-sm text-gray-500">Waiting...</span>
+            <span className="text-sm text-gray-500">{t('onboarding.download.waiting')}</span>
           )}
           {state.status === 'downloading' && (
             <Loader2 className="w-5 h-5 text-gray-700 animate-spin" />
@@ -430,10 +432,10 @@ export function DownloadProgressStep() {
             </div>
           )}
           {state.status === 'error' && (
-            <span className="text-sm text-red-500">Failed</span>
+            <span className="text-sm text-red-500">{t('onboarding.download.failed')}</span>
           )}
           {state.status === 'cancelled' && (
-            <span className="text-sm text-gray-500">Cancelled</span>
+            <span className="text-sm text-gray-500">{t('onboarding.download.cancelled')}</span>
           )}
         </div>
       </div>
@@ -480,7 +482,7 @@ export function DownloadProgressStep() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                       d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              Try Again
+              {t('onboarding.download.tryAgain')}
             </button>
           )}
         </div>
@@ -490,8 +492,8 @@ export function DownloadProgressStep() {
 
   return (
     <OnboardingContainer
-      title="Getting things ready"
-      description="You can start using Meet Find after downloading the Transcription Engine."
+      title={t('onboarding.download.gettingThingsReady')}
+      description={t('onboarding.download.youCanStartUsingMeet')}
       step={3}
       totalSteps={isMac ? 4 : 3}
     >
@@ -527,9 +529,9 @@ export function DownloadProgressStep() {
               <div className="flex items-start gap-3">
                 <Download className="w-5 h-5 text-gray-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-medium">You can continue while this finishes</p>
+                  <p className="font-medium">{t('onboarding.download.youCanContinueWhileThis')}</p>
                   <p className="text-gray-700 mt-1">
-                    Download will continue in the background.
+                    {t('onboarding.download.downloadWillContinueInThe')}
                   </p>
                 </div>
               </div>

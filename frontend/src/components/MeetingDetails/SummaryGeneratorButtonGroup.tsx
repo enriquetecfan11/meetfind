@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sparkles, Settings, Loader2, FileText, Check, Square } from 'lucide-react';
 import { useState, useEffect, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next'
 
 interface SummaryGeneratorButtonGroupProps {
   languageSlot?: ReactNode;
@@ -54,6 +55,7 @@ export function SummaryGeneratorButtonGroup({
   onOpenModelSettings,
   languageSlot
 }: SummaryGeneratorButtonGroupProps) {
+  const { t } = useTranslation();
   const [settingsDialogOpen, setSettingsDialogOpen] = useState(false);
 
   // Expose the function to open the modal via callback registration
@@ -90,10 +92,10 @@ export function SummaryGeneratorButtonGroup({
           onClick={() => {
             onStopGeneration();
           }}
-          title="Stop summary generation"
+          title={t('summaryGenerator.stopSummaryGeneration')}
         >
           <Square size={18} fill="currentColor" />
-          <span className="hidden @[24rem]:inline">Stop</span>
+          <span className="hidden @[24rem]:inline">{t('summaryGenerator.stop')}</span>
         </Button>
       ) : (
         <Button
@@ -113,7 +115,7 @@ export function SummaryGeneratorButtonGroup({
           {isModelConfigLoading ? (
             <>
               <Loader2 className="animate-spin" size={18} />
-              <span className="hidden @[24rem]:inline">Processing...</span>
+              <span className="hidden @[24rem]:inline">{t('summaryGenerator.processing')}</span>
             </>
           ) : (
             <>
@@ -132,17 +134,17 @@ export function SummaryGeneratorButtonGroup({
           <Button
             variant="outline"
             size="sm"
-            title="Summary Settings"
+            title={t('summaryGenerator.summarySettings')}
           >
             <Settings />
-            <span className="hidden @[40rem]:inline">AI Model</span>
+            <span className="hidden @[40rem]:inline">{t('summaryGenerator.aiModel')}</span>
           </Button>
         </DialogTrigger>
         <DialogContent
           aria-describedby={undefined}
         >
           <VisuallyHidden>
-            <DialogTitle>Model Settings</DialogTitle>
+            <DialogTitle>{t('summaryGenerator.modelSettings')}</DialogTitle>
           </VisuallyHidden>
           <ModelSettingsModal
             onSave={async (config) => {
@@ -164,10 +166,10 @@ export function SummaryGeneratorButtonGroup({
             <Button
               variant="outline"
               size="sm"
-              title="Select summary template"
+              title={t('summaryGenerator.selectSummaryTemplate')}
             >
               <FileText />
-              <span className="hidden @[40rem]:inline">Template</span>
+              <span className="hidden @[40rem]:inline">{t('summaryGenerator.template')}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

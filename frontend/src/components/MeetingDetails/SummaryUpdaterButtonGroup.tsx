@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
 import { Copy, Save, Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next'
 
 interface SummaryUpdaterButtonGroupProps {
   isSaving: boolean;
@@ -17,6 +18,7 @@ export function SummaryUpdaterButtonGroup({
   onSave,
   onCopy,
 }: SummaryUpdaterButtonGroupProps) {
+  const { t } = useTranslation();
   return (
     <ButtonGroup>
       {/* Save button */}
@@ -33,12 +35,12 @@ export function SummaryUpdaterButtonGroup({
         {isSaving ? (
           <>
             <Loader2 className="animate-spin" />
-            <span className="hidden @[40rem]:inline">Saving...</span>
+            <span className="hidden @[40rem]:inline">{t('summaryUpdater.saving')}</span>
           </>
         ) : (
           <>
             <Save />
-            <span className="hidden @[40rem]:inline">Save</span>
+            <span className="hidden @[40rem]:inline">{t('common.save')}</span>
           </>
         )}
       </Button>
@@ -47,14 +49,14 @@ export function SummaryUpdaterButtonGroup({
       <Button
         variant="outline"
         size="sm"
-        title="Copy Summary"
+        title={t('summaryUpdater.copySummary')}
         onClick={() => {
           onCopy();
         }}
         className="cursor-pointer"
       >
         <Copy />
-        <span className="hidden @[40rem]:inline">Copy</span>
+        <span className="hidden @[40rem]:inline">{t('summaryUpdater.copy')}</span>
       </Button>
 
     </ButtonGroup>

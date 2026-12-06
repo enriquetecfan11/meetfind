@@ -429,5 +429,147 @@
     "recentlyUsed": "Recently Used",
     "auto": "Auto",
     "noMatches": "No matches"
+  },
+  "meetingDetails": {
+    "tabs": {
+      "transcript": "Transcript",
+      "summary": "Summary"
+    },
+    "resize": "Resize transcript and summary"
+  },
+  "summaryGenerator": {
+    "stopSummaryGeneration": "Stop summary generation",
+    "stop": "Stop",
+    "processing": "Processing...",
+    "summarySettings": "Summary Settings",
+    "aiModel": "AI Model",
+    "modelSettings": "Model Settings",
+    "selectSummaryTemplate": "Select summary template",
+    "template": "Template"
+  },
+  "summaryUpdater": {
+    "saving": "Saving...",
+    "copySummary": "Copy Summary",
+    "copy": "Copy"
+  },
+  "transcriptButtons": {
+    "copy": "Copy",
+    "openRecordingFolder": "Open Recording Folder",
+    "recording": "Recording",
+    "retranscribeToEnhanceYourRecorded": "Retranscribe to enhance your recorded audio",
+    "enhance": "Enhance"
+  },
+  "meetingTranscriptPanel": {
+    "addContextForAiSummary": "Add context for AI summary. For example people involved, meeting overview, objective etc..."
+  },
+  "summaryPanel": {
+    "couldNotLoadSavedSummary": "Could not load saved summary language",
+    "usingAutoUntilMeetingMetadata": "Using Auto until meeting metadata can be read.",
+    "summaryLanguageSavedOnThis": "Summary language saved on this device",
+    "thisMeetingHasNoRecording": "This meeting has no recording folder, so the preference cannot be written to meeting metadata.",
+    "failedToSaveSummaryLanguage": "Failed to save summary language",
+    "setSummaryLanguage": "Set summary language",
+    "generatingAiSummary": "Generating AI Summary..."
+  },
+  "retranscribe": {
+    "meetingFolderPathNotAvailable": "Meeting folder path not available",
+    "retranscriptionCancelled": "Retranscription cancelled",
+    "retranscribing": "Retranscribing...",
+    "retranscriptionFailed": "Retranscription Failed",
+    "retranscribeMeeting": "Retranscribe Meeting",
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "selectASpecificLanguageTo": "Select a specific language to improve accuracy, or use auto-detect",
+    "languageSelectionIsnTSupported": "Language selection isn't supported for Parakeet. It always uses automatic detection.",
+    "model": "Model",
+    "chooseATranscriptionModel": "Choose a transcription model",
+    "startRetranscription": "Start Retranscription",
+    "tryAgain": "Try Again"
+  },
+  "importAudio": {
+    "importCompleteSegmentsCreated": "Import complete! {{p1}} segments created.",
+    "importFailed": "Import failed",
+    "importCancelled": "Import cancelled",
+    "importingAudio": "Importing Audio...",
+    "importFailed2": "Import Failed",
+    "importComplete": "Import Complete",
+    "importAudioFile": "Import Audio File",
+    "meetingTitle": "Meeting Title",
+    "enterMeetingTitle": "Enter meeting title",
+    "chooseDifferentFile": "Choose Different File",
+    "validating": "Validating...",
+    "selectAudioFile": "Select Audio File",
+    "mp4WavMp3FlacOgg": "MP4, WAV, MP3, FLAC, OGG, MKV, WebM, WMA",
+    "advancedOptions": "Advanced Options",
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "languageSelectionIsnTSupported": "Language selection isn't supported for Parakeet. It always uses automatic detection.",
+    "model": "Model",
+    "import": "Import",
+    "tryAgain": "Try Again"
+  },
+  "importOverlay": {
+    "dropAudioFileToImport": "Drop audio file to import"
+  },
+  "onboarding": {
+    "welcome": {
+      "yourDataNeverLeavesYour": "Your data never leaves your device",
+      "intelligentSummariesInsights": "Intelligent summaries & insights",
+      "worksOfflineNoCloudRequired": "Works offline, no cloud required",
+      "welcomeToMeetFind": "Welcome to Meet Find",
+      "getStarted": "Get Started",
+      "takesLessThan3Minutes": "Takes less than 3 minutes",
+      "recordTranscribeSummarizeAllOn": "Record. Transcribe. Summarize. All on your device."
+    },
+    "permissions": {
+      "pleaseEnableMicrophoneAccessIn": "Please enable microphone access in System Preferences > Security & Privacy > Microphone",
+      "pleaseEnableAudioCaptureIn": "Please enable Audio Capture in System Settings → Privacy & Security → Audio Capture",
+      "grantPermissions": "Grant Permissions",
+      "microphone": "Microphone",
+      "systemAudio": "System Audio",
+      "finishSetup": "Finish Setup",
+      "iLlDoThisLater": "I'll do this later",
+      "recordingWonTWorkWithout": "Recording won't work without permissions. You can grant them later in settings.",
+      "meetFindNeedsAccessTo": "Meet Find needs access to your microphone and system audio to record meetings",
+      "requiredToCaptureYourVoice": "Required to capture your voice during meetings",
+      "clickEnableToGrantAudio": "Click Enable to grant Audio Capture permission"
+    },
+    "overview": {
+      "downloadTranscriptionEngine": "Download Transcription Engine",
+      "downloadSummarizationEngine": "Download Summarization Engine",
+      "setupOverview": "Setup Overview",
+      "letSGo": "Let's Go",
+      "reportIssuesOnGithub": "Report issues on GitHub",
+      "meetFindRequiresThatYou": "Meet Find requires that you download the Transcription & Summarization AI models for the software to work.",
+      "step": "Step {{number}} : {{title}}",
+      "externalProviders": "You can also select external AI providers like OpenAI, Claude, or Ollama for summary generation in settings."
+    },
+    "download": {
+      "retryFailed": "Retry failed",
+      "downloadRetryFailed": "Download retry failed",
+      "pleaseCheckYourConnectionAnd": "Please check your connection and try again.",
+      "summaryModelDownloadRetryFailed": "Summary model download retry failed",
+      "transcriptionEngineRequired": "Transcription engine required",
+      "pleaseRetryTheDownloadBefore": "Please retry the download before continuing.",
+      "downloadsWillContinueInThe": "Downloads will continue in the background",
+      "youCanStartUsingThe": "You can start using the app. Recording will be available once speech recognition is ready.",
+      "failedToCompleteSetup": "Failed to complete setup",
+      "pleaseTryAgain": "Please try again.",
+      "waiting": "Waiting...",
+      "failed": "Failed",
+      "cancelled": "Cancelled",
+      "tryAgain": "Try Again",
+      "gettingThingsReady": "Getting things ready",
+      "youCanContinueWhileThis": "You can continue while this finishes",
+      "downloadWillContinueInThe": "Download will continue in the background.",
+      "youCanStartUsingMeet": "You can start using Meet Find after downloading the Transcription Engine."
+    },
+    "permissionRow": {
+      "accessGranted": "Access Granted",
+      "accessDeniedPleaseGrantIn": "Access Denied - Please grant in System Settings",
+      "enable": "Enable",
+      "checking": "Checking...",
+      "openSettings": "Open Settings"
+    }
   }
 }
