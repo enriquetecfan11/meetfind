@@ -6,6 +6,8 @@ import { toast } from 'sonner';
 import { X, Download, Check, Loader2, ArrowBigDownDash } from 'lucide-react';
 import { getDownloadTotalMb } from '@/lib/onboarding-summary-model';
 import type { ParakeetDownloadProgressEvent } from '@/lib/parakeet';
+import { useTranslation } from 'react-i18next'
+import i18n from '@/i18n'
 
 interface DownloadProgress {
   modelName: string;
@@ -27,21 +29,21 @@ function categorizeError(error: string): string {
     lowerError.includes('connection') ||
     lowerError.includes('timeout') ||
     lowerError.includes('failed to start download')) {
-    return 'Network error - Check your internet connection';
+    return i18n.t('downloadToast.networkErrorCheckYourInternet');
   }
 
   if (lowerError.includes('status:') || lowerError.includes('http')) {
-    return 'Server error - Download temporarily unavailable';
+    return i18n.t('downloadToast.serverErrorDownloadTemporarilyUnavailable');
   }
 
   if (lowerError.includes('disk') ||
     lowerError.includes('write') ||
     lowerError.includes('file')) {
-    return 'Storage error - Check available disk space';
+    return i18n.t('downloadToast.storageErrorCheckAvailableDisk');
   }
 
   if (lowerError.includes('invalid') || lowerError.includes('validation')) {
-    return 'File validation failed - Please retry download';
+    return i18n.t('downloadToast.fileValidationFailedPleaseRetry');
   }
 
   // Fallback to original error
@@ -56,6 +58,7 @@ function DownloadToastContent({
   download: DownloadProgress;
   onDismiss?: () => void;
 }) {
+  const { t } = useTranslation();
   const isComplete = download.status === 'completed';
   const hasError = download.status === 'error';
   const isCancelled = download.status === 'cancelled';
@@ -89,9 +92,9 @@ function DownloadToastContent({
         {hasError ? (
           <p className="text-xs text-red-600">{download.error || 'Download failed'}</p>
         ) : isComplete ? (
-          <p className="text-xs text-green-600">Download complete</p>
+          <p className="text-xs text-green-600">{t('downloadToast.downloadComplete')}</p>
         ) : isCancelled ? (
-          <p className="text-xs text-gray-600">Download cancelled</p>
+          <p className="text-xs text-gray-600">{t('downloadToast.downloadCancelled')}</p>
         ) : (
           <>
             {/* Progress bar */}

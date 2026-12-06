@@ -571,5 +571,88 @@
       "checking": "Checking...",
       "openSettings": "Open Settings"
     }
+  },
+  "recovery": {
+    "failedToRecoverMeetingPlease": "Failed to recover meeting. Please try again.",
+    "areYouSureYouWant": "Are you sure you want to delete this meeting? This cannot be undone.",
+    "failedToDeleteMeetingPlease": "Failed to delete meeting. Please try again.",
+    "recoverInterruptedMeetings": "Recover Interrupted Meetings",
+    "interruptedMeetings": "Interrupted Meetings",
+    "audioAvailable": "Audio available",
+    "noAudio": "No audio",
+    "preview": "Preview",
+    "loadingPreview": "Loading preview...",
+    "noTranscriptsToPreview": "No transcripts to preview",
+    "selectAMeetingToPreview": "Select a meeting to preview",
+    "deleting": "Deleting...",
+    "recovering": "Recovering...",
+    "recover": "Recover",
+    "started": "Started {{date}}",
+    "transcriptCount_one": "{{count}} transcript",
+    "transcriptCount_other": "{{count}} transcripts",
+    "showingFirst": "Showing first {{shown}} transcript segments (of {{total}} total)",
+    "andMore_one": "... and {{count}} more transcript",
+    "andMore_other": "... and {{count}} more transcripts"
+  },
+  "legacyImport": {
+    "noDatabaseFoundAtSelected": "No database found at selected location. Please select the previous installation folder, backend folder, or the database file directly.",
+    "databaseImportedSuccessfullyReloading": "Database imported successfully! Reloading...",
+    "importFailed": "Import failed: {{error}}",
+    "databaseInitializedSuccessfullyStartingApp": "Database initialized successfully! Starting app...",
+    "initializationFailed": "Initialization failed: {{error}}",
+    "welcomeToMeetFind": "Welcome to Meet Find!",
+    "doYouHaveDataFrom": "Do you have data from a previous installation?",
+    "selectYourPreviousInstallationFolder": "Select your previous installation folder, backend directory, or database file:",
+    "selecting": "Selecting...",
+    "detectingDatabase": "Detecting database...",
+    "browseForDatabase": "Browse for Database",
+    "databaseFound": "Database found!",
+    "importing": "Importing...",
+    "success": "Success!",
+    "importDatabase": "Import Database",
+    "or": "or"
+  },
+  "homebrewImport": {
+    "databaseImportedSuccessfullyReloading": "Database imported successfully! Reloading...",
+    "importFailed": "Import failed: {{error}}",
+    "previousInstallationDetected": "Previous Installation Detected!",
+    "wouldYouLikeToImport": "Would you like to import your previous meetings, transcripts, and summaries?",
+    "importing": "Importing...",
+    "yesImport": "Yes, Import",
+    "noBrowseManually": "No, Browse Manually"
+  },
+  "downloadToast": {
+    "networkErrorCheckYourInternet": "Network error - Check your internet connection",
+    "serverErrorDownloadTemporarilyUnavailable": "Server error - Download temporarily unavailable",
+    "storageErrorCheckAvailableDisk": "Storage error - Check available disk space",
+    "fileValidationFailedPleaseRetry": "File validation failed - Please retry download",
+    "downloadComplete": "Download complete",
+    "downloadCancelled": "Download cancelled"
+  },
+  "about": {
+    "meetFindLogo": "Meet Find Logo",
+    "realTimeNotesAndSummaries": "Real-time notes and summaries that never leave your machine.",
+    "whatMakesMeetFindDifferent": "What makes Meet Find different",
+    "privacyFirst": "Privacy-first",
+    "recordingAndTranscriptionRunOn": "Recording and transcription run on your device. No telemetry, no automatic updates.",
+    "useAnyModel": "Use Any Model",
+    "useALocalModelOr": "Use a local model or plug in an external API for summaries. No lock-in.",
+    "costSmart": "Cost-Smart",
+    "avoidPayPerMinuteBills": "Avoid pay-per-minute bills by running models locally (or pay only for the calls you choose).",
+    "worksEverywhere": "Works everywhere",
+    "googleMeetZoomTeamsOnline": "Google Meet, Zoom, Teams, online or offline.",
+    "mitLicensedBasedOnMeet": "MIT licensed. Based on Meet Find Community Edition."
+  },
+  "beta": {
+    "betaFeatures": "Beta Features",
+    "theseFeaturesAreStillBeing": "These features are still being tested. You may encounter issues, and we appreciate your feedback.",
+    "note": "Note:",
+    "noteBody": "When disabled, beta features will be hidden. Your existing meetings remain unaffected.",
+    "features": {
+      "importAndRetranscribe": {
+        "name": "Import Audio & Retranscribe",
+        "description": "Import audio files to transcribe or retranscribe existing meetings with different language settings."
+      }
+    }
   }
 }

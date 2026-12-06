@@ -571,5 +571,88 @@
       "checking": "Comprobando...",
       "openSettings": "Abrir ajustes"
     }
+  },
+  "recovery": {
+    "failedToRecoverMeetingPlease": "No se pudo recuperar la reunión. Inténtalo de nuevo.",
+    "areYouSureYouWant": "¿Seguro que quieres eliminar esta reunión? No se puede deshacer.",
+    "failedToDeleteMeetingPlease": "No se pudo eliminar la reunión. Inténtalo de nuevo.",
+    "recoverInterruptedMeetings": "Recuperar reuniones interrumpidas",
+    "interruptedMeetings": "Reuniones interrumpidas",
+    "audioAvailable": "Audio disponible",
+    "noAudio": "Sin audio",
+    "preview": "Vista previa",
+    "loadingPreview": "Cargando vista previa...",
+    "noTranscriptsToPreview": "No hay transcripciones para previsualizar",
+    "selectAMeetingToPreview": "Selecciona una reunión para previsualizarla",
+    "deleting": "Eliminando...",
+    "recovering": "Recuperando...",
+    "recover": "Recuperar",
+    "started": "Iniciada: {{date}}",
+    "transcriptCount_one": "{{count}} transcripción",
+    "transcriptCount_other": "{{count}} transcripciones",
+    "showingFirst": "Mostrando los primeros {{shown}} segmentos de transcripción (de {{total}} en total)",
+    "andMore_one": "... y {{count}} transcripción más",
+    "andMore_other": "... y {{count}} transcripciones más"
+  },
+  "legacyImport": {
+    "noDatabaseFoundAtSelected": "No se encontró ninguna base de datos en la ubicación seleccionada. Selecciona la carpeta de la instalación anterior, la carpeta backend o el archivo de base de datos directamente.",
+    "databaseImportedSuccessfullyReloading": "¡Base de datos importada correctamente! Recargando...",
+    "importFailed": "La importación falló: {{error}}",
+    "databaseInitializedSuccessfullyStartingApp": "¡Base de datos inicializada correctamente! Iniciando la aplicación...",
+    "initializationFailed": "La inicialización falló: {{error}}",
+    "welcomeToMeetFind": "¡Te damos la bienvenida a Meet Find!",
+    "doYouHaveDataFrom": "¿Tienes datos de una instalación anterior?",
+    "selectYourPreviousInstallationFolder": "Selecciona la carpeta de tu instalación anterior, el directorio backend o el archivo de base de datos:",
+    "selecting": "Seleccionando...",
+    "detectingDatabase": "Detectando base de datos...",
+    "browseForDatabase": "Buscar base de datos",
+    "databaseFound": "¡Base de datos encontrada!",
+    "importing": "Importando...",
+    "success": "¡Hecho!",
+    "importDatabase": "Importar base de datos",
+    "or": "o"
+  },
+  "homebrewImport": {
+    "databaseImportedSuccessfullyReloading": "¡Base de datos importada correctamente! Recargando...",
+    "importFailed": "La importación falló: {{error}}",
+    "previousInstallationDetected": "¡Se ha detectado una instalación anterior!",
+    "wouldYouLikeToImport": "¿Quieres importar tus reuniones, transcripciones y resúmenes anteriores?",
+    "importing": "Importando...",
+    "yesImport": "Sí, importar",
+    "noBrowseManually": "No, buscar manualmente"
+  },
+  "downloadToast": {
+    "networkErrorCheckYourInternet": "Error de red: comprueba tu conexión a internet",
+    "serverErrorDownloadTemporarilyUnavailable": "Error del servidor: descarga no disponible temporalmente",
+    "storageErrorCheckAvailableDisk": "Error de almacenamiento: comprueba el espacio disponible en disco",
+    "fileValidationFailedPleaseRetry": "Falló la validación del archivo: vuelve a intentar la descarga",
+    "downloadComplete": "Descarga completada",
+    "downloadCancelled": "Descarga cancelada"
+  },
+  "about": {
+    "meetFindLogo": "Logotipo de Meet Find",
+    "realTimeNotesAndSummaries": "Notas y resúmenes en tiempo real que nunca salen de tu equipo.",
+    "whatMakesMeetFindDifferent": "Qué hace diferente a Meet Find",
+    "privacyFirst": "Privacidad ante todo",
+    "recordingAndTranscriptionRunOn": "La grabación y la transcripción se ejecutan en tu dispositivo. Sin telemetría ni actualizaciones automáticas.",
+    "useAnyModel": "Usa cualquier modelo",
+    "useALocalModelOr": "Usa un modelo local o conecta una API externa para los resúmenes. Sin ataduras.",
+    "costSmart": "Ahorro de costes",
+    "avoidPayPerMinuteBills": "Evita las facturas por minuto ejecutando los modelos en local (o paga solo por las llamadas que elijas).",
+    "worksEverywhere": "Funciona en todas partes",
+    "googleMeetZoomTeamsOnline": "Google Meet, Zoom, Teams, con o sin conexión.",
+    "mitLicensedBasedOnMeet": "Licencia MIT. Basado en Meet Find Community Edition."
+  },
+  "beta": {
+    "betaFeatures": "Funciones beta",
+    "theseFeaturesAreStillBeing": "Estas funciones aún se están probando. Puedes encontrarte con problemas y agradecemos tus comentarios.",
+    "note": "Nota:",
+    "noteBody": "Si se desactivan, las funciones beta se ocultarán. Tus reuniones existentes no se verán afectadas.",
+    "features": {
+      "importAndRetranscribe": {
+        "name": "Importar audio y retranscribir",
+        "description": "Importa archivos de audio para transcribirlos o retranscribe reuniones existentes con otros ajustes de idioma."
+      }
+    }
   }
 }
