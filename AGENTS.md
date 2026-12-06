@@ -26,7 +26,7 @@ Use pnpm 9.15.9 (`packageManager` in `frontend/package.json`). Commands run from
 | `pnpm tauri dev` | Run the full desktop app |
 | `pnpm tauri build` | Build the desktop app for production |
 
-`src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary; it is not tracked in git. Use the Tauri app for development and validation; a standalone Next.js server does not exercise native commands, audio, or permissions. See [README.md](README.md) for requirements.
+`src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary; it is not tracked in git, and the build (`build.rs`) fails with an explicit message if it is missing. Use the Tauri app for development and validation; a standalone Next.js server does not exercise native commands, audio, or permissions. See [README.md](README.md) for requirements.
 
 ## Working in This Repository
 
