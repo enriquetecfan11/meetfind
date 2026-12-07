@@ -24,7 +24,8 @@ afterEach(async () => {
 test('collapsed logo shows only the brand mark', async () => {
   await act(async () => { renderer = create(<Logo isCollapsed />); });
   expect(renderer!.root.findAllByType('svg')).toHaveLength(1);
-  expect(renderer!.root.findAllByType('span')).toHaveLength(0);
+  // The dialog title is also a span, so only look inside the button.
+  expect(renderer!.root.findByType('button').findAllByType('span')).toHaveLength(0);
   expect(renderer!.root.findByType('button').props['aria-label']).toBe('About MeetFind');
 });
 

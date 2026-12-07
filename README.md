@@ -33,6 +33,27 @@ npm run tauri dev
 
 `src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary (not tracked in git); the build fails with an explicit message if it is missing.
 
+## Building installers
+
+Native builds go to `target/release/bundle/`.
+
+```bash
+./scripts/build-mac.sh   # macOS (Apple Silicon): .app and .dmg; run setup.sh first
+```
+
+From macOS you can also cross-build the Windows NSIS `.exe` (experimental, output in `target/x86_64-pc-windows-msvc/release/bundle/nsis/`). The script lists any missing tool. The `.msi` can only be built on Windows.
+
+```bash
+./scripts/build-windows-from-mac.sh --ffmpeg /path/to/ffmpeg.exe   # --ffmpeg only the first time
+```
+
+```powershell
+# Windows x64: NSIS and MSI. -FfmpegPath is needed the first time (static ffmpeg build)
+powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1 -FfmpegPath C:\tools\ffmpeg.exe
+```
+
+Installers are not code signed or notarized yet, so macOS and Windows warn on first launch.
+
 ## Languages
 
 The interface is available in Spanish (default) and English, chosen in **Settings > General**.

@@ -28,6 +28,8 @@ Use npm (bundled with Node.js 18+; the lockfile is `frontend/package-lock.json`)
 
 On macOS and Linux, `./dev.sh` from the repository root loads `~/.cargo/env` and then runs `npm run tauri dev`; it helps when the shell does not have `cargo` on its `PATH`. With zsh it also appends that load line to `.zshrc` if it is missing. `./dev.sh --reset` first renames `onboarding-status.json` to `.bak` so onboarding runs again.
 
+Installers are built from the repository root with `scripts/build-mac.sh` (Apple Silicon) or `scripts/build-windows.ps1` (x64, run on Windows). `scripts/build-windows-from-mac.sh` cross-builds only the Windows NSIS installer (experimental); in `build.rs`, check `CARGO_CFG_TARGET_OS` rather than `cfg!(target_os)`. App icons come from `npm run tauri icon ../assets/icono-meetfind-cuadrado.png`.
+
 `src-tauri/binaries/` must also contain an `ffmpeg-<target-triple>` binary; it is not tracked in git, and the build (`build.rs`) fails with an explicit message if it is missing. Use the Tauri app for development and validation; a standalone Next.js server does not exercise native commands, audio, or permissions. See [README.md](README.md) for requirements.
 
 ## Working in This Repository

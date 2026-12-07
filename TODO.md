@@ -16,6 +16,9 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 - [ ] **[alta]** Verificar si las claves API de `settings` y `transcript_settings` se guardan cifradas o en claro; si es en claro, valorar cifrarlas.
 - [ ] **[media]** Revisar que ningún log exponga claves ni contenido de reuniones al revisar los comandos de resumen y de ajustes.
 
+- [ ] **[media]** Quedan 10 avisos de `npm audit` que exigen cambiar de versión mayor: `next` (14 → 15.5 o 16; la app es estática, sus fallos son de servidor), `zod` (3 → 4), `i18next` (25 → 26), más `uuid` y `minimatch` indirectos. No usar `npm audit fix --force`.
+- [ ] **[media]** Probar en la app el editor de resúmenes (escribir, pegar, guardar) tras subir `prosemirror-view` y `prosemirror-model`.
+
 ## Funcionalidad a medias
 
 - [ ] **[baja]** Bandeja sin modelo de transcripción listo: por lectura, el menú se queda en "Iniciando" (sin probar).
@@ -28,7 +31,7 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 ## Interfaz
 
 - [ ] **[alta]** Rehacer el onboarding entero con otro enfoque (por definir). Flujo actual en [docs/screens/onboarding.md](docs/screens/onboarding.md).
-- [ ] **[media]** Mejorar la UI con la paleta de `assets/meetfind-colors.md`. Aplicados tema claro/oscuro, Inter, logo y rediseño de barra lateral, inicio y grabación; **sin compilar, probar ni revisar en la app**. Falta generar los iconos con `tauri icon` y rediseñar ajustes y detalle de reunión (hoy solo heredan la paleta).
+- [x] **[media]** Mejorar la UI con la paleta de `assets/meetfind-colors.md`: tema claro/oscuro, Inter, logo, iconos y rediseño de barra lateral, inicio y grabación. Interfaz revisada en la app.
 
 ## Limpieza
 
@@ -40,6 +43,10 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 
 ## Releases
 
+- [ ] **[alta]** Probar `scripts/build-mac.sh` y `scripts/build-windows.ps1` (escritos, sin ejecutar).
+- [x] **[alta]** Compilación cruzada con `scripts/build-windows-from-mac.sh`: genera el instalador NSIS.
+- [ ] **[alta]** Probar el `.exe` en un Windows real: instalar, grabar, transcribir y resumir.
+- [ ] **[alta]** El `.exe` necesita el Microsoft Visual C++ Redistributable (`MSVCP140.dll`, `VCRUNTIME140.dll`) y el instalador no lo incluye: incluirlo o avisar al usuario.
 - [ ] **[alta]** Crear una release con instaladores para **Windows**, **macOS** y **Linux** (objetivos ya definidos en `tauri.conf.json`: `msi`, `nsis`, `app`, `dmg`, `deb`, `appimage`).
 - [ ] **[alta]** Requisitos por plataforma: binarios `llama-helper-<triple>` y `ffmpeg-<triple>` en `frontend/src-tauri/binaries/` (no versionados), compilados para cada sistema.
 - [ ] **[media]** Automatizarlo con un workflow de GitHub Actions que construya en los tres sistemas y adjunte los instaladores a la release.
