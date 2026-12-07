@@ -19,7 +19,6 @@ Documentación técnica derivada de la lectura del código (commit `8b6b748`). L
 | Detalle de reunión | `/meeting-details?id=` | [screens/detalle-reunion.md](screens/detalle-reunion.md) | [pantalla-detalle-reunion](diagramas/pantalla-detalle-reunion.html) |
 | Ajustes | `/settings` | [screens/ajustes.md](screens/ajustes.md) | [pantalla-ajustes](diagramas/pantalla-ajustes.html) |
 | Onboarding | (sustituye a la app) | [screens/onboarding.md](screens/onboarding.md) | [pantalla-onboarding](diagramas/pantalla-onboarding.html) |
-| Feedback | `/feedback` | [screens/feedback.md](screens/feedback.md) | [pantalla-feedback](diagramas/pantalla-feedback.html) |
 
 ### Diagramas generales (`diagramas/`)
 

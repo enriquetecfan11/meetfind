@@ -35,8 +35,7 @@
     "general",
     "recording",
     "trans",
-    "summary",
-    "beta"
+    "summary"
   ],
   "nodes": [
     {
@@ -111,21 +110,6 @@
           "path": "frontend/src/components/SummaryModelSettings.tsx",
           "line": 106,
           "label": "guardar"
-        }
-      ]
-    },
-    {
-      "id": "beta",
-      "lane": "tabs",
-      "col": 5,
-      "type": "frontend",
-      "label": "Beta",
-      "sublabel": "importar y retranscribir",
-      "sources": [
-        {
-          "path": "frontend/src/types/betaFeatures.ts",
-          "line": 28,
-          "label": "beta"
         }
       ]
     },
@@ -218,21 +202,6 @@
           "label": "DatabaseManager"
         }
       ]
-    },
-    {
-      "id": "ls",
-      "lane": "store",
-      "col": 5,
-      "type": "database",
-      "label": "localStorage",
-      "sublabel": "betaFeatures",
-      "sources": [
-        {
-          "path": "frontend/src/types/betaFeatures.ts",
-          "line": 54,
-          "label": "localStorage"
-        }
-      ]
     }
   ],
   "edges": [
@@ -257,12 +226,6 @@
       "id": "e4",
       "from": "trans",
       "to": "summary",
-      "label": "pestaña"
-    },
-    {
-      "id": "e5",
-      "from": "summary",
-      "to": "beta",
       "label": "pestaña"
     },
     {
@@ -309,14 +272,6 @@
       "id": "e11",
       "from": "r4",
       "to": "sqlite",
-      "label": "guarda",
-      "variant": "default",
-      "role": "branch"
-    },
-    {
-      "id": "e12",
-      "from": "beta",
-      "to": "ls",
       "label": "guarda",
       "variant": "default",
       "role": "branch"

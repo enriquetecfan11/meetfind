@@ -44,7 +44,7 @@ Consecuencia: no hay reproductor de audio en la UI ni selector de consola visibl
 
 - `frontend/package.json` declara `"main": "electron/main.js"` y el script `export` (`next export`), pero no existe `frontend/electron/`.
 - Los scripts `tauri:dev:cpu` y `tauri:build:cpu` son idénticos a `tauri dev` / `tauri build`.
-- URL del repositorio inconsistente: `Cargo.toml` usa `.../meet-find`, `tauri.conf.json` (`homepage`) y el remoto git usan `.../meetfind`; la pantalla de feedback enlaza a `.../meet-find/issues`.
+- URL del repositorio inconsistente: `Cargo.toml` usa `.../meet-find`, `tauri.conf.json` (`homepage`) y el remoto git usan `.../meetfind`.
 - La documentación interna (`audio/mod.rs`, `recording_manager.rs`) conserva comentarios del proyecto de origen ("ported from feat/audio-device-handling", nombres de autores).
 
 ## Intencional, no es deuda

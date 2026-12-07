@@ -42,4 +42,3 @@ Diagramas interactivos generados con Archify. Cada uno se puede abrir a pantalla
 | Detalle de reunión | [Abrir](pantalla-detalle-reunion.html){ target=_blank } | [detalle-reunion](../screens/detalle-reunion.md) |
 | Ajustes | [Abrir](pantalla-ajustes.html){ target=_blank } | [ajustes](../screens/ajustes.md) |
 | Onboarding | [Abrir](pantalla-onboarding.html){ target=_blank } | [onboarding](../screens/onboarding.md) |
-| Feedback | [Abrir](pantalla-feedback.html){ target=_blank } | [feedback](../screens/feedback.md) |

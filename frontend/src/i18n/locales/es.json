@@ -1,9 +1,5 @@
 {
   "layout": {
-    "betaDisabled": {
-      "title": "Función beta desactivada",
-      "description": "Activa «Importar audio y retranscribir» en Ajustes > Beta para usar esta función."
-    },
     "dropAudio": {
       "title": "Suelta un archivo de audio",
       "description": "Formatos admitidos: {{formats}}"
@@ -29,8 +25,7 @@
       "general": "General",
       "recording": "Grabaciones",
       "transcription": "Transcripción",
-      "summary": "Resumen",
-      "beta": "Beta"
+      "summary": "Resumen"
     },
     "uiLanguage": {
       "title": "Idioma de la interfaz",
@@ -180,13 +175,6 @@
     "copyTranscript": "Copiar transcripción",
     "copy": "Copiar",
     "language": "Idioma"
-  },
-  "feedback": {
-    "title": "Enviar comentarios",
-    "cardTitle": "Informar de un error o sugerir una función",
-    "cardDescription": "Informa de un error o sugiere una función en GitHub. Tus comentarios ayudan a dar forma a MeetFind.",
-    "openIssues": "Abrir incidencias de GitHub",
-    "openLinkError": "No se pudo abrir este enlace. Comprueba tu navegador predeterminado e inténtalo de nuevo."
   },
   "sidebar": {
     "noMeetingsHint": "Tus grabaciones se guardarán aquí.",
@@ -399,7 +387,8 @@
     "downloadingGemma31b": "Descargando gemma3:1b...",
     "downloadingGemma31b2": "Descargando gemma3:1b",
     "withASizeOf": "con un tamaño de",
-    "downloading": "Descargando..."
+    "downloading": "Descargando...",
+    "openLinkError": "No se pudo abrir este enlace. Comprueba tu navegador predeterminado e inténtalo de nuevo."
   },
   "builtInModels": {
     "failedToLoadModels": "No se pudieron cargar los modelos",
@@ -662,18 +651,6 @@
     "googleMeetZoomTeamsOnline": "Google Meet, Zoom, Teams, con o sin conexión.",
     "mitLicensedBasedOnMeet": "Licencia MIT. Basado en MeetFind Community Edition."
   },
-  "beta": {
-    "betaFeatures": "Funciones beta",
-    "theseFeaturesAreStillBeing": "Estas funciones aún se están probando. Puedes encontrarte con problemas y agradecemos tus comentarios.",
-    "note": "Nota:",
-    "noteBody": "Si se desactivan, las funciones beta se ocultarán. Tus reuniones existentes no se verán afectadas.",
-    "features": {
-      "importAndRetranscribe": {
-        "name": "Importar audio y retranscribir",
-        "description": "Importa archivos de audio para transcribirlos o retranscribe reuniones existentes con otros ajustes de idioma."
-      }
-    }
-  },
   "permissionWarning": {
     "microphonePermissionRequired": "Se necesita permiso de micrófono",
     "systemAudioPermissionRequired": "Se necesita permiso de audio del sistema",
@@ -776,9 +753,6 @@
     "listeningForSpeech": "Escuchando voz...",
     "welcomeToMeetFind": "¡Te damos la bienvenida a MeetFind!",
     "startRecordingToSeeLive": "Empieza a grabar para ver la transcripción en directo"
-  },
-  "feedbackLink": {
-    "sendFeedback": "Enviar comentarios"
   },
   "consoleToggle": {
     "developerConsole": "Consola de desarrollador",
@@ -926,10 +900,6 @@
     "modelDownloaded": "¡Modelo {{modelName}} descargado!",
     "modelIsNowReadyTo": "El modelo ya está listo para usarse",
     "downloadFailed": "La descarga falló: {{modelName}}"
-  },
-  "importCtx": {
-    "betaFeatureDisabled": "Función beta desactivada",
-    "enableImportAudioRetranscribeIn": "Activa «Importar audio y retranscribir» en Ajustes > Beta para usar esta función."
   },
   "recordingNotification": {
     "recordingStarted": "🔴 Grabación iniciada",

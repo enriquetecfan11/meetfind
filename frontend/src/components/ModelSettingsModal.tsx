@@ -116,7 +116,7 @@ async function openOllamaDownload() {
     await invoke('open_external_url', { url: 'https://ollama.com/download' });
   } catch (error) {
     console.error('Failed to open Ollama download page:', error);
-    toast.error(i18n.t('feedback.openLinkError'));
+    toast.error(i18n.t('modelSettings.openLinkError'));
   }
 }
 

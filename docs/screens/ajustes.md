@@ -4,11 +4,11 @@ Diagrama de flujo: [pantalla-ajustes.html](../diagramas/pantalla-ajustes.html)
 
 ## Propósito
 
-Configurar idioma de la interfaz, notificaciones, carpetas, grabación (carpeta, dispositivos, backend de audio), modelos de transcripción (Whisper/Parakeet), proveedor y modelo de resumen, y funciones beta.
+Configurar idioma de la interfaz, notificaciones, carpetas, grabación (carpeta, dispositivos, backend de audio), modelos de transcripción (Whisper/Parakeet) y proveedor y modelo de resumen.
 
 ## Archivos
 
-`frontend/src/app/settings/page.tsx` con cinco pestañas (`general`, `recording`, `Transcriptionmodels`, `summaryModels`, `beta`):
+`frontend/src/app/settings/page.tsx` con cuatro pestañas (`general`, `recording`, `Transcriptionmodels`, `summaryModels`):
 
 | Pestaña | Componente | Notas |
 | --- | --- | --- |
@@ -16,7 +16,6 @@ Configurar idioma de la interfaz, notificaciones, carpetas, grabación (carpeta,
 | Recording | `RecordingSettings.tsx` (+ `AudioBackendSelector.tsx`) | Carpeta de grabaciones, guardar audio, aviso al grabar |
 | Transcripción | `TranscriptSettings.tsx`, `WhisperModelManager.tsx`, `ParakeetModelManager.tsx` | Descarga, carga y borrado de modelos |
 | Resumen | `SummaryModelSettings.tsx`, `ModelSettingsModal.tsx`, `BuiltInModelManager.tsx`, `SummaryLanguageSettings.tsx` | Proveedor, modelo, claves, endpoint Ollama y OpenAI personalizado |
-| Beta | `BetaSettings.tsx` + `types/betaFeatures.ts` | `importAndRetranscribe` (activo por defecto, en `localStorage`) |
 
 Rust: `api/api.rs`, `audio/recording_preferences.rs`, `whisper_engine/commands.rs`, `parakeet_engine/commands.rs`, `summary/summary_engine/commands.rs`, `ollama/`, `openai/`, `anthropic/`, `groq/`, `openrouter/`, `notifications/`, `i18n.rs`.
 

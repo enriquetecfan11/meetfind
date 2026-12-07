@@ -38,7 +38,7 @@ export default function Home() {
 
   // Use contexts for state management
   const { meetingTitle, transcripts } = useTranscripts();
-  const { transcriptModelConfig, selectedDevices, betaFeatures } = useConfig();
+  const { transcriptModelConfig, selectedDevices } = useConfig();
   const { openImportDialog } = useImportDialog();
   const isLinux = useIsLinux();
   const recordingState = useRecordingState();
@@ -285,7 +285,7 @@ export default function Home() {
             />
           )}
 
-          {!showSession && betaFeatures.importAndRetranscribe && (
+          {!showSession && (
             <Button variant="outline" onClick={() => openImportDialog()}>
               <Upload />
               {t('sidebar.importAudio')}

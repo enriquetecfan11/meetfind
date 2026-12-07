@@ -24,7 +24,6 @@ import {
 import { VisuallyHidden } from "@/components/ui/visually-hidden"
 
 import Logo from '../Logo';
-import FeedbackLink from '../FeedbackLink';
 import { NavItem } from './NavItem';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../ui/input-group';
 import { useTranslation } from 'react-i18next'
@@ -563,9 +562,8 @@ const Sidebar: React.FC = () => {
               label={t('sidebar.settings')}
               collapsed={isCollapsed}
               active={pathname === '/settings'}
-              onClick={() => pathname === '/feedback' ? router.replace('/settings') : router.push('/settings')}
+              onClick={() => router.push('/settings')}
             />
-            <FeedbackLink isCollapsed={isCollapsed} />
           </div>
         </aside>
       </TooltipProvider>

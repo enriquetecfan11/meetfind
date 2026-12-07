@@ -4,7 +4,7 @@ Diagrama de flujo: [pantalla-inicio.html](../diagramas/pantalla-inicio.html) · 
 
 ## Propósito
 
-Grabar una reunión (micrófono + audio del sistema), ver la transcripción en directo, pararla y guardar la reunión. También ofrece recuperar transcripciones tras un cierre inesperado e importar un audio existente (arrastrar un archivo; función beta activada por defecto).
+Grabar una reunión (micrófono + audio del sistema), ver la transcripción en directo, pararla y guardar la reunión. También ofrece recuperar transcripciones tras un cierre inesperado e importar un audio existente (arrastrar un archivo).
 
 ## Disposición
 
@@ -13,7 +13,7 @@ Grabar una reunión (micrófono + audio del sistema), ver la transcripción en d
 - La tarjeta lleva una onda estática (`DecorativeWave`) y, solo si el proveedor es Parakeet o Whisper local, el aviso "Transcripción local en tu equipo" (no se refiere a los resúmenes).
 - Los estados vacíos usan `EmptyHint`.
 - `RecordingControls` conserva su posición en el árbol al cambiar de vista para no perder estado ni listeners.
-- La barra lateral (240 px, desplegada por defecto) tiene buscador, reuniones, ajustes y comentarios. "Nueva grabación" solo aparece fuera de `/`.
+- La barra lateral (240 px, desplegada por defecto) tiene buscador, reuniones y ajustes. "Nueva grabación" solo aparece fuera de `/`.
 
 ## Archivos
 
@@ -57,5 +57,4 @@ Escucha: `recording-starting`, `recording-started`, `recording-paused`, `recordi
 - `app/layout.tsx` muestra un indicador de carga hasta que responde `get_onboarding_status`; `app/error.tsx` recoge los errores de render de las páginas (no los del propio layout ni de la barra lateral).
 - Parar desde la bandeja emite `recording-stop-complete` desde `tray.rs`; el frontend lo trata en `RecordingPostProcessingProvider`.
 - Tras `recording-stopped` hay una carrera protegida con una promesa (`recordingStoppedDataRef`) para que `sessionStorage` esté escrito antes de guardar; no quitarla.
-- La importación por arrastre solo está activa si `betaFeatures.importAndRetranscribe` (en `localStorage`) es `true`.
 - **No verificado**: comportamiento exacto de `start_recording` frente a `start_recording_with_devices_and_meeting` en `services/recordingService.ts` (el segundo es el usado con dispositivos y nombre).

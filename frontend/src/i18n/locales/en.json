@@ -1,9 +1,5 @@
 {
   "layout": {
-    "betaDisabled": {
-      "title": "Beta feature disabled",
-      "description": "Enable \"Import Audio & Retranscribe\" in Settings > Beta to use this feature."
-    },
     "dropAudio": {
       "title": "Please drop an audio file",
       "description": "Supported formats: {{formats}}"
@@ -29,8 +25,7 @@
       "general": "General",
       "recording": "Recordings",
       "transcription": "Transcription",
-      "summary": "Summary",
-      "beta": "Beta"
+      "summary": "Summary"
     },
     "uiLanguage": {
       "title": "Interface language",
@@ -180,13 +175,6 @@
     "copyTranscript": "Copy Transcript",
     "copy": "Copy",
     "language": "Language"
-  },
-  "feedback": {
-    "title": "Send Feedback",
-    "cardTitle": "Report a bug or suggest a feature",
-    "cardDescription": "Report a bug or suggest a feature on GitHub. Your feedback helps shape MeetFind.",
-    "openIssues": "Open GitHub issues",
-    "openLinkError": "Could not open this link. Please check your default browser and try again."
   },
   "sidebar": {
     "noMeetingsHint": "Your recordings will be kept here.",
@@ -399,7 +387,8 @@
     "downloadingGemma31b": "Downloading gemma3:1b...",
     "downloadingGemma31b2": "Downloading gemma3:1b",
     "withASizeOf": "with a size of",
-    "downloading": "Downloading..."
+    "downloading": "Downloading...",
+    "openLinkError": "Could not open this link. Please check your default browser and try again."
   },
   "builtInModels": {
     "failedToLoadModels": "Failed to load models",
@@ -662,18 +651,6 @@
     "googleMeetZoomTeamsOnline": "Google Meet, Zoom, Teams, online or offline.",
     "mitLicensedBasedOnMeet": "MIT licensed. Based on MeetFind Community Edition."
   },
-  "beta": {
-    "betaFeatures": "Beta Features",
-    "theseFeaturesAreStillBeing": "These features are still being tested. You may encounter issues, and we appreciate your feedback.",
-    "note": "Note:",
-    "noteBody": "When disabled, beta features will be hidden. Your existing meetings remain unaffected.",
-    "features": {
-      "importAndRetranscribe": {
-        "name": "Import Audio & Retranscribe",
-        "description": "Import audio files to transcribe or retranscribe existing meetings with different language settings."
-      }
-    }
-  },
   "permissionWarning": {
     "microphonePermissionRequired": "Microphone Permission Required",
     "systemAudioPermissionRequired": "System Audio Permission Required",
@@ -776,9 +753,6 @@
     "listeningForSpeech": "Listening for speech...",
     "welcomeToMeetFind": "Welcome to MeetFind!",
     "startRecordingToSeeLive": "Start recording to see live transcription"
-  },
-  "feedbackLink": {
-    "sendFeedback": "Send Feedback"
   },
   "consoleToggle": {
     "developerConsole": "Developer Console",
@@ -926,10 +900,6 @@
     "modelDownloaded": "Model {{modelName}} downloaded!",
     "modelIsNowReadyTo": "Model is now ready to use",
     "downloadFailed": "Download failed: {{modelName}}"
-  },
-  "importCtx": {
-    "betaFeatureDisabled": "Beta feature disabled",
-    "enableImportAudioRetranscribeIn": "Enable \"Import Audio & Retranscribe\" in Settings > Beta to use this feature."
   },
   "recordingNotification": {
     "recordingStarted": "🔴 Recording Started",

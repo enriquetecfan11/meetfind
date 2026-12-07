@@ -294,7 +294,7 @@
       "dot": "amber",
       "title": "Además",
       "items": [
-        "Importar audio arrastrando un archivo (beta)",
+        "Importar audio arrastrando un archivo",
         "Pausar y reanudar con eventos recording-paused/resumed"
       ]
     },

@@ -38,15 +38,16 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 - [ ] **[baja]** Revisar los archivos del frontend sin importadores (lista en la deuda técnica).
 - [ ] **[baja]** Eliminar columnas heredadas de SQLite sin uso (`geminiApiKey`, `whisperModel`, claves de `transcript_settings`, `summary`/`action_items`/`key_points` en `transcripts`) tras confirmar que no se usan.
 - [ ] **[baja]** Quitar de `package.json` el `main: electron/main.js` y el script `export`.
-- [ ] **[baja]** Unificar la URL del repositorio (`meet-find` vs `meetfind`) en `Cargo.toml`, `tauri.conf.json` y la pantalla de feedback.
+- [ ] **[baja]** Unificar la URL del repositorio (`meet-find` vs `meetfind`) en `Cargo.toml` y `tauri.conf.json`.
 - [ ] **[baja]** Quitar comentarios y referencias del proyecto de origen en `audio/mod.rs` y `recording_manager.rs`.
 
 ## Releases
 
-- [ ] **[alta]** Probar `scripts/build-mac.sh` y `scripts/build-windows.ps1` (escritos, sin ejecutar).
+- [ ] **[alta]** Probar `scripts/build-mac.sh` (escrito, sin ejecutar).
+- [x] **[alta]** Script de compilación en Windows (`scripts/build-windows.ps1`). Cerrado sin ejecutarlo: el instalador se genera desde Mac.
 - [x] **[alta]** Compilación cruzada con `scripts/build-windows-from-mac.sh`: genera el instalador NSIS.
-- [ ] **[alta]** Probar el `.exe` en un Windows real: instalar, grabar, transcribir y resumir.
-- [ ] **[alta]** El `.exe` necesita el Microsoft Visual C++ Redistributable (`MSVCP140.dll`, `VCRUNTIME140.dll`) y el instalador no lo incluye: incluirlo o avisar al usuario.
+- [x] **[alta]** Probar el `.exe` en un Windows real: funciona.
+- [x] **[alta]** Visual C++ Redistributable (`MSVCP140.dll`, `VCRUNTIME140.dll`). Cerrado porque la app funciona en Windows; el instalador no lo incluye, así que un equipo sin él necesitaría instalarlo aparte.
 - [ ] **[alta]** Crear una release con instaladores para **Windows**, **macOS** y **Linux** (objetivos ya definidos en `tauri.conf.json`: `msi`, `nsis`, `app`, `dmg`, `deb`, `appimage`).
 - [ ] **[alta]** Requisitos por plataforma: binarios `llama-helper-<triple>` y `ffmpeg-<triple>` en `frontend/src-tauri/binaries/` (no versionados), compilados para cada sistema.
 - [ ] **[media]** Automatizarlo con un workflow de GitHub Actions que construya en los tres sistemas y adjunte los instaladores a la release.
