@@ -1,9 +1,5 @@
 {
   "layout": {
-    "setupFirst": {
-      "title": "Please complete setup first",
-      "description": "You need to finish onboarding before you can start recording."
-    },
     "betaDisabled": {
       "title": "Beta feature disabled",
       "description": "Enable \"Import Audio & Retranscribe\" in Settings > Beta to use this feature."
@@ -155,8 +151,7 @@
     "transcriptionModelSettings": "Transcription Model Settings",
     "showConfidence": "Show Confidence Indicators",
     "showConfidenceDescription": "Display colored dots showing transcription confidence quality",
-    "recordingStopped": "Recording Stopped",
-    "performanceWarning": "Transcription Performance Warning"
+    "recordingStopped": "Recording Stopped"
   },
   "home": {
     "recovery": {
@@ -381,9 +376,7 @@
     "downloadingGemma31b": "Downloading gemma3:1b...",
     "downloadingGemma31b2": "Downloading gemma3:1b",
     "withASizeOf": "with a size of",
-    "downloading": "Downloading...",
-    "autoGenerateSummaries": "Auto-generate summaries",
-    "automaticallyGenerateSummaryWhenOpening": "Automatically generate summary when opening meetings without one"
+    "downloading": "Downloading..."
   },
   "builtInModels": {
     "failedToLoadModels": "Failed to load models",
@@ -800,13 +793,6 @@
     "noMeetingSelected": "No meeting selected",
     "goBack": "Go Back"
   },
-  "notesPage": {
-    "teamSyncDec26": "Team Sync - Dec 26",
-    "productReview": "Product Review",
-    "projectIdeas": "Project Ideas",
-    "actionItems": "Action Items",
-    "noteNotFound": "Note not found"
-  },
   "sidebarProvider": {
     "meetingNotes": "Meeting Notes",
     "unknownError": "Unknown error",
@@ -959,5 +945,9 @@
     "emptyData": "Empty audio data received",
     "loadFailed": "Failed to load audio file",
     "playFailed": "Failed to play audio"
+  },
+  "errorPage": {
+    "title": "This screen could not be loaded",
+    "retry": "Retry"
   }
 }

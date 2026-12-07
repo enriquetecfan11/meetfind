@@ -369,9 +369,7 @@
       "dot": "amber",
       "title": "Sin pareja (ver deuda técnica)",
       "items": [
-        "Sin oyente: first-launch-detected, database-initialized, recording-saved",
-        "Sin emisor: transcription-complete, transcript-error, chunk-drop-warning",
-        "Sin registrar: api_get_auto_generate_setting, builtin_ai_get_models_directory"
+        "Sin oyente: first-launch-detected, database-initialized, recording-saved"
       ]
     }
   ]

@@ -33,6 +33,5 @@ nav:
       - Ajustes: screens/ajustes.md
       - Onboarding: screens/onboarding.md
       - Feedback: screens/feedback.md
-      - Notas (ejemplo): screens/notas.md
   - Diagramas: diagramas/index.md
   - Deuda técnica: deuda-tecnica.md

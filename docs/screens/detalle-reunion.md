@@ -37,5 +37,4 @@ Escucha `retranscription-progress`, `retranscription-complete`, `retranscription
 - La caché del resumen se invalida si cambian transcripción, plantilla, idioma o umbral de tokens (tests en `service.rs`).
 - La generación automática llama a `get_ollama_models` y puede cambiar la configuración con `api_save_model_config` (`page.tsx`); revisar antes de tocar esa lógica.
 - `components/AudioPlayer.tsx` y `hooks/useAudioPlayer.ts` existen pero no se importan: la pantalla actual no reproduce audio.
-- `api_get_auto_generate_setting` se invoca en `ModelSettingsModal.tsx` pero no está registrado (ver [deuda técnica](../deuda-tecnica.md)).
 - La retranscripción y la importación comparten la función beta `importAndRetranscribe`.

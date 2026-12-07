@@ -20,7 +20,6 @@ Documentación técnica derivada de la lectura del código (commit `8b6b748`). L
 | Ajustes | `/settings` | [screens/ajustes.md](screens/ajustes.md) | [pantalla-ajustes](diagramas/pantalla-ajustes.html) |
 | Onboarding | (sustituye a la app) | [screens/onboarding.md](screens/onboarding.md) | [pantalla-onboarding](diagramas/pantalla-onboarding.html) |
 | Feedback | `/feedback` | [screens/feedback.md](screens/feedback.md) | [pantalla-feedback](diagramas/pantalla-feedback.html) |
-| Notas (ejemplo) | `/notes/[id]` | [screens/notas.md](screens/notas.md) | [pantalla-notas](diagramas/pantalla-notas.html) |
 
 ### Diagramas generales (`diagramas/`)
 

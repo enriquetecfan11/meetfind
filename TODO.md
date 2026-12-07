@@ -4,12 +4,12 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 
 ## Esencial
 
-- [ ] **[alta]** **URGENTE:** mejorar el inicio de la aplicación. A veces arranca en dev con la barra lateral y el contenido en blanco; causa sin confirmar (revisar la consola de la webview y la salida de `./dev.sh`).
-- [ ] **[alta]** Corregir `api_get_auto_generate_setting` (registro comentado en `lib.rs`) y `builtin_ai_get_models_directory` (no registrado): el frontend los invoca y fallan.
-- [ ] **[media]** Revisar los eventos escuchados sin emisor en Rust: `transcription-complete`, `transcript-error`, `chunk-drop-warning`, `request-recording-toggle`.
-- [ ] **[media]** Comprobar si iniciar la grabación desde la bandeja funciona: el frontend espera `request-recording-toggle` y Rust no lo emite.
-- [ ] **[baja]** Borrar o integrar el código que no se compila: `audio_v2/`, `audio/recording_saver_old.rs`, `audio/stt.rs`.
-- [ ] **[media]** Decidir qué hacer con `/notes/[id]` (datos de ejemplo) y con las tablas `licensing` y `meeting_notes`.
+- [x] **[alta]** Mejorar el inicio de la aplicación (a veces se veía el marco vacío en dev). Comprobado que ya arranca bien tras añadir el indicador de carga y `app/error.tsx` y corregir la sintaxis de `AISummary/Block.tsx`; la causa exacta no se llegó a confirmar. Si vuelve a pasar, guardar la consola de la webview y la salida de `./dev.sh`.
+- [x] **[alta]** Corregir `api_get_auto_generate_setting` (registro comentado en `lib.rs`) y `builtin_ai_get_models_directory` (no registrado): el frontend los invoca y fallan.
+- [x] **[media]** Revisar los eventos escuchados sin emisor en Rust: `transcription-complete`, `transcript-error`, `chunk-drop-warning`, `request-recording-toggle`.
+- [x] **[media]** Probar a iniciar la grabación desde la bandeja.
+- [x] **[baja]** Borrar o integrar el código que no se compila: `audio_v2/`, `audio/recording_saver_old.rs`, `audio/stt.rs`.
+- [x] **[media]** Decidir qué hacer con `/notes/[id]` (datos de ejemplo) y con las tablas `licensing` y `meeting_notes`.
 
 ## Seguridad y privacidad
 
@@ -18,6 +18,7 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 
 ## Funcionalidad a medias
 
+- [ ] **[baja]** Bandeja sin modelo de transcripción listo: por lectura, el menú se queda en "Iniciando" (sin probar).
 - [ ] **[media]** Reproductor de audio: `AudioPlayer.tsx` y `useAudioPlayer.ts` existen pero no se usan; decidir si se integra en el detalle de reunión.
 - [ ] **[media]** Eventos emitidos sin oyente (`recording-error`, `transcription-warning`, `transcript-chunk-loss-detected`, `import-warning`…): decidir si la UI debe avisar al usuario.
 - [ ] **[baja]** Mostrar o eliminar `ConsoleToggle`, `BluetoothPlaybackWarning` y `LegacyDatabaseImport` (no los importa ninguna pantalla).
@@ -26,6 +27,7 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 
 ## Interfaz
 
+- [ ] **[alta]** Rehacer el onboarding entero con otro enfoque (por definir). Flujo actual en [docs/screens/onboarding.md](docs/screens/onboarding.md).
 - [ ] **[media]** Mejorar la UI aplicando los colores que hemos visto (paleta pendiente de anotar). Hoy el tema de `frontend/src/app/globals.css` usa una base en escala de grises.
 
 ## Limpieza
@@ -44,6 +46,7 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 
 ## CI
 
+- [ ] **[media]** Arreglar los 9 tests que fallan en `frontend/tests/` (detalle en la deuda técnica).
 - [ ] **[media]** Workflow que pase `frontend/tests/` y compile el código Rust (hoy solo existe el de documentación).
 
 ## Documentación

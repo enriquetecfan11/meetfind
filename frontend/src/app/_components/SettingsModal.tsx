@@ -10,7 +10,7 @@ import { useConfig } from "@/contexts/ConfigContext";
 import { useRecordingState } from "@/contexts/RecordingStateContext";
 import { useTranslation } from 'react-i18next'
 
-type modalType = "modelSettings" | "deviceSettings" | "languageSettings" | "modelSelector" | "errorAlert" | "chunkDropWarning";
+type modalType = "modelSettings" | "deviceSettings" | "languageSettings" | "modelSelector" | "errorAlert";
 
 /**
  * SettingsModals Component
@@ -26,11 +26,9 @@ interface SettingsModalsProps {
     languageSettings: boolean;
     modelSelector: boolean;
     errorAlert: boolean;
-    chunkDropWarning: boolean;
   };
   messages: {
     errorAlert: string;
-    chunkDropWarning: string;
     modelSelector: string;
   };
   onClose: (name: modalType) => void;
@@ -320,22 +318,5 @@ export function SettingsModals({
       </div>
     )}
 
-    {/* Chunk Drop Warning Modal */}
-    {modals.chunkDropWarning && (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <Alert className="max-w-lg mx-4 border-yellow-200 bg-white shadow-xl">
-          <AlertTitle className="text-yellow-800">{t('settingsModals.performanceWarning')}</AlertTitle>
-          <AlertDescription className="text-yellow-700">
-            {messages.chunkDropWarning}
-            <button
-              onClick={() => onClose('chunkDropWarning')}
-              className="ml-2 text-yellow-600 hover:text-yellow-800 underline"
-            >
-              {t('common.dismiss')}
-            </button>
-          </AlertDescription>
-        </Alert>
-      </div>
-    )}
   </>
 }

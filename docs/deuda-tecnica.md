@@ -2,23 +2,13 @@
 
 Restos heredados y partes sin uso detectados **por lectura estática** del código en el commit `8b6b748`. Nada de esto se ha ejecutado ni borrado. "Sin referencias" significa que una búsqueda de texto en `frontend/src` (y en `src-tauri/src` cuando se indica) no encontró usos; un uso dinámico no verificado podría existir.
 
-## Rotos (llamadas que fallarían)
-
-| Qué | Dónde | Detalle |
-| --- | --- | --- |
-| `api_get_auto_generate_setting` | invocado en `frontend/src/components/ModelSettingsModal.tsx:332` | Su registro está comentado en `lib.rs` (`// api::api_get_auto_generate_setting`). La llamada fallaría en ejecución. |
-| `builtin_ai_get_models_directory` | `frontend/src/lib/builtin-ai.ts:96` | No está registrado en `generate_handler!`. El módulo `builtin-ai.ts` además no es importado por ningún otro archivo. |
-
 ## Eventos sin pareja
 
-- **Escuchados en el frontend pero no emitidos por Rust**: `chunk-drop-warning`, `transcript-error`, `transcription-complete`, `request-recording-toggle`. `model-config-updated` se emite solo desde el frontend (correcto). Posible desajuste de nombres: Rust emite `transcript-chunk-loss-detected` y `transcription-queue-complete`; **no verificado** si el frontend debería escuchar esos.
+- `model-config-updated` se emite solo desde el frontend (correcto).
 - **Emitidos por Rust sin oyente en el frontend**: `database-initialized`, `first-launch-detected`, `import-warning`, `model-loading-started|completed|failed` (Whisper), `parakeet-model-loading-started|completed|failed`, `recording-error`, `recording-saved`, `system-audio-started`, `system-audio-stopped`, `transcript-chunk-loss-detected`, `transcription-queue-complete`, `transcription-warning`.
-- La bandeja del sistema (`tray.rs`) solo emite `recording-stop-complete`; el frontend escucha `request-recording-toggle` para el alta desde bandeja, y no hay emisor en Rust. **No verificado** el camino de "iniciar desde la bandeja".
 
 ## Código Rust sin uso o no compilado
 
-- `frontend/src-tauri/src/audio_v2/` (9 archivos): no está declarado como módulo en `lib.rs` y no aparece en `Cargo.toml`; no se compila.
-- `audio/recording_saver_old.rs` y `audio/stt.rs`: no están declarados en `audio/mod.rs`. `stt.rs` importa `crate::audio_processing`, ruta que no existe en la raíz del crate.
 - `audio/system_audio_types.ts`: archivo TypeScript dentro del árbol Rust; sin referencias.
 - `ffmpeg_mixer.rs`: el pipeline solo usa `RNNOISE_APPLY_ENABLED` de este módulo; `FFmpegAudioMixer` se reexporta en `audio/mod.rs` pero no se encontró uso fuera del módulo.
 - Dos monitores de nivel de audio (`level_monitor.rs`, `simple_level_monitor.rs`) que emiten el mismo evento.
@@ -33,21 +23,22 @@ Restos heredados y partes sin uso detectados **por lectura estática** del códi
 
 ## Frontend sin importadores
 
-Archivos de `frontend/src` que ningún otro archivo importa (búsqueda estática): `config/api.ts`, `constants/modelDefaults.ts`, `components/AudioPlayer.tsx`, `components/ConsoleToggle.tsx`, `components/CustomDialog.tsx`, `components/ModelDownloadProgress.tsx`, `components/BluetoothPlaybackWarning.tsx`, `components/DatabaseImport/LegacyDatabaseImport.tsx`, `components/MainNav/index.tsx`, `components/AISummary/index.tsx`, `components/BlockNoteEditor/BasicBlockNoteTest.tsx`, `components/molecules/form-components/*` (3), `components/ui/progress.tsx`, `components/ui/sheet.tsx`, `hooks/useProcessingProgress.ts`, `hooks/useAudioPlayer.ts`, `hooks/useNavigation.ts`, `hooks/meeting-details/useModelConfiguration.ts`, `lib/builtin-ai.ts`.
+Archivos de `frontend/src` que ningún otro archivo importa (búsqueda estática): `config/api.ts`, `constants/modelDefaults.ts`, `components/AudioPlayer.tsx`, `components/ConsoleToggle.tsx`, `components/CustomDialog.tsx`, `components/ModelDownloadProgress.tsx`, `components/BluetoothPlaybackWarning.tsx`, `components/DatabaseImport/LegacyDatabaseImport.tsx`, `components/MainNav/index.tsx`, `components/AISummary/index.tsx`, `components/BlockNoteEditor/BasicBlockNoteTest.tsx`, `components/molecules/form-components/*` (3), `components/ui/progress.tsx`, `components/ui/sheet.tsx`, `hooks/useProcessingProgress.ts`, `hooks/useAudioPlayer.ts`, `hooks/useNavigation.ts`, `hooks/meeting-details/useModelConfiguration.ts`.
 
 Consecuencia: no hay reproductor de audio en la UI ni selector de consola visibles aunque existen `read_audio_file`, `show_console` y similares.
 
-## Rutas de ejemplo
+## Rutas
 
-- `/notes/[id]` (`app/notes/[id]/page.tsx`) muestra datos **de ejemplo fijos** (4 ids en `generateStaticParams`). `Sidebar/index.tsx:579` enlaza a esta ruta para ids sin guion. Ver [screens/notas.md](screens/notas.md).
 - `frontend/src/app/` contiene `metadata.ts` y `metadata.tsx`; `layout.tsx` tiene el `export { metadata }` comentado.
 
 ## Base de datos
 
-- Tabla `licensing` (migración `20251105120000_add_pro_license_custom_openai.sql` y `20251110000000_add_grace_period_to_licensing.sql`): sin referencias en `src-tauri/src` ni en el frontend. Las licencias se eliminaron a propósito (`AGENTS.md`); la tabla sigue creándose.
-- Tabla `meeting_notes` (migración `20251223000000_add_meeting_notes.sql`): sin referencias en Rust ni en el frontend.
 - Columnas de `settings` sin uso aparente: `whisperModel`, `geminiApiKey` (no existe proveedor Gemini en `LLMProvider`; `ConfigContext.tsx` lo menciona). Columnas de `transcript_settings`: `whisperApiKey`, `deepgramApiKey`, `elevenLabsApiKey` (`audio/devices/configuration.rs` y `database/models.rs` las mencionan; uso real **no verificado**).
 - Columnas heredadas en `transcripts`: `summary`, `action_items`, `key_points`; uso **no verificado**.
+
+## Pruebas
+
+- `bun test` desde `frontend/`: 28 pasan y 9 fallan (a 2026-12-07). `tests/hooks/meeting-details-refresh.test.tsx` y `summary-generation.test.tsx` importan `src/lib/analytics`, que ya no existe; `device-selection` y `recording-controls-stop` fallan también por separado (causa **no verificada**); `summary-language-preferences` solo falla al ejecutar toda la batería.
 
 ## Configuración y empaquetado
 

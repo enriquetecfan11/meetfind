@@ -3,6 +3,7 @@
 import { Block } from '@/types';
 import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 
 interface BlockProps {
   block: Block;
@@ -27,9 +28,8 @@ interface CommandOption {
   description: string;
 }
 
-const COMMANDS: CommandOption[] = [
+const getCommands = (t: TFunction): CommandOption[] => [
   { 
-  const { t } = useTranslation();
     id: 'text', 
     label: t('aiBlock.text'), 
     type: 'text', 
@@ -103,7 +103,7 @@ export const BlockComponent: React.FC<BlockProps> = ({
     }
   }, [selectedCommandIndex, showCommands]);
 
-  const filteredCommands = COMMANDS.filter(cmd => 
+  const filteredCommands = getCommands(t).filter(cmd => 
     cmd.label.toLowerCase().includes(commandFilter.toLowerCase())
   );
 

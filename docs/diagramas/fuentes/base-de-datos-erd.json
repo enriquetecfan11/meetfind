@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "erd",
   "meta": {
-    "title": "Base de datos SQLite: esquema tras las 10 migraciones",
+    "title": "Base de datos SQLite: esquema tras las 11 migraciones",
     "locale": "es",
     "output": "docs/diagramas/base-de-datos-erd.html",
     "quality_profile": "standard",
@@ -261,48 +261,6 @@
       ]
     },
     {
-      "id": "meeting_notes",
-      "label": "meeting_notes",
-      "tag": "Resumen",
-      "sublabel": "sin uso en el código",
-      "row": 2,
-      "col": 1,
-      "sources": [
-        {
-          "path": "frontend/src-tauri/migrations/20251223000000_add_meeting_notes.sql",
-          "line": 2,
-          "label": "CREATE"
-        }
-      ],
-      "attributes": [
-        {
-          "name": "meeting_id",
-          "type": "TEXT",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "meetings.id"
-        },
-        {
-          "name": "notes_markdown",
-          "type": "TEXT"
-        },
-        {
-          "name": "notes_json",
-          "type": "TEXT"
-        },
-        {
-          "name": "created_at",
-          "type": "TEXT"
-        },
-        {
-          "name": "updated_at",
-          "type": "TEXT"
-        }
-      ]
-    },
-    {
       "id": "settings",
       "label": "settings",
       "tag": "Config",
@@ -420,68 +378,6 @@
           "type": "TEXT"
         }
       ]
-    },
-    {
-      "id": "licensing",
-      "label": "licensing",
-      "tag": "Heredado",
-      "sublabel": "sin uso en el código",
-      "row": 0,
-      "col": 3,
-      "sources": [
-        {
-          "path": "frontend/src-tauri/migrations/20251105120000_add_pro_license_custom_openai.sql",
-          "line": 9,
-          "label": "CREATE"
-        }
-      ],
-      "attributes": [
-        {
-          "name": "license_key",
-          "type": "TEXT",
-          "key": "pk"
-        },
-        {
-          "name": "encrypted_key",
-          "type": "TEXT"
-        },
-        {
-          "name": "signature_hash",
-          "type": "TEXT"
-        },
-        {
-          "name": "activation_date",
-          "type": "TEXT"
-        },
-        {
-          "name": "expiry_date",
-          "type": "TEXT"
-        },
-        {
-          "name": "soft_expiry_date",
-          "type": "TEXT"
-        },
-        {
-          "name": "max_activation_time",
-          "type": "TEXT"
-        },
-        {
-          "name": "duration",
-          "type": "INTEGER"
-        },
-        {
-          "name": "generated_on",
-          "type": "TEXT"
-        },
-        {
-          "name": "is_soft_expired",
-          "type": "INTEGER"
-        },
-        {
-          "name": "grace_period",
-          "type": "INTEGER"
-        }
-      ]
     }
   ],
   "relationships": [
@@ -512,16 +408,6 @@
       "toCardinality": "one",
       "toOptional": true,
       "identifying": true
-    },
-    {
-      "id": "r4",
-      "from": "meetings",
-      "to": "meeting_notes",
-      "label": "notas",
-      "fromCardinality": "one",
-      "toCardinality": "one",
-      "toOptional": true,
-      "identifying": true
     }
   ],
   "cards": [
@@ -530,14 +416,6 @@
       "title": "Reunión",
       "items": [
         "meetings es la raíz; el resto cuelga con ON DELETE CASCADE"
-      ]
-    },
-    {
-      "dot": "amber",
-      "title": "Sin uso aparente",
-      "items": [
-        "licensing y meeting_notes: sin referencias en el código",
-        "Ver docs/deuda-tecnica.md"
       ]
     },
     {

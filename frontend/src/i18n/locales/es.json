@@ -1,9 +1,5 @@
 {
   "layout": {
-    "setupFirst": {
-      "title": "Completa primero la configuración",
-      "description": "Debes terminar la introducción antes de poder empezar a grabar."
-    },
     "betaDisabled": {
       "title": "Función beta desactivada",
       "description": "Activa «Importar audio y retranscribir» en Ajustes > Beta para usar esta función."
@@ -155,8 +151,7 @@
     "transcriptionModelSettings": "Ajustes del modelo de transcripción",
     "showConfidence": "Mostrar indicadores de confianza",
     "showConfidenceDescription": "Muestra puntos de color con la calidad de confianza de la transcripción",
-    "recordingStopped": "Grabación detenida",
-    "performanceWarning": "Aviso de rendimiento de la transcripción"
+    "recordingStopped": "Grabación detenida"
   },
   "home": {
     "recovery": {
@@ -381,9 +376,7 @@
     "downloadingGemma31b": "Descargando gemma3:1b...",
     "downloadingGemma31b2": "Descargando gemma3:1b",
     "withASizeOf": "con un tamaño de",
-    "downloading": "Descargando...",
-    "autoGenerateSummaries": "Generar resúmenes automáticamente",
-    "automaticallyGenerateSummaryWhenOpening": "Genera el resumen automáticamente al abrir reuniones que no tienen uno"
+    "downloading": "Descargando..."
   },
   "builtInModels": {
     "failedToLoadModels": "No se pudieron cargar los modelos",
@@ -800,13 +793,6 @@
     "noMeetingSelected": "Ninguna reunión seleccionada",
     "goBack": "Volver"
   },
-  "notesPage": {
-    "teamSyncDec26": "Sincronización de equipo - 26 dic",
-    "productReview": "Revisión de producto",
-    "projectIdeas": "Ideas de proyecto",
-    "actionItems": "Tareas pendientes",
-    "noteNotFound": "Nota no encontrada"
-  },
   "sidebarProvider": {
     "meetingNotes": "Notas de reuniones",
     "unknownError": "Error desconocido",
@@ -959,5 +945,9 @@
     "emptyData": "Se recibieron datos de audio vacíos",
     "loadFailed": "No se pudo cargar el archivo de audio",
     "playFailed": "No se pudo reproducir el audio"
+  },
+  "errorPage": {
+    "title": "No se ha podido cargar esta pantalla",
+    "retry": "Reintentar"
   }
 }

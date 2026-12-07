@@ -10,8 +10,7 @@ export type ModalType =
   | 'deviceSettings'
   | 'languageSettings'
   | 'modelSelector'
-  | 'errorAlert'
-  | 'chunkDropWarning';
+  | 'errorAlert';
 
 interface ModalState {
   modelSettings: boolean;
@@ -19,12 +18,10 @@ interface ModalState {
   languageSettings: boolean;
   modelSelector: boolean;
   errorAlert: boolean;
-  chunkDropWarning: boolean;
 }
 
 interface ModalMessages {
   errorAlert: string;
-  chunkDropWarning: string;
   modelSelector: string;
 }
 
@@ -38,11 +35,11 @@ interface UseModalStateReturn {
 
 /**
  * Custom hook for managing all modal state and event listeners.
- * Consolidates 9 useState calls and 3 event listeners from page.tsx.
+ * Consolidates modal state and its event listeners from page.tsx.
  *
  * Features:
  * - Unified modal state management
- * - Event listeners for chunk drops, transcription errors, model downloads
+ * - Event listeners for transcription errors, model downloads
  * - Auto-close on model download completion
  */
 export function useModalState(transcriptModelConfig?: TranscriptModelProps): UseModalStateReturn {
@@ -53,13 +50,11 @@ export function useModalState(transcriptModelConfig?: TranscriptModelProps): Use
     languageSettings: false,
     modelSelector: false,
     errorAlert: false,
-    chunkDropWarning: false,
   });
 
   // Modal messages
   const [messages, setMessages] = useState<ModalMessages>({
     errorAlert: '',
-    chunkDropWarning: '',
     modelSelector: '',
   });
 
@@ -68,7 +63,7 @@ export function useModalState(transcriptModelConfig?: TranscriptModelProps): Use
     setModals(prev => ({ ...prev, [name]: true }));
 
     // Set message if provided
-    if (message && (name === 'errorAlert' || name === 'chunkDropWarning' || name === 'modelSelector')) {
+    if (message && (name === 'errorAlert' || name === 'modelSelector')) {
       setMessages(prev => ({ ...prev, [name]: message }));
     }
   }, []);
@@ -78,7 +73,7 @@ export function useModalState(transcriptModelConfig?: TranscriptModelProps): Use
     setModals(prev => ({ ...prev, [name]: false }));
 
     // Clear message when closing
-    if (name === 'errorAlert' || name === 'chunkDropWarning' || name === 'modelSelector') {
+    if (name === 'errorAlert' || name === 'modelSelector') {
       setMessages(prev => ({ ...prev, [name]: '' }));
     }
   }, []);
@@ -91,41 +86,12 @@ export function useModalState(transcriptModelConfig?: TranscriptModelProps): Use
       languageSettings: false,
       modelSelector: false,
       errorAlert: false,
-      chunkDropWarning: false,
     });
     setMessages({
       errorAlert: '',
-      chunkDropWarning: '',
       modelSelector: '',
     });
   }, []);
-
-  // Set up chunk drop warning listener
-  useEffect(() => {
-    let unlistenFn: (() => void) | undefined;
-
-    const setupChunkDropListener = async () => {
-      try {
-        console.log('Setting up chunk-drop-warning listener...');
-        unlistenFn = await listen<string>('chunk-drop-warning', (event) => {
-          console.log('Chunk drop warning received:', event.payload);
-          showModal('chunkDropWarning', event.payload);
-        });
-        console.log('Chunk drop warning listener setup complete');
-      } catch (error) {
-        console.error('Failed to setup chunk drop warning listener:', error);
-      }
-    };
-
-    setupChunkDropListener();
-
-    return () => {
-      console.log('Cleaning up chunk drop warning listener...');
-      if (unlistenFn) {
-        unlistenFn();
-      }
-    };
-  }, [showModal]);
 
   // Set up transcription error listener for model loading failures
   useEffect(() => {

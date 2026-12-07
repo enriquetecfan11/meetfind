@@ -21,9 +21,7 @@ Grabar una reunión (micrófono + audio del sistema), ver la transcripción en d
 
 ## Eventos Tauri
 
-Escucha: `recording-starting`, `recording-started`, `recording-paused`, `recording-resumed`, `recording-shutdown-progress`, `recording-stopped`, `recording-stop-complete`, `transcript-update`, `speech-detected`, `transcription-error`, `mic-unavailable`, `mic-device-switched`, `mic-swap-failed`, `mic-recovery-exhausted`, `linux-audio-notice`, `audio-levels`, `model-download-complete`, `parakeet-model-download-complete`, `import-progress`, `import-complete`, `import-error`, `request-recording-toggle`, `tauri://drag-enter|drag-leave|drag-drop`.
-
-Escuchados pero **sin emisor en Rust**: `transcription-complete`, `transcript-error`, `chunk-drop-warning` (ver [deuda técnica](../deuda-tecnica.md)).
+Escucha: `recording-starting`, `recording-started`, `recording-paused`, `recording-resumed`, `recording-shutdown-progress`, `recording-stopped`, `recording-stop-complete`, `transcript-update`, `speech-detected`, `transcription-error`, `mic-unavailable`, `mic-device-switched`, `mic-swap-failed`, `mic-recovery-exhausted`, `linux-audio-notice`, `audio-levels`, `model-download-complete`, `parakeet-model-download-complete`, `import-progress`, `import-complete`, `import-error`, `tauri://drag-enter|drag-leave|drag-drop`.
 
 ## Estado compartido
 
@@ -46,6 +44,8 @@ Escuchados pero **sin emisor en Rust**: `transcription-complete`, `transcript-er
 - Se conservan las dos salidas de audio: la grabación recibe audio mezclado; la transcripción recibe solo voz seleccionada por VAD. No cambiar una sin comprobar la otra (`AGENTS.md`).
 - No bloquear callbacks de audio ni tareas async con trabajo costoso; en rutas calientes usar `perf_debug!()` / `perf_trace!()`.
 - La parada espera a toda la cola de transcripción (límite de 10 minutos en Rust); el frontend tiene además su propio sondeo con límite.
+- Iniciar desde la bandeja no usa eventos: `tray.rs` guarda `autoStartRecording` en `sessionStorage` y recarga `/`; `useRecordingStart.ts` lo consume. Probado a mano en macOS. **No verificado** el caso sin modelo de transcripción: por lectura, la bandeja se quedaría en "Iniciando".
+- `app/layout.tsx` muestra un indicador de carga hasta que responde `get_onboarding_status`; `app/error.tsx` recoge los errores de render de las páginas (no los del propio layout ni de la barra lateral).
 - Parar desde la bandeja emite `recording-stop-complete` desde `tray.rs`; el frontend lo trata en `RecordingPostProcessingProvider`.
 - Tras `recording-stopped` hay una carrera protegida con una promesa (`recordingStoppedDataRef`) para que `sessionStorage` esté escrito antes de guardar; no quitarla.
 - La importación por arrastre solo está activa si `betaFeatures.importAndRetranscribe` (en `localStorage`) es `true`.

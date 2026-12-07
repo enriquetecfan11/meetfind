@@ -19,7 +19,7 @@ Meet Find es una aplicación de escritorio Tauri 2 sin servicio backend propio (
 
 ## Frontend
 
-- **Rutas** (`frontend/src/app/`): `/` (grabación), `/meeting-details`, `/settings`, `/feedback`, `/notes/[id]` (datos de ejemplo). El onboarding no es una ruta: `layout.tsx` lo renderiza en lugar de la app mientras `get_onboarding_status` no devuelva `completed`.
+- **Rutas** (`frontend/src/app/`): `/` (grabación), `/meeting-details`, `/settings`, `/feedback`. El onboarding no es una ruta: `layout.tsx` lo renderiza en lugar de la app mientras `get_onboarding_status` no devuelva `completed`.
 - **Proveedores** (anidados en `layout.tsx`): `I18nProvider` → `RecordingStateProvider` → `TranscriptProvider` → `ConfigProvider` → `OllamaDownloadProvider` → `OnboardingProvider` → `SidebarProvider` → `TooltipProvider` → `RecordingPostProcessingProvider` → `ImportDialogProvider`.
 - **Servicios** (`frontend/src/services/`): `recordingService`, `transcriptService`, `storageService`, `configService`, `indexedDBService`. Envuelven `invoke` y `listen`.
 - **Persistencia en el navegador**: `indexedDBService` guarda transcripciones en la base `MeetFindRecoveryDB` para recuperación tras un cierre inesperado; `sessionStorage` y `localStorage` guardan claves auxiliares (carpeta de la última grabación, `betaFeatures`, etc.). Preferencias de UI en `preferences.json` vía `plugin-store`.

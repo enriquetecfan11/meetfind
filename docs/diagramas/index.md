@@ -43,4 +43,3 @@ Diagramas interactivos generados con Archify. Cada uno se puede abrir a pantalla
 | Ajustes | [Abrir](pantalla-ajustes.html){ target=_blank } | [ajustes](../screens/ajustes.md) |
 | Onboarding | [Abrir](pantalla-onboarding.html){ target=_blank } | [onboarding](../screens/onboarding.md) |
 | Feedback | [Abrir](pantalla-feedback.html){ target=_blank } | [feedback](../screens/feedback.md) |
-| Notas (ejemplo) | [Abrir](pantalla-notas.html){ target=_blank } | [notas](../screens/notas.md) |
