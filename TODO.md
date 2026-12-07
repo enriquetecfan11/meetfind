@@ -28,7 +28,7 @@ Detalle y evidencia en [docs/deuda-tecnica.md](docs/deuda-tecnica.md). Prioridad
 ## Interfaz
 
 - [ ] **[alta]** Rehacer el onboarding entero con otro enfoque (por definir). Flujo actual en [docs/screens/onboarding.md](docs/screens/onboarding.md).
-- [ ] **[media]** Mejorar la UI aplicando los colores que hemos visto (paleta pendiente de anotar). Hoy el tema de `frontend/src/app/globals.css` usa una base en escala de grises.
+- [ ] **[media]** Mejorar la UI con la paleta de `assets/meetfind-colors.md`. Aplicados tema claro/oscuro, Inter, logo y rediseño de barra lateral, inicio y grabación; **sin compilar, probar ni revisar en la app**. Falta generar los iconos con `tauri icon` y rediseñar ajustes y detalle de reunión (hoy solo heredan la paleta).
 
 ## Limpieza
 

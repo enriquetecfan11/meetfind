@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { getVersion } from '@tauri-apps/api/app';
-import Image from 'next/image';
+import { BrandMark } from './BrandMark';
 import { useTranslation } from 'react-i18next'
 
 export function About() {
@@ -15,13 +15,9 @@ export function About() {
         <div className="p-4 space-y-4 h-[80vh] overflow-y-auto">
             <div className="text-center">
                 <div className="mb-3">
-                    <Image
-                        src="icon_128x128.png"
-                        alt={t('about.meetFindLogo')}
-                        width={64}
-                        height={64}
-                        className="mx-auto"
-                    />
+                    <div role="img" aria-label={t('about.meetFindLogo')}>
+                        <BrandMark className="mx-auto h-16 w-20" />
+                    </div>
                 </div>
                 <span className="text-sm text-gray-500"> v{currentVersion}</span>
                 <p className="text-medium text-gray-600 mt-1">

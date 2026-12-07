@@ -45,7 +45,7 @@ export async function showRecordingNotification(): Promise<void> {
                 }
                 toast.dismiss(toastId);
               }}
-              className="w-full px-3 py-1.5 bg-gray-900 text-white text-xs rounded hover:bg-gray-800 transition-colors font-medium"
+              className="w-full px-3 py-1.5 bg-primary text-primary-foreground text-xs rounded hover:bg-primary/90 transition-colors font-medium"
             >
               {i18n.t('recordingNotification.iVeNotifiedParticipants')}
             </button>

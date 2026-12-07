@@ -45,6 +45,9 @@ On macOS and Linux, `./dev.sh` from the repository root loads `~/.cargo/env` and
 - Reuse `AudioBufferPool` where applicable instead of adding avoidable audio-buffer allocations.
 - Use Tauri path APIs for application files; do not hardcode platform-specific paths. Preserve platform permission handling.
 - Use "microphone" and "system" consistently for audio-device roles. Keep errors user-friendly and logs diagnostic without exposing private meeting content.
+- The UI follows the system light/dark theme. In `frontend/theme.js`, `blue` is the Mint accent and `white` backgrounds are the theme surface. Put `text-brand-midnight` on solid `bg-blue-*` fills (or use `bg-primary text-primary-foreground`), and check new UI in both modes.
+- Interface text is not selectable (`globals.css`). Add the `selectable` class to content users may want to copy, such as transcripts and paths.
+- The brand is written "MeetFind" in the interface. The bundle `productName` and some Rust strings (tray, notifications) still say "Meet Find".
 
 ## Source Map
 

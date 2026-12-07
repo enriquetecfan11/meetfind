@@ -6,6 +6,15 @@ Diagrama de flujo: [pantalla-inicio.html](../diagramas/pantalla-inicio.html) · 
 
 Grabar una reunión (micrófono + audio del sistema), ver la transcripción en directo, pararla y guardar la reunión. También ofrece recuperar transcripciones tras un cierre inesperado e importar un audio existente (arrastrar un archivo; función beta activada por defecto).
 
+## Disposición
+
+- **Sin sesión:** bienvenida, aviso de permisos, tarjeta para iniciar grabación o importar audio y las 5 últimas reuniones (`_components/RecentMeetings.tsx`).
+- **Con sesión** (grabando, procesando o con transcripción en pantalla): temporizador (`RecordingStatusBar`), transcripción y barra inferior de controles. La onda es decorativa: no refleja el nivel real de audio.
+- La tarjeta lleva una onda estática (`DecorativeWave`) y, solo si el proveedor es Parakeet o Whisper local, el aviso "Transcripción local en tu equipo" (no se refiere a los resúmenes).
+- Los estados vacíos usan `EmptyHint`.
+- `RecordingControls` conserva su posición en el árbol al cambiar de vista para no perder estado ni listeners.
+- La barra lateral (240 px, desplegada por defecto) tiene buscador, reuniones, ajustes y comentarios. "Nueva grabación" solo aparece fuera de `/`.
+
 ## Archivos
 
 - Pantalla: `frontend/src/app/page.tsx` (componente `Home`) y `frontend/src/app/_components/` (`TranscriptPanel`, `SettingsModal`, `StatusOverlays`).

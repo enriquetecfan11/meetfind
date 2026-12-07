@@ -5,7 +5,6 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 const originals = await Promise.all([
   '../../src/components/ui/dialog',
   '../../src/components/About',
-  'next/image',
 ].map(async path => [path, { ...await import(path) }] as const));
 afterAll(() => { for (const [path, exports] of originals) mock.module(path, () => exports); });
 
@@ -14,9 +13,6 @@ mock.module('../../src/components/ui/dialog', () => ({
   Dialog: Container, DialogContent: Container, DialogTitle: Container, DialogTrigger: Container,
 }));
 mock.module('../../src/components/About', () => ({ About: () => null }));
-mock.module('next/image', () => ({
-  default: ({ priority, ...props }: React.ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean }) => <img {...props} />,
-}));
 const { default: Logo } = await import('../../src/components/Logo');
 
 let renderer: ReactTestRenderer | undefined;
@@ -25,16 +21,16 @@ afterEach(async () => {
   renderer = undefined;
 });
 
-test('collapsed logo uses the bundled icon', async () => {
+test('collapsed logo shows only the brand mark', async () => {
   await act(async () => { renderer = create(<Logo isCollapsed />); });
-  const image = renderer!.root.findByType('img');
-  expect(image.props.src).toBe('/logo-collapsed.png');
-  expect(image.props.alt).toBe('Meet Find');
+  expect(renderer!.root.findAllByType('svg')).toHaveLength(1);
+  expect(renderer!.root.findAllByType('span')).toHaveLength(0);
+  expect(renderer!.root.findByType('button').props['aria-label']).toBe('About MeetFind');
 });
 
-test('expanded logo shows the product name as text', async () => {
+test('expanded logo shows the mark and the product name', async () => {
   await act(async () => { renderer = create(<Logo isCollapsed={false} />); });
-  expect(renderer!.root.findAllByType('img')).toHaveLength(0);
-  expect(renderer!.root.findByType('button').props['aria-label']).toBe('About Meet Find');
-  expect(renderer!.root.findByType('button').findByType('span').children).toEqual(['Meet Find']);
+  expect(renderer!.root.findAllByType('svg')).toHaveLength(1);
+  expect(renderer!.root.findByType('button').props['aria-label']).toBe('About MeetFind');
+  expect(renderer!.root.findByType('button').findByType('span').children).toEqual(['MeetFind']);
 });

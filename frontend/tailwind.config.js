@@ -1,6 +1,8 @@
+const brandTheme = require('./theme');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    darkMode: ['class'],
+    darkMode: 'media',
     content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,10 +12,19 @@ module.exports = {
   	extend: {
   		fontFamily: {
   			sans: [
-  				'var(--font-source-sans-3)'
+  				'var(--font-inter)',
+  				'sans-serif'
   			]
   		},
+  		backgroundColor: brandTheme.backgroundColor,
+  		borderColor: brandTheme.borderColor,
+  		gradientColorStops: brandTheme.gradientColorStops,
+  		textColor: brandTheme.textColor,
   		colors: {
+  			...brandTheme.colors,
+  			sidebar: 'hsl(var(--sidebar))',
+  			record: 'hsl(var(--record))',
+  			ai: 'hsl(var(--ai))',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			border: 'hsl(var(--border))',
@@ -89,5 +100,6 @@ module.exports = {
     require("tailwindcss-animate"),
     require("@tailwindcss/typography"),
     require("@tailwindcss/container-queries"),
+    brandTheme.plugin,
   ],
 }

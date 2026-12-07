@@ -34,7 +34,7 @@
     },
     "uiLanguage": {
       "title": "Interface language",
-      "description": "Language of Meet Find's menus, messages and notifications.",
+      "description": "Language of MeetFind's menus, messages and notifications.",
       "saveError": "Could not save the language",
       "options": {
         "es": "Español",
@@ -49,7 +49,7 @@
       },
       "storage": {
         "title": "Data Storage Locations",
-        "description": "View and access where Meet Find stores your data",
+        "description": "View and access where MeetFind stores your data",
         "recordings": "Meeting Recordings",
         "openFolder": "Open Folder",
         "noteLabel": "Note:",
@@ -154,6 +154,14 @@
     "recordingStopped": "Recording Stopped"
   },
   "home": {
+    "noMeetingsTitle": "No meetings yet",
+    "localProcessing": "Transcribed locally on your computer",
+    "welcome": "Welcome back",
+    "subtitle": "Record, transcribe and find what matters in your meetings.",
+    "startTitle": "Start a meeting",
+    "startHint": "It is transcribed on your computer as you speak.",
+    "recent": "Recent meetings",
+    "noMeetings": "When a recording ends, the meeting shows up here with its transcript.",
     "recovery": {
       "success": "Meeting recovered successfully!",
       "withAudio": "Transcripts and audio recovered",
@@ -163,6 +171,8 @@
     }
   },
   "status": {
+    "recording": "Recording",
+    "paused": "Paused",
     "finalizing": "Finalizing transcription...",
     "saving": "Saving transcript..."
   },
@@ -174,11 +184,20 @@
   "feedback": {
     "title": "Send Feedback",
     "cardTitle": "Report a bug or suggest a feature",
-    "cardDescription": "Report a bug or suggest a feature on GitHub. Your feedback helps shape Meet Find.",
+    "cardDescription": "Report a bug or suggest a feature on GitHub. Your feedback helps shape MeetFind.",
     "openIssues": "Open GitHub issues",
     "openLinkError": "Could not open this link. Please check your default browser and try again."
   },
   "sidebar": {
+    "noMeetingsHint": "Your recordings will be kept here.",
+    "noResultsHint": "Try a different word.",
+    "search": "Search meetings",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "recent": "Recent meetings",
+    "newRecording": "New recording",
+    "noMeetings": "No meetings yet",
+    "noResults": "No results",
     "deleted": "Meeting deleted successfully",
     "deletedDescription": "All associated data has been removed",
     "deleteFailed": "Failed to delete meeting",
@@ -204,6 +223,10 @@
     "title": "Confirm Delete"
   },
   "recordingControls": {
+    "pause": "Pause recording",
+    "resume": "Resume recording",
+    "pausing": "Pausing...",
+    "resuming": "Resuming...",
     "initFailed": "Failed to initialize recording. Please check the console for details.",
     "pauseFailed": "Failed to pause recording. Please check the console for details.",
     "resumeFailed": "Failed to resume recording. Please check the console for details.",
@@ -509,7 +532,7 @@
       "yourDataNeverLeavesYour": "Your data never leaves your device",
       "intelligentSummariesInsights": "Intelligent summaries & insights",
       "worksOfflineNoCloudRequired": "Works offline, no cloud required",
-      "welcomeToMeetFind": "Welcome to Meet Find",
+      "welcomeToMeetFind": "Welcome to MeetFind",
       "getStarted": "Get Started",
       "takesLessThan3Minutes": "Takes less than 3 minutes",
       "recordTranscribeSummarizeAllOn": "Record. Transcribe. Summarize. All on your device."
@@ -523,7 +546,7 @@
       "finishSetup": "Finish Setup",
       "iLlDoThisLater": "I'll do this later",
       "recordingWonTWorkWithout": "Recording won't work without permissions. You can grant them later in settings.",
-      "meetFindNeedsAccessTo": "Meet Find needs access to your microphone and system audio to record meetings",
+      "meetFindNeedsAccessTo": "MeetFind needs access to your microphone and system audio to record meetings",
       "requiredToCaptureYourVoice": "Required to capture your voice during meetings",
       "clickEnableToGrantAudio": "Click Enable to grant Audio Capture permission"
     },
@@ -533,7 +556,7 @@
       "setupOverview": "Setup Overview",
       "letSGo": "Let's Go",
       "reportIssuesOnGithub": "Report issues on GitHub",
-      "meetFindRequiresThatYou": "Meet Find requires that you download the Transcription & Summarization AI models for the software to work.",
+      "meetFindRequiresThatYou": "MeetFind requires that you download the Transcription & Summarization AI models for the software to work.",
       "step": "Step {{number}} : {{title}}",
       "externalProviders": "You can also select external AI providers like OpenAI, Claude, or Ollama for summary generation in settings."
     },
@@ -555,7 +578,7 @@
       "gettingThingsReady": "Getting things ready",
       "youCanContinueWhileThis": "You can continue while this finishes",
       "downloadWillContinueInThe": "Download will continue in the background.",
-      "youCanStartUsingMeet": "You can start using Meet Find after downloading the Transcription Engine.",
+      "youCanStartUsingMeet": "You can start using MeetFind after downloading the Transcription Engine.",
       "recommendationNotReady": "Summary model recommendation is not ready yet"
     },
     "permissionRow": {
@@ -594,7 +617,7 @@
     "importFailed": "Import failed: {{error}}",
     "databaseInitializedSuccessfullyStartingApp": "Database initialized successfully! Starting app...",
     "initializationFailed": "Initialization failed: {{error}}",
-    "welcomeToMeetFind": "Welcome to Meet Find!",
+    "welcomeToMeetFind": "Welcome to MeetFind!",
     "doYouHaveDataFrom": "Do you have data from a previous installation?",
     "selectYourPreviousInstallationFolder": "Select your previous installation folder, backend directory, or database file:",
     "selecting": "Selecting...",
@@ -626,9 +649,9 @@
     "downloadCancelled": "Download cancelled"
   },
   "about": {
-    "meetFindLogo": "Meet Find Logo",
+    "meetFindLogo": "MeetFind Logo",
     "realTimeNotesAndSummaries": "Real-time notes and summaries that never leave your machine.",
-    "whatMakesMeetFindDifferent": "What makes Meet Find different",
+    "whatMakesMeetFindDifferent": "What makes MeetFind different",
     "privacyFirst": "Privacy-first",
     "recordingAndTranscriptionRunOn": "Recording and transcription run on your device. No telemetry, no automatic updates.",
     "useAnyModel": "Use Any Model",
@@ -637,7 +660,7 @@
     "avoidPayPerMinuteBills": "Avoid pay-per-minute bills by running models locally (or pay only for the calls you choose).",
     "worksEverywhere": "Works everywhere",
     "googleMeetZoomTeamsOnline": "Google Meet, Zoom, Teams, online or offline.",
-    "mitLicensedBasedOnMeet": "MIT licensed. Based on Meet Find Community Edition."
+    "mitLicensedBasedOnMeet": "MIT licensed. Based on MeetFind Community Edition."
   },
   "beta": {
     "betaFeatures": "Beta Features",
@@ -657,14 +680,14 @@
     "openMicrophoneSettings": "Open Microphone Settings",
     "openScreenRecordingSettings": "Open Screen Recording Settings",
     "recheck": "Recheck",
-    "meetFindNeedsAccessTo": "Meet Find needs access to your microphone to record meetings. No microphone devices were detected.",
+    "meetFindNeedsAccessTo": "MeetFind needs access to your microphone to record meetings. No microphone devices were detected.",
     "pleaseCheck": "Please check:",
     "yourMicrophoneIsConnectedAnd": "Your microphone is connected and powered on",
     "microphonePermissionIsGrantedIn": "Microphone permission is granted in System Settings",
     "noOtherAppIsExclusively": "No other app is exclusively using the microphone",
     "toEnableSystemAudioOn": "To enable system audio on macOS:",
     "installAVirtualAudioDevice": "Install a virtual audio device (e.g., BlackHole 2ch)",
-    "grantScreenRecordingPermissionTo": "Grant Screen Recording permission to Meet Find",
+    "grantScreenRecordingPermissionTo": "Grant Screen Recording permission to MeetFind",
     "configureYourAudioRoutingIn": "Configure your audio routing in Audio MIDI Setup"
   },
   "chunkProgress": {
@@ -707,7 +730,7 @@
     "listeningForSpeech": "Listening for speech...",
     "clickResumeToContinueRecording": "Click resume to continue recording",
     "speakToSeeLiveTranscription": "Speak to see live transcription",
-    "welcomeToMeetFind": "Welcome to Meet Find!",
+    "welcomeToMeetFind": "Welcome to MeetFind!",
     "startRecordingToSeeLive": "Start recording to see live transcription",
     "loadingMore": "Loading more...",
     "listening": "Listening..."
@@ -731,8 +754,8 @@
     "about": "About"
   },
   "logo": {
-    "aboutMeetFind": "About Meet Find",
-    "meetFind": "Meet Find"
+    "aboutMeetFind": "About MeetFind",
+    "meetFind": "MeetFind"
   },
   "emptyState": {
     "noSummaryGeneratedYet": "No Summary Generated Yet",
@@ -751,7 +774,7 @@
     "listening": "Listening...",
     "recordingPaused": "Recording paused",
     "listeningForSpeech": "Listening for speech...",
-    "welcomeToMeetFind": "Welcome to Meet Find!",
+    "welcomeToMeetFind": "Welcome to MeetFind!",
     "startRecordingToSeeLive": "Start recording to see live transcription"
   },
   "feedbackLink": {
@@ -835,7 +858,7 @@
     "transcriptionModelNotReady": "Transcription model not ready",
     "pleaseDownloadATranscriptionModel": "Please download a transcription model before recording.",
     "recordingStartTimedOutPlease": "Recording start timed out — please try again",
-    "runtimeInitFailed": "Speech recognition could not initialize. Restart Meet Find. If the problem continues, repair or reinstall the app.",
+    "runtimeInitFailed": "Speech recognition could not initialize. Restart MeetFind. If the problem continues, repair or reinstall the app.",
     "startFailedAlert": "Failed to start recording.\n\n{{error}}"
   },
   "copyOps": {

@@ -15,7 +15,7 @@ export default function ErrorPage({ error, reset }: { error: Error; reset: () =>
       <p className="text-sm text-gray-600">{t('errorPage.title')}</p>
       <button
         onClick={reset}
-        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-brand-midnight hover:bg-blue-700"
       >
         {t('errorPage.retry')}
       </button>

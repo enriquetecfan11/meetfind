@@ -20,25 +20,35 @@ import { indexedDBService } from '@/services/indexedDBService';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next'
+import { Lock, Upload } from 'lucide-react';
+import { DecorativeWave } from '@/components/DecorativeWave';
+import { Button } from '@/components/ui/button';
+import { PermissionWarning } from '@/components/PermissionWarning';
+import { RecordingStatusBar } from '@/components/RecordingStatusBar';
+import { useImportDialog } from '@/contexts/ImportDialogContext';
+import { useIsLinux } from '@/hooks/usePlatform';
+import { RecentMeetings } from './_components/RecentMeetings';
 
 export default function Home() {
   const { t } = useTranslation();
   // Local page state (not moved to contexts)
   const [isRecording, setIsRecordingState] = useState(false);
-  const [barHeights, setBarHeights] = useState(['58%', '76%', '58%']);
+  const [barHeights, setBarHeights] = useState<string[]>(() => Array(24).fill('6px'));
   const [showRecoveryDialog, setShowRecoveryDialog] = useState(false);
 
   // Use contexts for state management
-  const { meetingTitle } = useTranscripts();
-  const { transcriptModelConfig, selectedDevices } = useConfig();
+  const { meetingTitle, transcripts } = useTranscripts();
+  const { transcriptModelConfig, selectedDevices, betaFeatures } = useConfig();
+  const { openImportDialog } = useImportDialog();
+  const isLinux = useIsLinux();
   const recordingState = useRecordingState();
 
   // Extract status from global state
   const { status, isStopping, isProcessing, isSaving } = recordingState;
 
   // Hooks
-  const { hasMicrophone } = usePermissionCheck();
-  const { setIsMeetingActive, isCollapsed: sidebarCollapsed, refetchMeetings } = useSidebar();
+  const { hasMicrophone, hasSystemAudio, isChecking, checkPermissions } = usePermissionCheck();
+  const { setIsMeetingActive, refetchMeetings } = useSidebar();
   const { modals, messages, showModal, hideModal } = useModalState(transcriptModelConfig);
   const { isRecordingDisabled, setIsRecordingDisabled } = useRecordingStateSync(isRecording, setIsRecordingState, setIsMeetingActive);
   const { handleRecordingStart } = useRecordingStart(isRecording, setIsRecordingState, showModal);
@@ -165,16 +175,11 @@ export default function Home() {
     }
   };
 
+  // Decorative waveform: it does not reflect the real audio level.
   useEffect(() => {
     if (recordingState.isRecording) {
       const interval = setInterval(() => {
-        setBarHeights(prev => {
-          const newHeights = [...prev];
-          newHeights[0] = Math.random() * 20 + 10 + 'px';
-          newHeights[1] = Math.random() * 20 + 10 + 'px';
-          newHeights[2] = Math.random() * 20 + 10 + 'px';
-          return newHeights;
-        });
+        setBarHeights(prev => prev.map(() => Math.random() * 20 + 6 + 'px'));
       }, 300);
 
       return () => clearInterval(interval);
@@ -184,8 +189,23 @@ export default function Home() {
   // Computed values using global status
   const isProcessingStop = status === RecordingStatus.PROCESSING_TRANSCRIPTS || isProcessing;
 
+  // The live view replaces the home screen while there is something to show.
+  const showSession = recordingState.isRecording ||
+    isProcessingStop ||
+    status === RecordingStatus.STOPPING ||
+    status === RecordingStatus.SAVING ||
+    transcripts.length > 0;
+  const showControls = (hasMicrophone || isRecording) &&
+    status !== RecordingStatus.PROCESSING_TRANSCRIPTS &&
+    status !== RecordingStatus.SAVING;
+
+  const isLocalTranscription = transcriptModelConfig.provider === 'parakeet' ||
+    transcriptModelConfig.provider === 'localWhisper';
+
+  // RecordingControls holds state and event listeners: the elements around it
+  // keep their position in the tree so it is not remounted between both views.
   return (
-    <div className="flex flex-col h-screen bg-gray-50">
+    <div className={`relative flex h-screen flex-col bg-background ${showSession ? 'overflow-hidden' : 'overflow-y-auto custom-scrollbar'}`}>
       {/* All Modals supported*/}
       <SettingsModals
         modals={modals}
@@ -202,51 +222,92 @@ export default function Home() {
         onDelete={deleteRecoverableMeeting}
         onLoadPreview={loadMeetingTranscripts}
       />
-      <div className="flex flex-1 overflow-hidden">
-        <TranscriptPanel
-          isProcessingStop={isProcessingStop}
-          isStopping={isStopping}
-          showModal={showModal}
-        />
-
-        {/* Recording controls - only show when permissions are granted or already recording and not showing status messages */}
-        {(hasMicrophone || isRecording) &&
-          status !== RecordingStatus.PROCESSING_TRANSCRIPTS &&
-          status !== RecordingStatus.SAVING && (
-            <div className="fixed bottom-12 left-0 right-0 z-10">
-              <div
-                className="flex justify-center pl-8 transition-[margin] duration-300"
-                style={{
-                  marginLeft: sidebarCollapsed ? '4rem' : '16rem'
-                }}
-              >
-                <div className="w-2/3 max-w-[750px] flex justify-center">
-                  <div className="bg-white rounded-full shadow-lg flex items-center">
-                    <RecordingControls
-                      isRecording={recordingState.isRecording}
-                      onRecordingStop={(callApi = true) => handleRecordingStop(callApi)}
-                      onRecordingStart={handleRecordingStart}
-                      onTranscriptReceived={() => { }} // Not actually used by RecordingControls
-                      onStopInitiated={() => setIsStopping(true)}
-                      barHeights={barHeights}
-                      isRecordingDisabled={isRecordingDisabled}
-                      isParentProcessing={isProcessingStop}
-                      selectedDevices={selectedDevices}
-                      meetingName={meetingTitle}
-                    />
-                  </div>
-                </div>
+      <div className={showSession ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto w-full max-w-2xl shrink-0 px-6 pb-8 pt-14'}>
+        {showSession ? (
+          <>
+            {recordingState.isRecording && (
+              <RecordingStatusBar isPaused={recordingState.isPaused} />
+            )}
+            <div className="flex min-h-0 flex-1">
+              <TranscriptPanel
+                isProcessingStop={isProcessingStop}
+                isStopping={isStopping}
+                showModal={showModal}
+              />
+            </div>
+          </>
+        ) : (
+          <header>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-tight">{t('home.welcome')}</h1>
+            <p className="mt-2 text-[15px] text-muted-foreground">{t('home.subtitle')}</p>
+            {!isChecking && !isLinux && (
+              <div className="mt-4">
+                <PermissionWarning
+                  hasMicrophone={hasMicrophone}
+                  hasSystemAudio={hasSystemAudio}
+                  onRecheck={checkPermissions}
+                  isRechecking={isChecking}
+                />
               </div>
+            )}
+          </header>
+        )}
+      </div>
+
+      {/* Dock: central card on the home screen, bottom bar during a session */}
+      <div className={showSession
+        ? 'flex shrink-0 justify-center border-t border-border/60 px-4 py-4'
+        : 'mx-auto w-full max-w-2xl shrink-0 px-6'}>
+        <div className={showSession
+          ? 'flex flex-col items-center'
+          : 'surface-card flex flex-col items-center gap-5 px-6 py-10 text-center'}>
+          {!showSession && (
+            <div>
+              <DecorativeWave />
+              <h2 className="mt-5 text-lg font-semibold tracking-tight">{t('home.startTitle')}</h2>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t('home.startHint')}</p>
             </div>
           )}
 
-        {/* Status Overlays - Processing and Saving */}
-        <StatusOverlays
-          isProcessing={status === RecordingStatus.PROCESSING_TRANSCRIPTS && !recordingState.isRecording}
-          isSaving={status === RecordingStatus.SAVING}
-          sidebarCollapsed={sidebarCollapsed}
-        />
+          {/* Only with microphone permission or while recording, and not while saving */}
+          {showControls && (
+            <RecordingControls
+              isRecording={recordingState.isRecording}
+              onRecordingStop={(callApi = true) => handleRecordingStop(callApi)}
+              onRecordingStart={handleRecordingStart}
+              onTranscriptReceived={() => { }} // Not actually used by RecordingControls
+              onStopInitiated={() => setIsStopping(true)}
+              barHeights={barHeights}
+              isRecordingDisabled={isRecordingDisabled}
+              isParentProcessing={isProcessingStop}
+              selectedDevices={selectedDevices}
+              meetingName={meetingTitle}
+            />
+          )}
+
+          {!showSession && betaFeatures.importAndRetranscribe && (
+            <Button variant="outline" onClick={() => openImportDialog()}>
+              <Upload />
+              {t('sidebar.importAudio')}
+            </Button>
+          )}
+
+          {!showSession && isLocalTranscription && (
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Lock aria-hidden="true" className="h-3 w-3" />
+              {t('home.localProcessing')}
+            </p>
+          )}
+        </div>
       </div>
+
+      {!showSession && <RecentMeetings />}
+
+      {/* Status Overlays - Processing and Saving */}
+      <StatusOverlays
+        isProcessing={status === RecordingStatus.PROCESSING_TRANSCRIPTS && !recordingState.isRecording}
+        isSaving={status === RecordingStatus.SAVING}
+      />
     </div>
   );
 }

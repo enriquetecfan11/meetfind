@@ -1370,8 +1370,8 @@ export function ModelSettingsModal({
       <div className="mt-6 flex justify-end">
         <Button
           className={cn(
-            'px-4 text-sm font-medium text-white rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500',
-            isDoneDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'
+            'px-4 text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500',
+            isDoneDisabled ? 'bg-gray-400 text-white cursor-not-allowed' : 'bg-blue-600 text-brand-midnight hover:bg-blue-700'
           )}
           onClick={handleSave}
           disabled={isDoneDisabled}

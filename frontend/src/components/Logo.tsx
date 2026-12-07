@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { BrandMark } from "./BrandMark";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { VisuallyHidden } from "./ui/visually-hidden";
 import { About } from "./About";
@@ -22,14 +22,7 @@ const Logo = React.forwardRef<HTMLButtonElement, LogoProps>(
               className="flex items-center justify-center mb-2 cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition-opacity"
               aria-label={t('logo.aboutMeetFind')}
             >
-              <Image
-                src="/logo-collapsed.png"
-                alt={t('logo.meetFind')}
-                width={40}
-                height={40}
-                className="object-contain"
-                priority
-              />
+              <BrandMark className="h-9 w-10" />
             </button>
           </DialogTrigger>
         ) : (
@@ -37,9 +30,10 @@ const Logo = React.forwardRef<HTMLButtonElement, LogoProps>(
             <button
               ref={ref}
               type="button"
-              className="w-full text-lg text-center border rounded-full bg-blue-50 border-white font-semibold text-gray-700 mb-2 block items-center cursor-pointer hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="flex items-center gap-2 text-base font-semibold text-gray-900 cursor-pointer bg-transparent hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               aria-label={t('logo.aboutMeetFind')}
             >
+              <BrandMark className="h-7 w-8" />
               <span>{t('logo.meetFind')}</span>
             </button>
           </DialogTrigger>

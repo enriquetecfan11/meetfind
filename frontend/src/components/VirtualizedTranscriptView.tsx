@@ -6,8 +6,9 @@ import { useAutoScroll } from "@/hooks/useAutoScroll";
 import { useTranscriptStreaming } from "@/hooks/useTranscriptStreaming";
 import { ConfidenceIndicator } from "./ConfidenceIndicator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
-import { RecordingStatusBar } from "./RecordingStatusBar";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { AudioLines, Mic, Pause } from "lucide-react";
+import { EmptyHint } from "./EmptyHint";
 import { TranscriptSegmentData } from "@/types";
 import { useTranslation } from 'react-i18next'
 
@@ -99,11 +100,11 @@ const TranscriptSegment = memo(function TranscriptSegment({
                 </Tooltip>
                 <div className="flex-1">
                     {isStreaming ? (
-                        <div className="bg-gray-100 border border-gray-200 rounded-lg px-3 py-2">
-                            <p className="text-base text-gray-800 leading-relaxed">{displayText}</p>
+                        <div className="bg-gray-100 rounded-lg px-3 py-2">
+                            <p className="selectable text-base text-gray-800 leading-relaxed">{displayText}</p>
                         </div>
                     ) : (
-                        <p className="text-base text-gray-800 leading-relaxed">{displayText}</p>
+                        <p className="selectable text-base text-gray-800 leading-relaxed">{displayText}</p>
                     )}
                 </div>
             </div>
@@ -227,41 +228,26 @@ export const VirtualizedTranscriptView: React.FC<VirtualizedTranscriptViewProps>
 
     return (
         <div ref={scrollRef} className="flex flex-col h-full overflow-y-auto px-4 py-2">
-            {/* Recording Status Bar - Sticky at top, always visible when recording */}
-            <AnimatePresence>
-                {isRecording && (
-                    <div className="sticky top-0 z-10 bg-white pb-2">
-                        <RecordingStatusBar isPaused={isPaused} />
-                    </div>
-                )}
-            </AnimatePresence>
-
-            {/* Content - add padding when recording to prevent overlap */}
             <div className={isRecording ? 'pt-2' : ''}>
             {segments.length === 0 ? (
                 // Empty state
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-center text-gray-500 mt-8"
+                    className="mt-4"
                 >
                     {isRecording ? (
-                        <>
-                            <div className="flex items-center justify-center mb-3">
-                                <div className={`w-3 h-3 rounded-full ${isPaused ? 'bg-orange-500' : 'bg-blue-500 animate-pulse'}`}></div>
-                            </div>
-                            <p className="text-sm text-gray-600">
-                                {isPaused ? t('transcriptView.recordingPaused') : t('transcriptView.listeningForSpeech')}
-                            </p>
-                            <p className="text-xs mt-1 text-gray-400">
-                                {isPaused ? t('transcriptView.clickResumeToContinueRecording') : t('transcriptView.speakToSeeLiveTranscription')}
-                            </p>
-                        </>
+                        <EmptyHint
+                            icon={isPaused ? Pause : AudioLines}
+                            title={isPaused ? t('transcriptView.recordingPaused') : t('transcriptView.listeningForSpeech')}
+                            description={isPaused ? t('transcriptView.clickResumeToContinueRecording') : t('transcriptView.speakToSeeLiveTranscription')}
+                        />
                     ) : (
-                        <>
-                            <p className="text-lg font-semibold">{t('transcriptView.welcomeToMeetFind')}</p>
-                            <p className="text-xs mt-1">{t('transcriptView.startRecordingToSeeLive')}</p>
-                        </>
+                        <EmptyHint
+                            icon={Mic}
+                            title={t('transcriptView.welcomeToMeetFind')}
+                            description={t('transcriptView.startRecordingToSeeLive')}
+                        />
                     )}
                 </motion.div>
             ) : useVirtualization ? (

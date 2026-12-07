@@ -1,7 +1,7 @@
 'use client'
 
 import './globals.css'
-import { Source_Sans_3 } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import Sidebar from '@/components/Sidebar'
 import { SidebarProvider } from '@/components/Sidebar/SidebarProvider'
 import MainContent from '@/components/MainContent'
@@ -27,10 +27,9 @@ import i18n from '@/i18n'
 import { I18nProvider } from '@/i18n/I18nProvider'
 
 
-const sourceSans3 = Source_Sans_3({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-source-sans-3',
+  variable: '--font-inter',
 })
 
 // Module-level component — stable reference across RootLayout re-renders.
@@ -208,7 +207,7 @@ export default function RootLayout({
 
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${sourceSans3.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} font-sans antialiased`}>
         <I18nProvider>
           <RecordingStateProvider>
             <TranscriptProvider>
@@ -253,7 +252,7 @@ export default function RootLayout({
             </TranscriptProvider>
           </RecordingStateProvider>
 
-          <Toaster position="bottom-center" richColors closeButton />
+          <Toaster position="bottom-center" theme="system" richColors closeButton />
         </I18nProvider>
       </body>
     </html>

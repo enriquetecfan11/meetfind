@@ -106,7 +106,7 @@ export function HomebrewDatabaseDetector({ onImportSuccess, onDecline }: Homebre
             {t('homebrewImport.foundExisting')}
           </p>
           <div className="bg-white/50 rounded p-2 mb-3">
-            <p className="text-xs text-blue-700 font-mono break-all">
+            <p className="text-xs text-blue-700 font-mono selectable break-all">
               {detectedPath}
             </p>
             <p className="text-xs text-blue-600 mt-1">

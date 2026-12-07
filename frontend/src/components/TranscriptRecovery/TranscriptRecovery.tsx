@@ -241,7 +241,7 @@ export function TranscriptRecovery({
                           return (
                             <div key={index} className="text-sm">
                               <span className="text-muted-foreground">[{getTimestamp()}]</span>{' '}
-                              <span>{transcript.text}</span>
+                              <span className="selectable">{transcript.text}</span>
                             </div>
                           );
                         })}

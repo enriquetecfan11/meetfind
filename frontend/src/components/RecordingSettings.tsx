@@ -189,7 +189,7 @@ export function RecordingSettings({ onSave }: RecordingSettingsProps) {
         <div className="space-y-4">
           <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">{t('recordingSettings.saveLocation')}</div>
-            <div className="text-sm text-gray-600 mb-3 break-all">
+            <div className="text-sm text-gray-600 mb-3 selectable break-all">
               {preferences.save_folder || t('recordingSettings.defaultFolder')}
             </div>
             <button

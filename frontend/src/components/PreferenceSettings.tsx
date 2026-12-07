@@ -142,7 +142,7 @@ export function PreferenceSettings() {
           {/* Database Location */}
           {/* <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">Database</div>
-            <div className="text-sm text-gray-600 mb-3 break-all font-mono text-xs">
+            <div className="text-sm text-gray-600 mb-3 selectable break-all font-mono text-xs">
               {storageLocations?.database || 'Loading...'}
             </div>
             <button
@@ -157,7 +157,7 @@ export function PreferenceSettings() {
           {/* Models Location */}
           {/* <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">Whisper Models</div>
-            <div className="text-sm text-gray-600 mb-3 break-all font-mono text-xs">
+            <div className="text-sm text-gray-600 mb-3 selectable break-all font-mono text-xs">
               {storageLocations?.models || 'Loading...'}
             </div>
             <button
@@ -172,7 +172,7 @@ export function PreferenceSettings() {
           {/* Recordings Location */}
           <div className="p-4 border rounded-lg bg-gray-50">
             <div className="font-medium mb-2">{t("settings.preferences.storage.recordings")}</div>
-            <div className="text-sm text-gray-600 mb-3 break-all font-mono text-xs">
+            <div className="text-sm text-gray-600 mb-3 selectable break-all font-mono text-xs">
               {storageLocations?.recordings || t("common.loading")}
             </div>
             <button
